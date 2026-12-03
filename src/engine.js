@@ -506,6 +506,7 @@ class Game {
       forced, // manifested through the failure limit: -30, the mirror of a Perfect summon
       played: { 0: [], 1: [] }, // { ceId, cancelled, roll? }
       blocked: { 0: null, 1: null }, // name of the CE that stops this side playing more CEs
+      noInstants: { 0: null, 1: null }, // Casseur de Logistille: no more Instant CEs for this side
       camlann: { 0: false, 1: false }, // Battle of Camlann bonus in effect for this battle
       toAct: attacker,
       passes: 0,
@@ -553,6 +554,7 @@ class Game {
       return true;
     }
     // Instant CEs: playable whenever their condition is met, on top of the Battle CE limit
+    if (b.noInstants[p]) return false;
     switch (ce.effect) {
       case 'rin': return p === b.attacker && b.perfect;
       case 'meridian': return this.battlesBefore(p) === 0;
@@ -601,6 +603,7 @@ class Game {
     }
     if (ce.effect === 'ruleBreaker') b.played[q].forEach(x => { if (!x.cancelled) { x.cancelled = true; cancelled.push(x.ceId); } });
     if (ce.effect === 'shapelessIsle') b.blocked[q] = ce.name;
+    if (ce.effect === 'casseur') { b.noInstants[q] = ce.name; b.played[q].forEach(x => { if (!x.cancelled && CE[x.ceId].timing === 'instant') { x.cancelled = true; cancelled.push(x.ceId); } }); }
     if (ce.effect === 'knightOfOwner') {
       const target = [...b.played[q]].reverse().find(x => !x.cancelled && CE[x.ceId].timing === 'battle');
       if (target) { target.cancelled = true; rec.stolen = target.ceId; }
@@ -679,10 +682,13 @@ class Game {
       const L = lines[p];
       const vessel = this.has(p, 'vessel');
       if (E === 'noPrintedPower') L.push([`${c.me.name} printed Power (doesn't count here)`, 0]);
+      else if (this.has(p, 'firstFolio') && pow[q] > pow[p]) L.push([`${c.me.name} printed Power (First Folio: ${c.opp.name}'s)`, pow[q]]);
       else L.push([`${c.me.name} printed Power`, pow[p]]);
+      // Siegfried's Armor of Fafnir and Chiron's Wisdom shut off the opponent's class affinity
+      const guard = this.has(q, 'fafnir') ? 'Armor of Fafnir' : this.has(q, 'sage') ? 'Wisdom of the Great Sage' : null;
       const adv = this.advantageOf(p);
-      if (adv.amount) L.push([this.affinityLabel(p, adv), adv.amount]);
-      if (p === b.attacker && b.perfect) L.push(['Perfect summon', this.s.perfectBonus]);
+      if (adv.amount) L.push(guard ? [`${this.affinityLabel(p, adv)} (blocked by ${guard})`, 0] : [this.affinityLabel(p, adv), adv.amount]);
+      if (p === b.attacker && b.perfect) L.push(this.has(q, 'fafnir') ? ['Perfect summon (blocked by Armor of Fafnir)', 0] : ['Perfect summon', this.s.perfectBonus]);
       if (p === b.attacker && b.forced) L.push(vessel ? ['Forced manifestation (Vessel of the Saint)', 0] : ['Forced manifestation after failing', -this.s.forcedPenalty]);
       // Singularity bonus
       const dearg = this.has(q, 'gaeDearg');
@@ -699,6 +705,8 @@ class Game {
       if (SE === 'casterPenalty' && c.myClass === 'Caster') minus(`${stage.name}: witch trial`, -100);
       if (SE === 'defenderBonus' && p === b.defender) L.push([`${stage.name}: was here first`, 100]);
       if (b.camlann[p]) L.push(['Battle of Camlann (fallen ally)', 150]);
+      if (this.has(q, 'kazikli')) minus('Kazikli Bey (from opponent)', q === b.defender ? -200 : -100);
+      if (this.has(q, 'gardens')) minus('Hanging Gardens poison (from opponent)', -50);
       // CEs
       for (const rec of b.played[p]) {
         const ce = CE[rec.ceId];
@@ -724,7 +732,7 @@ class Game {
   // What one played CE is worth to its owner (null = no line).
   cePower(ce, c) {
     switch (ce.effect) {
-      case 'cardBoost': return c.me.np === ce.card ? 150 : 50;
+      case 'cardBoost': return c.me.np.split('/').includes(ce.card) ? 150 : 50;
       case 'flat': return ce.amount;
       case 'blackGrail': return 300;
       case 'kaleidoscope': return this.battlesBefore(c.p) === 0 ? 250 : 50;
@@ -745,6 +753,17 @@ class Game {
       case 'ionioi': return 75 * this.team(c.p).filter(id => id !== c.me.id && this.inGame(c.p, id)).length;
       case 'prelati': return Math.min(250, 50 * (this.players[0].servants.defeated.length + this.players[1].servants.defeated.length));
       case 'hundred': return 50;
+      case 'rebellion': return c.oppClass === 'Saber' ? 200 : 100;
+      case 'fafnir': case 'kavacha': case 'casseur': case 'luminosite': return 50;
+      case 'phoebus': return c.att ? 150 : 0;
+      case 'sage': case 'amarantos': return 100;
+      case 'golem': return Math.min(240, 60 * this.players[c.p].ces.hand.length);
+      case 'ripper': return this.battle.stageId === 'london' ? 250 : 100;
+      case 'gardens': return c.def ? 100 : 0;
+      case 'warmonger': return 100 * this.battle.played[c.q].filter(x => !x.cancelled).length;
+      case 'blastedTree': return 200;
+      case 'bigCrunch': return 100 * this.grails(c.q);
+      case 'kazikli': case 'firstFolio': return null;
       default: return null; // effects that aren't Power (Trueshot, Necromancy, Rule Breaker, …)
     }
   }
@@ -761,6 +780,9 @@ class Game {
     if (!won) {
       if (E === 'noDefeat') return ['hand', ''];
       if (this.has(p, 'surviveDefeat')) return ['hand', ' (Volumen Hydrargyrum)'];
+      if (this.has(p, 'luminosite') || this.has(this.other(p), 'luminosite')) return ['hand', ' (Luminosité Eternelle)'];
+      if (this.has(p, 'kavacha')) return ['hand', ' (Kavacha and Kundala)'];
+      if (this.has(p, 'amarantos') && SV[this.battle.servants[this.other(p)]].power < SV[servantId].power) return ['hand', ' (Andreias Amarantos)'];
       if (this.has(p, 'hundred')) return ['resting', ' (Delusional Illusion: he rests instead)'];
       // Heracles' God Hand plays itself from the CE hand
       const god = pl.ces.hand.find(id => CE[id].effect === 'godHand' && CE[id].servant === servantId);
@@ -777,6 +799,7 @@ class Game {
       return ['defeated', this.has(p, 'necromancy') ? ' (Necromancy failed)' : ''];
     }
     if (this.has(p, 'blackGrail')) return ['defeated', ' (The Black Grail)'];
+    if (this.has(p, 'blastedTree') || this.has(this.other(p), 'blastedTree')) return ['defeated', ' (Blasted Tree)'];
     return ['hand', ''];
   }
 

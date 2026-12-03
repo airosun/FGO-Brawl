@@ -45,5 +45,21 @@ Recommended: the CE art, square or close to it, about 200 x 200 px.
 | library-of-the-hundred-personas.png | Library of the Hundred Personas (Bond CE: Hassan of the Hundred Personas) |
 | shaytans-arm.png | Shaytan's Arm (Bond CE: Hassan of the Cursed Arm) |
 | black-knights-helmet.png | Black Knight's Helmet (Bond CE: Lancelot) |
+| who-am-i.png | Who Am I? (Bond CE: Mordred) |
+| das-rheingold.png | Das Rheingold (Bond CE: Siegfried) |
+| triumph-of-the-impaler.png | Triumph of the Impaler (Bond CE: Vlad III) |
+| light-of-the-deprived.png | Light of the Deprived (Bond CE: Karna) |
+| golden-apple.png | Golden Apple (Bond CE: Atalanta) |
+| teaching-learning.png | Teaching, Learning (Bond CE: Chiron) |
+| what-encapsulates-the-world.png | What Encapsulates the World (Bond CE: Achilles) |
+| otherworldly-mystical-horse.png | Otherworldly Mystical Horse (Bond CE: Astolfo) |
+| really-convenient.png | Really Convenient (Bond CE: William Shakespeare) |
+| a-certain-truth-and-death.png | A Certain Truth and Death (Bond CE: Avicebron) |
+| a-misty-night-in-london.png | A Misty Night in London (Bond CE: Jack the Ripper) |
+| uncertain-glass.png | Uncertain Glass (Bond CE: Semiramis) |
+| insurrection.png | Insurrection (Bond CE: Spartacus) |
+| path-to-humanity.png | Path to Humanity (Bond CE: Frankenstein) |
+| revelation-from-heaven.png | Revelation from Heaven (Bond CE: Jeanne d'Arc) |
+| amakusa-shirous-rally-flag.png | Amakusa Shirō's Rally Flag (Bond CE: Amakusa Shirō) |
 
 Use lowercase `.png` file names exactly as listed: the server is case-sensitive, so `EMIYA.PNG` won't be found. Anything without an image falls back to the text design.

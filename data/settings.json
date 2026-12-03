@@ -11,7 +11,10 @@
     "Rider",
     "Caster",
     "Assassin",
-    "Berserker"
+    "Berserker",
+    "Ruler",
+    "Avenger",
+    "Moon Cancer"
   ],
   "affinity": {
     "Saber": "Lancer",
@@ -19,7 +22,10 @@
     "Archer": "Saber",
     "Rider": "Caster",
     "Caster": "Assassin",
-    "Assassin": "Rider"
+    "Assassin": "Rider",
+    "Ruler": "Moon Cancer",
+    "Moon Cancer": "Avenger",
+    "Avenger": "Ruler"
   },
   "summon": {
     "emptyZone": 0.3,

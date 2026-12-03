@@ -264,3 +264,20 @@ test("Diarmuid's Gáe Dearg removes the opponent's Singularity bonus", () => {
   const s = g.scoreBattle();
   assert.ok(s[0].lines.some(([l, v]) => /cut by Gáe Dearg/.test(l) && v === 0));
 });
+
+test('Extra triangle: Avenger beats Ruler (and Ruler beats Moon Cancer)', () => {
+  const { affinityBeats, SETTINGS } = require('../src/engine');
+  assert.equal(affinityBeats(SETTINGS, 'Ruler', 'Moon Cancer', false), 'affinity');
+  assert.equal(affinityBeats(SETTINGS, 'Moon Cancer', 'Avenger', false), 'affinity');
+  assert.equal(affinityBeats(SETTINGS, 'Avenger', 'Ruler', false), 'affinity');
+  assert.equal(affinityBeats(SETTINGS, 'Ruler', 'Saber', false), null);
+});
+
+test("EMIYA's Arts/Buster NP gets +150 from both Projection and Verdant Sound", () => {
+  const g = new Game();
+  const c = { me: require('../data/servants.json').find(s => s.id === 'emiya') };
+  const ce = id => require('../src/engine').CES.find(x => x.id === id);
+  assert.equal(g.cePower(ce('projection'), c), 150);
+  assert.equal(g.cePower(ce('verdant-sound-of-destruction'), c), 150);
+  assert.equal(g.cePower(ce('gandr'), c), 50);
+});

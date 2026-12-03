@@ -88,7 +88,8 @@
     <h3>Class affinity</h3>
     <div class="wheel" id="knights"></div>
     <div class="wheel" id="cavalry"></div>
-    <p class="small muted">Knight vs Cavalry is even.</p>
+    <div class="wheel" id="extra"></div>
+    <p class="small muted">Matchups between the Knight, Cavalry and Extra groups are even.</p>
     <p><span id="bzk"></span> <b>Mad Enhancement:</b> whenever a Berserker is in the battle, the servant that was <b>summoned in</b> gets +100. A Berserker that attacks has the advantage over anyone; a Berserker that's attacked gives the attacker the advantage. Berserker vs Berserker: the one summoned in gets it.</p>
   </div>
 
@@ -158,7 +159,7 @@
 <script>
 {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const chip = c => `<span class="chip" style="background:var(--${c})">${classIcon(c, 13)}${c}</span>`;
+  const chip = c => `<span class="chip" style="background:var(--${c.replace(/\s+/g, '-')})">${classIcon(c, 13)}${c}</span>`;
   fetch('/api/data').then(r => r.json()).then(D => {
     const S = D.settings;
     document.getElementById('budget').textContent = S.powerBudget;
@@ -167,13 +168,14 @@
     const tri = a => [...a, a[0]].map(chip).join('<span class="arrow">beats</span>');
     document.getElementById('knights').innerHTML = tri(['Saber', 'Lancer', 'Archer']);
     document.getElementById('cavalry').innerHTML = tri(['Rider', 'Caster', 'Assassin']);
+    document.getElementById('extra').innerHTML = tri(['Ruler', 'Moon Cancer', 'Avenger']);
     document.getElementById('bzk').innerHTML = chip('Berserker');
     const classes = S.classOrder;
     const fr = { Gold: 'Lostbelt', Silver: 'Singularity', Bronze: 'Pseudo-Singularity' };
     const sname = id => (D.servants.find(f => f.id === id) || {}).name || id;
     document.getElementById('servantTable').innerHTML = '<tr><th>Servant</th><th>Class</th><th>Rarity</th><th>Max ATK</th><th>Max HP</th><th>NP</th><th>Power</th><th>Bond CE</th></tr>' +
       D.servants.map(f => { const b = D.ces.find(c => c.bond && c.servant === f.id);
-        return `<tr><td><b>${esc(f.name)}</b></td><td>${chip(f.class)}</td><td>${'★'.repeat(f.rarity)}</td><td class="num">${f.atk}</td><td class="num">${f.hp}</td><td>${esc(f.npName)} <span class="np np-${f.np}">${f.np}</span></td><td class="num"><b>${f.power}</b></td><td>${b ? `<b>${esc(b.name)}</b>: ${esc(b.text)}` : ''}</td></tr>`; }).join('');
+        return `<tr><td><b>${esc(f.name)}</b></td><td>${chip(f.class)}</td><td>${'★'.repeat(f.rarity)}</td><td class="num">${f.atk}</td><td class="num">${f.hp}</td><td>${esc(f.npName)} ${f.np.split('/').map(c => `<span class="np np-${c}">${c}</span>`).join(' ')}</td><td class="num"><b>${f.power}</b></td><td>${b ? `<b>${esc(b.name)}</b>: ${esc(b.text)}` : ''}</td></tr>`; }).join('');
     document.getElementById('stageTable').innerHTML = `<tr><th>Name</th><th>Type</th>${classes.map(c => `<th>${c}</th>`).join('')}<th>Rule</th></tr>` +
       ['Silver', 'Bronze', 'Gold'].flatMap(f => D.stages.filter(s => s.frame === f)).map(s =>
         `<tr><td><b>${esc(s.name)}</b><br><span class="small muted">${esc(s.lore || '')}</span></td><td>${fr[s.frame]}</td>${classes.map(c => { const v = s.bonus[c]; return `<td class="num ${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${v}</td>`; }).join('')}<td>${esc(s.text || '')}</td></tr>`).join('');

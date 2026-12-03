@@ -70,7 +70,7 @@ function buildLoadout(rng = Math.random, budget = SETTINGS.powerBudget) {
   const ceValue = ce => {
     if (ce.bond) return 150;
     switch (ce.effect) {
-      case 'cardBoost': return 50 + 100 * team.filter(f => f.np === ce.card).length / 3;
+      case 'cardBoost': return 50 + 100 * team.filter(f => f.np.split('/').includes(ce.card)).length / 3;
       case 'flat': return ce.amount;
       case 'blackGrail': return 170;
       case 'kaleidoscope': return 150;
@@ -219,6 +219,8 @@ function decide(game, seat, level = 'normal', rng = Math.random) {
       if (ce.effect === 'gaeBolg') gain += margin(after) >= -100 ? 200 : 0;
       if (ce.effect === 'shapelessIsle') gain += 80;
       if (ce.effect === 'zabaniya') gain += 90;
+      if (['kavacha', 'luminosite', 'amarantos'].includes(ce.effect)) gain += 60;
+      if (ce.effect === 'blastedTree') gain -= 60;
       if (ce.effect === 'hundred') gain += 40;
       if (ce.effect === 'blackGrail' && SV[b.servants[seat]].power >= 500 && game.grails(seat) < 2) gain -= 120;
       if (!bestPlay || gain > bestPlay.gain) bestPlay = { gain, action: { type: 'battleCE', ceId } };

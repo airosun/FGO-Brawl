@@ -29,12 +29,16 @@ function ceCard(ce, { tag = 'div', sel = false, dim = false, attrs = '', extra =
     <span class="rar">${stars(ce.rarity)}</span><span class="cost">Cost ${ce.cost}</span>
     ${ce.bond ? `<span class="sig-tag">Bond · ${esc(SV(ce.servant).name)}</span>` : `<span class="ttag">${TIMING[ce.timing]}</span>`}<b>${esc(ce.name)}</b><span>${esc(ce.text)}</span>${helps ? `<em class="helps-tag">${helps}</em>` : ''}${extra}</${tag}>`;
 }
-const chip = cls => `<span class="chip" style="background:var(--${cls})">${classIcon(cls, 13)}${cls}</span>`;
+const chip = cls => `<span class="chip" style="background:${cvar(cls)}">${classIcon(cls, 13)}${cls}</span>`;
 const send = a => socket.emit('action', a);
 const isMe = p => game && p === game.you;
 const who = p => (isMe(p) ? 'You' : esc(game.players[p].name));
 const sideCls = p => (isMe(p) ? 'you' : 'them');
 const CLASS_ORDER = () => D.settings.classOrder;
+// CSS color variable for a class ("Moon Cancer" -> var(--Moon-Cancer))
+// NP card chips (EMIYA has two: Arts/Buster)
+const npChips = np => np.split('/').map(c => `<span class="np np-${c}">${c}</span>`).join(' ');
+const cvar = cls => `var(--${String(cls).replace(/\s+/g, '-')})`;
 
 // Log lines: CE and Singularity names get a hover/tap tooltip with their effect.
 let tipTerms = null;
@@ -138,7 +142,7 @@ function stageCard(st, opts = {}) {
   const front = st ? `<div class="face front ${st.frame}">
       <div class="title"><span class="nm">${esc(st.name)}</span><span class="fr">${FRAME_NAME[st.frame]}</span></div>
       <div class="art">${cardArt(st)}<img src="/images/singularities/${imageName('singularities', st.id)}.png" alt="" loading="lazy" onerror="this.remove()"></div>
-      <div class="stats ${opts.hl && opts.hl.length ? 'has-hl' : ''}">${CLASS_ORDER().map(c => { const v = st.bonus[c]; return `<span class="${opts.hl && opts.hl.includes(c) ? 'hl' : ''}"><span><i style="background:var(--${c})"></i>${c}</span><b class="${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${v}</b></span>`; }).join('')}</div>
+      <div class="stats ${opts.hl && opts.hl.length ? 'has-hl' : ''}">${CLASS_ORDER().map(c => { const v = st.bonus[c]; return `<span class="${opts.hl && opts.hl.includes(c) ? 'hl' : ''}"><span><i style="background:${cvar(c)}"></i>${c}</span><b class="${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${v}</b></span>`; }).join('')}</div>
       ${st.text ? `<div class="rule">${esc(st.text)}</div>` : ''}
     </div>` : '<div class="face front Silver"></div>';
   const tagName = opts.tag ? `<span class="tag">${opts.tag}</span>` : '';
@@ -152,12 +156,12 @@ const imgTag = (folder, id, cls = '') => `<img class="${cls}" src="/images/${fol
 function token(id, opts = {}) {
   const f = SV(id);
   const el = opts.attrs ? 'button' : 'div';
-  return `<${el} class="token ${opts.side || ''} ${opts.sel ? 'sel' : ''} ${opts.out ? 'out' : ''}" data-hasimg style="--c:var(--${f.class})" ${opts.attrs || ''}>${imgTag('servant-cards', id, 'portrait')}<span class="nm">${esc(f.name)}</span>${chip(f.class)}<span class="pw">${f.power}</span>${opts.label ? `<span class="tlabel">${opts.label}</span>` : ''}</${el}>`;
+  return `<${el} class="token ${opts.side || ''} ${opts.sel ? 'sel' : ''} ${opts.out ? 'out' : ''}" data-hasimg style="--c:${cvar(f.class)}" ${opts.attrs || ''}>${imgTag('servant-cards', id, 'portrait')}<span class="nm">${esc(f.name)}</span>${chip(f.class)}<span class="pw">${f.power}</span>${opts.label ? `<span class="tlabel">${opts.label}</span>` : ''}</${el}>`;
 }
 // A servant standing on a Singularity (the only place battle sprites are used): their sprite on a round base, like a figure on a stand.
 function figure(id, side, faceRight = false) {
   const f = SV(id);
-  return `<div class="figure ${side} ${faceRight ? 'face-right' : ''}" data-hasimg style="--cls:var(--${f.class})">${imgTag('servant-sprites', id, 'fig-img')}<div class="fig-fallback">${esc(f.name)}</div>
+  return `<div class="figure ${side} ${faceRight ? 'face-right' : ''}" data-hasimg style="--cls:${cvar(f.class)}">${imgTag('servant-sprites', id, 'fig-img')}<div class="fig-fallback">${esc(f.name)}</div>
     <div class="base"><img class="base-emblem" src="${CLASS_ICON_URL(f.class)}" alt="" aria-hidden="true" onerror="this.remove()"></div><span class="fig-class"><b>${esc(f.name)}</b> ${f.power} · ${f.class}</span></div>`;
 }
 
@@ -165,26 +169,26 @@ function figure(id, side, faceRight = false) {
 function affinitySvg() {
   const r = 38;
   const tri = (names, cx) => {
-    const pts = names.map((cl, i) => { const a = -Math.PI / 2 + (i * Math.PI * 2) / 3; return { cl, x: cx + 92 * Math.cos(a), y: 150 + 92 * Math.sin(a) }; });
+    const pts = names.map((cl, i) => { const a = -Math.PI / 2 + (i * Math.PI * 2) / 3; return { cl, x: cx + 92 * Math.cos(a), y: 172 + 92 * Math.sin(a) }; });
     const arrows = pts.map((p, i) => {
       const q = pts[(i + 1) % 3];
       const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len;
       return `<line x1="${p.x + ux * (r + 5)}" y1="${p.y + uy * (r + 5)}" x2="${q.x - ux * (r + 9)}" y2="${q.y - uy * (r + 9)}" stroke="#aebbd9" stroke-width="3" marker-end="url(#wa)"/>`;
     }).join('');
-    const nodes = pts.map(p => `<g><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="var(--${p.cl})"/>
+    const nodes = pts.map(p => `<g><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${cvar(p.cl)}"/>
       <image href="${CLASS_ICON_URL(p.cl)}" x="${p.x - 26}" y="${p.y - 30}" width="52" height="52"/>
       <text x="${p.x}" y="${p.y + r + 16}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${p.cl}</text></g>`).join('');
     return arrows + nodes;
   };
-  return `<svg viewBox="0 0 520 300" width="100%" style="max-width:500px" role="img" aria-label="Class affinity: Saber beats Lancer, Lancer beats Archer, Archer beats Saber; Rider beats Caster, Caster beats Assassin, Assassin beats Rider">
+  return `<svg viewBox="0 0 780 320" width="100%" role="img" aria-label="Class affinity: Saber beats Lancer, Lancer beats Archer, Archer beats Saber; Rider beats Caster, Caster beats Assassin, Assassin beats Rider; Ruler beats Moon Cancer, Moon Cancer beats Avenger, Avenger beats Ruler">
     <defs><marker id="wa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#aebbd9"/></marker></defs>
-    <text x="130" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#e8c766">Knights</text><text x="390" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#e8c766">Cavalry</text>
-    ${tri(['Saber', 'Lancer', 'Archer'], 130)}${tri(['Rider', 'Caster', 'Assassin'], 390)}</svg>`;
+    <text x="130" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#e8c766">Knights</text><text x="390" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#e8c766">Cavalry</text><text x="650" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#e8c766">Extra</text>
+    ${tri(['Saber', 'Lancer', 'Archer'], 130)}${tri(['Rider', 'Caster', 'Assassin'], 390)}${tri(['Ruler', 'Moon Cancer', 'Avenger'], 650)}</svg>`;
 }
 function showWheel() {
   const m = document.getElementById('modal');
-  m.innerHTML = `<div class="modal-card" role="dialog" aria-label="Class affinity"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Class affinity</h2><button class="ghost" id="closeWheel">Close</button></div>
-    ${affinitySvg()}<p class="small" style="text-align:left">Each arrow points to the class it beats. If your servant's class beats your opponent's, it gets <b>+${D.settings.classAdvantage}</b> in the battle. Knight vs Cavalry is even.</p>
+  m.innerHTML = `<div class="modal-card" role="dialog" aria-label="Class affinity" style="max-width:720px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Class affinity</h2><button class="ghost" id="closeWheel">Close</button></div>
+    ${affinitySvg()}<p class="small" style="text-align:left">Each arrow points to the class it beats. If your servant's class beats your opponent's, it gets <b>+${D.settings.classAdvantage}</b> in the battle. Matchups between the three groups are even.</p>
     <p class="small" style="text-align:left">${chip('Berserker')} <b>Mad Enhancement:</b> whenever a Berserker is in the battle, the servant that was <b>summoned in</b> gets <b>+${D.settings.classAdvantage}</b>. A Berserker hits hard when it attacks and is easy prey when it's attacked.</p></div>`;
   m.hidden = false;
   document.getElementById('closeWheel').onclick = () => (m.hidden = true);
@@ -263,7 +267,7 @@ function playEvent(e) {
       const f = SV(e.servants[p]);
       const dead = !e.saved || !e.saved[p];
       return `<div class="dko-fighter ${sideCls(p)} ${dead ? 'dead' : 'saved'}"><div class="small"><b>${who(p)}</b></div>
-        <div class="dko-pic" data-hasimg style="--c:var(--${f.class})">${imgTag('servant-cards', f.id, 'dko-img')}${dead ? `<div class="skull">${SKULL_SVG}</div>` : ''}</div>
+        <div class="dko-pic" data-hasimg style="--c:${cvar(f.class)}">${imgTag('servant-cards', f.id, 'dko-img')}${dead ? `<div class="skull">${SKULL_SVG}</div>` : ''}</div>
         <div class="fname">${esc(f.name)}</div>${chip(f.class)}<div class="small">${dead ? 'Defeated' : `Saved${e.savedBy && e.savedBy[p] ? ` by ${esc(e.savedBy[p])}` : ''}`}</div></div>`;
     };
     fx(`<div class="fxcard pop dko-card"><div class="small muted">${esc(st.name)}</div>
@@ -385,7 +389,7 @@ function renderWaiting() {
 
 // What a CE does for your team, for the highlight on the CE page.
 function helpsText(ce, team) {
-  if (ce.effect === 'cardBoost') { const h = team.filter(f => f.np === ce.card); return h.length ? `+150 for ${h.map(f => esc(f.name)).join(', ')}` : ''; }
+  if (ce.effect === 'cardBoost') { const h = team.filter(f => f.np.split('/').includes(ce.card)); return h.length ? `+150 for ${h.map(f => esc(f.name)).join(', ')}` : ''; }
   if (ce.effect === 'ownClass') { const h = team.filter(f => f.class === ce.class); return h.length ? `+150 for ${h.map(f => esc(f.name)).join(', ')}` : ''; }
   if (ce.effect === 'lowRarity') { const h = team.filter(f => f.rarity <= 3); return h.length ? `+100 for ${h.map(f => esc(f.name)).join(', ')}` : ''; }
   return '';
@@ -424,7 +428,7 @@ function renderLoadout() {
   </div>`;
 
   const classChips = (key, extra = []) => `<div class="chips" role="group" aria-label="Filter by class">${[['all', 'All'], ...extra, ...CLASS_ORDER().map(c => [c, c])].map(([v, l]) =>
-    `<button class="fchip ${ui[key] === v ? 'on' : ''}" data-filter="${key}" data-val="${v}" ${CLASS_ORDER().includes(v) ? `style="--fc:var(--${v})"` : ''}>${CLASS_ORDER().includes(v) ? classIcon(v, 14) + ' ' : ''}${l}</button>`).join('')}</div>`;
+    `<button class="fchip ${ui[key] === v ? 'on' : ''}" data-filter="${key}" data-val="${v}" ${CLASS_ORDER().includes(v) ? `style="--fc:${cvar(v)}"` : ''}>${CLASS_ORDER().includes(v) ? classIcon(v, 14) + ' ' : ''}${l}</button>`).join('')}</div>`;
 
   let body = '';
   if (step === 1) {
@@ -439,7 +443,7 @@ function renderLoadout() {
         const sel = ui.servants.includes(f.id);
         const tooMuch = !sel && (ui.servants.length >= 3 || power + f.power > budget);
         const bd = BOND(f.id);
-        return `<button class="card fcard ${sel ? 'sel' : ''} ${tooMuch ? 'dim' : ''}" data-f="${f.id}" data-hasimg ${bd ? `title="Bond CE: ${esc(bd.name)} (cost ${bd.cost}). ${esc(bd.text)}"` : ''}>${imgTag('servant-cards', f.id, 'thumb')}<span><b>${esc(f.name)}</b>${chip(f.class)}<span class="small"><span class="rar">${stars(f.rarity)}</span> · ${f.power}</span><span class="small muted">No.${esc(f.num)} · ${esc(f.npName)} <span class="np np-${f.np}">${f.np}</span></span>${bd ? `<span class="sig-line small">Bond: ${esc(bd.name)}</span>` : ''}</span></button>`;
+        return `<button class="card fcard ${sel ? 'sel' : ''} ${tooMuch ? 'dim' : ''}" data-f="${f.id}" data-hasimg ${bd ? `title="Bond CE: ${esc(bd.name)} (cost ${bd.cost}). ${esc(bd.text)}"` : ''}>${imgTag('servant-cards', f.id, 'thumb')}<span><b>${esc(f.name)}</b>${chip(f.class)}<span class="small"><span class="rar">${stars(f.rarity)}</span> · ${f.power}</span><span class="small muted">No.${esc(f.num)} · ${esc(f.npName)} ${npChips(f.np)}</span>${bd ? `<span class="sig-line small">Bond: ${esc(bd.name)}</span>` : ''}</span></button>`;
       }).join('')}</div></div>`;
   } else if (step === 2) {
     // how much a Singularity gives the picked servants, and filters by class
@@ -671,7 +675,7 @@ function statsHtml() {
   };
   const mvpCard = p => { const m = mvp(p); if (!m) return ''; const [id, x] = m;
     const f = SV(id);
-    return `<div class="mvp ${sideCls(p)}" data-hasimg><div class="mvp-pic" style="--c:var(--${f.class})">${imgTag('servant-cards', id, 'mvp-img')}</div><div class="mvp-text"><div class="small muted">${p === you ? 'Your' : 'Their'} MVP</div><b class="mvp-name">${esc(f.name)}</b><div>${chip(f.class)} <b>${f.power}</b> Power</div><div class="small">${x.wins} battle win${x.wins === 1 ? '' : 's'} · ${x.kos} defeated · manifested ${x.manifested}/${x.summons}</div></div></div>`; };
+    return `<div class="mvp ${sideCls(p)}" data-hasimg><div class="mvp-pic" style="--c:${cvar(f.class)}">${imgTag('servant-cards', id, 'mvp-img')}</div><div class="mvp-text"><div class="small muted">${p === you ? 'Your' : 'Their'} MVP</div><b class="mvp-name">${esc(f.name)}</b><div>${chip(f.class)} <b>${f.power}</b> Power</div><div class="small">${x.wins} battle win${x.wins === 1 ? '' : 's'} · ${x.kos} defeated · manifested ${x.manifested}/${x.summons}</div></div></div>`; };
   const title = g.winner === 'draw' ? 'Draw' : g.winner === you ? 'Victory!' : 'Defeat';
   return `<div class="stats-screen">
     <div class="stats-title ${g.winner === you ? 'win' : g.winner === 'draw' ? '' : 'lose'}">${title}</div>
@@ -713,7 +717,7 @@ function showWinner() {
     <div class="stats-title ${w === null ? '' : w === g.you ? 'win' : 'lose'}">${w === null ? 'Draw!' : w === g.you ? 'Victory!' : 'Defeat'}</div>
     <p style="margin:4px 0 0;font-size:18px">${w === null ? esc(g.endReason) : `<b>${esc(g.players[w].name)}</b> wins the Holy Grail War`}</p>
     ${w !== null ? `<p class="small muted" style="margin:2px 0 0">${esc(g.endReason)}</p>` : ''}
-    ${f ? `<div class="winner-mvp" data-hasimg><div class="mvp-label">MVP</div><div class="winner-card-art ${sideCls(w)}" data-hasimg style="--c:var(--${f.class})">${imgTag('servant-cards', f.id, 'card-art')}<div class="fig-fallback">${esc(f.name)}</div></div>
+    ${f ? `<div class="winner-mvp" data-hasimg><div class="mvp-label">MVP</div><div class="winner-card-art ${sideCls(w)}" data-hasimg style="--c:${cvar(f.class)}">${imgTag('servant-cards', f.id, 'card-art')}<div class="fig-fallback">${esc(f.name)}</div></div>
       <div class="mvp-name" style="font-size:26px">${esc(f.name)}</div><div>${chip(f.class)} <b>${f.power}</b> Power</div>
       <div class="small muted">${m[1].wins} battle win${m[1].wins === 1 ? '' : 's'} · ${m[1].kos} defeated · manifested ${m[1].manifested}/${m[1].summons}</div></div>` : ''}
     <div class="row" style="justify-content:center;margin-top:14px"><button id="winStats">View stats</button><button class="ghost" id="winClose">Close</button></div></div>`;
@@ -784,7 +788,7 @@ function battleHtml() {
   const b = game.battle, you = game.you, st = S(b.stageId);
   const key = `${b.uid}:${b.servants[0]}:${b.servants[1]}`;
   const side = p => { const f = SV(b.servants[p]); const lead = b.leader === p; return `<div class="fighter ${sideCls(p)} ${lead ? 'leading' : ''}"><div class="small"><b>${who(p)}</b> · ${p === b.attacker ? 'summoned in' : 'defending'}${lead ? ' · <b>winning</b>' : ''}</div>
-    <div class="sb-head" data-hasimg>${imgTag('servant-cards', f.id, 'sb-card')}<div><div class="fname">${esc(f.name)}</div>${chip(f.class)} <span class="np np-${f.np}">${f.np}</span></div></div>
+    <div class="sb-head" data-hasimg>${imgTag('servant-cards', f.id, 'sb-card')}<div><div class="fname">${esc(f.name)}</div>${chip(f.class)} ${npChips(f.np)}</div></div>
     ${b.blocked && b.blocked[p] ? `<div class="small neg">Can't play CEs (${esc(b.blocked[p])})</div>` : ''}
     ${scoreList(b.score[p].lines, b.score[p].total, `${key}:${p}`)}</div>`; };
   const mine = b.toAct === you;

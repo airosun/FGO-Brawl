@@ -20,5 +20,21 @@ Recommended: portrait card art (like FGO's servant cards), about 300 x 400 px. T
 | hassan-hundred.png | Hassan of the Hundred Personas |
 | hassan-cursed.png | Hassan of the Cursed Arm |
 | lancelot.png | Lancelot |
+| mordred.png | Mordred |
+| siegfried.png | Siegfried |
+| vlad.png | Vlad III |
+| karna.png | Karna |
+| atalanta.png | Atalanta |
+| chiron.png | Chiron |
+| achilles.png | Achilles |
+| astolfo.png | Astolfo |
+| shakespeare.png | William Shakespeare |
+| avicebron.png | Avicebron |
+| jack.png | Jack the Ripper |
+| semiramis.png | Semiramis |
+| spartacus.png | Spartacus |
+| frankenstein.png | Frankenstein |
+| jeanne.png | Jeanne d'Arc |
+| amakusa.png | Amakusa Shirō |
 
 Use lowercase `.png` file names exactly as listed: the server is case-sensitive, so `EMIYA.PNG` won't be found. Anything without an image falls back to the text design.
