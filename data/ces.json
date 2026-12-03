@@ -1,0 +1,262 @@
+[
+  {
+    "id": "verdant-sound-of-destruction",
+    "name": "Verdant Sound of Destruction",
+    "rarity": 4,
+    "cost": 9,
+    "timing": "battle",
+    "effect": "cardBoost",
+    "text": "+150 if your servant has a Buster Noble Phantasm. Otherwise +50.",
+    "lore": "Buster performance up",
+    "card": "Buster"
+  },
+  {
+    "id": "projection",
+    "name": "Projection",
+    "rarity": 4,
+    "cost": 9,
+    "timing": "battle",
+    "effect": "cardBoost",
+    "text": "+150 if your servant has an Arts Noble Phantasm. Otherwise +50.",
+    "lore": "Arts performance up",
+    "card": "Arts"
+  },
+  {
+    "id": "gandr",
+    "name": "Gandr",
+    "rarity": 4,
+    "cost": 9,
+    "timing": "battle",
+    "effect": "cardBoost",
+    "text": "+150 if your servant has a Quick Noble Phantasm. Otherwise +50.",
+    "lore": "Quick performance up",
+    "card": "Quick"
+  },
+  {
+    "id": "heavens-feel",
+    "name": "Heaven's Feel",
+    "rarity": 5,
+    "cost": 12,
+    "timing": "battle",
+    "effect": "flat",
+    "text": "+200.",
+    "lore": "Noble Phantasm damage up",
+    "amount": 200
+  },
+  {
+    "id": "the-black-grail",
+    "name": "The Black Grail",
+    "rarity": 5,
+    "cost": 12,
+    "timing": "battle",
+    "effect": "blackGrail",
+    "text": "+300. After the battle your servant is defeated, even if it wins (you still get the Holy Grail).",
+    "lore": "Huge NP damage up, but drains HP every turn"
+  },
+  {
+    "id": "kaleidoscope",
+    "name": "Kaleidoscope",
+    "rarity": 5,
+    "cost": 12,
+    "timing": "battle",
+    "effect": "kaleidoscope",
+    "text": "+250 if this is your servant's first battle of the game. Otherwise +50.",
+    "lore": "Start the battle with 80% NP"
+  },
+  {
+    "id": "prisma-cosmos",
+    "name": "Prisma Cosmos",
+    "rarity": 5,
+    "cost": 12,
+    "timing": "battle",
+    "effect": "prisma",
+    "text": "+50, plus +75 for each battle this servant has already fought this game.",
+    "lore": "Gain NP every turn"
+  },
+  {
+    "id": "volumen-hydrargyrum",
+    "name": "Volumen Hydrargyrum",
+    "rarity": 5,
+    "cost": 12,
+    "timing": "battle",
+    "effect": "surviveDefeat",
+    "text": "If your servant loses this battle, it goes back to your hand instead of being defeated.",
+    "lore": "Invincible 3 times"
+  },
+  {
+    "id": "vessel-of-the-saint",
+    "name": "Vessel of the Saint",
+    "rarity": 5,
+    "cost": 12,
+    "timing": "battle",
+    "effect": "vessel",
+    "text": "+50. Your servant ignores negative Singularity bonuses and penalties this battle.",
+    "lore": "Immune to debuffs 3 times"
+  },
+  {
+    "id": "iron-willed-training",
+    "name": "Iron-Willed Training",
+    "rarity": 4,
+    "cost": 9,
+    "timing": "battle",
+    "effect": "defenderBoost",
+    "text": "+150 if your servant was already standing on this Singularity.",
+    "lore": "Defense up",
+    "amount": 150
+  },
+  {
+    "id": "jack-o-lantern",
+    "name": "Jack-o'-lantern",
+    "rarity": 3,
+    "cost": 5,
+    "timing": "battle",
+    "effect": "flat",
+    "text": "+100.",
+    "lore": "Damage plus",
+    "amount": 100
+  },
+  {
+    "id": "fruitful",
+    "name": "Fruitful",
+    "rarity": 2,
+    "cost": 3,
+    "timing": "battle",
+    "effect": "flat",
+    "text": "+50.",
+    "lore": "Start the battle with a little NP",
+    "amount": 50
+  },
+  {
+    "id": "mana-gauge",
+    "name": "Mana Gauge",
+    "rarity": 3,
+    "cost": 5,
+    "timing": "battle",
+    "effect": "vsClass",
+    "text": "+150 if the opposing servant is a Caster.",
+    "lore": "Special attack against Casters",
+    "class": "Caster"
+  },
+  {
+    "id": "motored-cuirassier",
+    "name": "Motored Cuirassier",
+    "rarity": 3,
+    "cost": 5,
+    "timing": "battle",
+    "effect": "vsClass",
+    "text": "+150 if the opposing servant is a Rider.",
+    "lore": "Special attack against Riders",
+    "class": "Rider"
+  },
+  {
+    "id": "storch-ritter",
+    "name": "Storch Ritter",
+    "rarity": 3,
+    "cost": 5,
+    "timing": "battle",
+    "effect": "ownClass",
+    "text": "+150 if your servant is a Berserker.",
+    "lore": "NP damage up when a Berserker equips it",
+    "class": "Berserker"
+  },
+  {
+    "id": "fate-gudaguda-order",
+    "name": "Fate/GUDAGUDA Order",
+    "rarity": 3,
+    "cost": 5,
+    "timing": "battle",
+    "effect": "lowRarity",
+    "text": "+100 if your servant is 3★ or lower. Otherwise +10.",
+    "lore": "Everything up by 1%"
+  },
+  {
+    "id": "rins-pendant",
+    "name": "Rin's Pendant",
+    "rarity": 3,
+    "cost": 5,
+    "timing": "instant",
+    "effect": "rin",
+    "text": "Play when your servant made a Perfect summon into this battle: the Perfect summon is worth +100 instead of +30.",
+    "lore": "Critical damage up"
+  },
+  {
+    "id": "dragons-meridian",
+    "name": "Dragon's Meridian",
+    "rarity": 3,
+    "cost": 5,
+    "timing": "instant",
+    "effect": "meridian",
+    "text": "Play when this is your servant's first battle of the game: +100.",
+    "lore": "Start the battle with 30% NP"
+  },
+  {
+    "id": "parted-sea",
+    "name": "Parted Sea",
+    "rarity": 3,
+    "cost": 5,
+    "timing": "instant",
+    "effect": "evade",
+    "text": "Play when an enemy servant is summoned onto a Singularity your servant holds: it evades. No battle happens, and the enemy servant goes back to its owner's hand.",
+    "lore": "Evade once"
+  },
+  {
+    "id": "trueshot",
+    "name": "Trueshot",
+    "rarity": 3,
+    "cost": 5,
+    "timing": "instant",
+    "effect": "trueshot",
+    "text": "Play when your opponent has played an Instant CE in this battle: cancel it.",
+    "lore": "Sure Hit"
+  },
+  {
+    "id": "covering-fire",
+    "name": "Covering Fire",
+    "rarity": 4,
+    "cost": 9,
+    "timing": "instant",
+    "effect": "coveringFire",
+    "text": "Play when your opponent has played a Battle CE in this battle: +100.",
+    "lore": "Damage plus 400 and critical damage up"
+  },
+  {
+    "id": "necromancy",
+    "name": "Necromancy",
+    "rarity": 4,
+    "cost": 9,
+    "timing": "instant",
+    "effect": "necromancy",
+    "text": "Play when your servant is losing this battle: if it loses, roll. On a 50% chance it goes back to your hand instead of being defeated.",
+    "lore": "Chance of Guts"
+  },
+  {
+    "id": "battle-of-camlann",
+    "name": "Battle of Camlann",
+    "rarity": 3,
+    "cost": 5,
+    "timing": "instant",
+    "effect": "camlann",
+    "text": "Play when your servant is losing this battle: if it is defeated, your next servant to battle gets +150.",
+    "lore": "Charge allies' NP when defeated"
+  },
+  {
+    "id": "meditation",
+    "name": "Meditation",
+    "rarity": 1,
+    "cost": 1,
+    "timing": "beforeSummon",
+    "effect": "peek",
+    "text": "Before you summon: look at one face-down Singularity.",
+    "lore": "Debuff resistance up"
+  },
+  {
+    "id": "preemption",
+    "name": "Preemption",
+    "rarity": 1,
+    "cost": 1,
+    "timing": "beforeSummon",
+    "effect": "preempt",
+    "text": "Before you summon: this turn's summoning zone is 10% wider (+10% chance in Luck mode).",
+    "lore": "Quick performance up"
+  }
+]

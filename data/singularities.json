@@ -1,0 +1,376 @@
+[
+  {
+    "id": "fuyuki",
+    "name": "Fuyuki",
+    "frame": "Silver",
+    "bonus": {
+      "Saber": 100,
+      "Archer": 100,
+      "Lancer": 100,
+      "Rider": 100,
+      "Caster": 100,
+      "Assassin": 100,
+      "Berserker": 100
+    },
+    "effect": null,
+    "text": null,
+    "lore": "Singularity F: the Holy Grail War where all seven classes were summoned"
+  },
+  {
+    "id": "orleans",
+    "name": "Orleans",
+    "frame": "Silver",
+    "bonus": {
+      "Saber": 150,
+      "Archer": 0,
+      "Lancer": 50,
+      "Rider": 150,
+      "Caster": 0,
+      "Assassin": -100,
+      "Berserker": 100
+    },
+    "effect": null,
+    "text": null,
+    "lore": "First Singularity: dragonslayers and saints against the Dragon Witch"
+  },
+  {
+    "id": "septem",
+    "name": "Septem",
+    "frame": "Silver",
+    "bonus": {
+      "Saber": 200,
+      "Archer": 0,
+      "Lancer": 100,
+      "Rider": 50,
+      "Caster": -100,
+      "Assassin": 0,
+      "Berserker": 100
+    },
+    "effect": null,
+    "text": null,
+    "lore": "Second Singularity: Nero, Romulus and the Berserkers of Rome"
+  },
+  {
+    "id": "okeanos",
+    "name": "Okeanos",
+    "frame": "Silver",
+    "bonus": {
+      "Saber": -100,
+      "Archer": 50,
+      "Lancer": 50,
+      "Rider": 200,
+      "Caster": 0,
+      "Assassin": 0,
+      "Berserker": 150
+    },
+    "effect": null,
+    "text": null,
+    "lore": "Third Singularity: Drake's fleet and Heracles on the open sea"
+  },
+  {
+    "id": "london",
+    "name": "London",
+    "frame": "Silver",
+    "bonus": {
+      "Saber": 50,
+      "Archer": 0,
+      "Lancer": -100,
+      "Rider": 0,
+      "Caster": 150,
+      "Assassin": 200,
+      "Berserker": 50
+    },
+    "effect": null,
+    "text": null,
+    "lore": "Fourth Singularity: Jack the Ripper and the authors in the Demonic Fog"
+  },
+  {
+    "id": "e-pluribus-unum",
+    "name": "E Pluribus Unum",
+    "frame": "Silver",
+    "bonus": {
+      "Saber": 0,
+      "Archer": 100,
+      "Lancer": 100,
+      "Rider": 50,
+      "Caster": 0,
+      "Assassin": -100,
+      "Berserker": 200
+    },
+    "effect": null,
+    "text": null,
+    "lore": "Fifth Singularity: the war across America, Nightingale and Cú Alter"
+  },
+  {
+    "id": "camelot",
+    "name": "Camelot",
+    "frame": "Silver",
+    "bonus": {
+      "Saber": 100,
+      "Archer": 50,
+      "Lancer": 150,
+      "Rider": 50,
+      "Caster": -100,
+      "Assassin": 150,
+      "Berserker": 0
+    },
+    "effect": null,
+    "text": null,
+    "lore": "Sixth Singularity: the Lion King, the Knights of the Round and the Hassans"
+  },
+  {
+    "id": "babylonia",
+    "name": "Babylonia",
+    "frame": "Silver",
+    "bonus": {
+      "Saber": 0,
+      "Archer": 150,
+      "Lancer": 100,
+      "Rider": 100,
+      "Caster": 150,
+      "Assassin": 0,
+      "Berserker": -100
+    },
+    "effect": null,
+    "text": null,
+    "lore": "Seventh Singularity: Gilgamesh, Ishtar and the Goddess Alliance"
+  },
+  {
+    "id": "shinjuku",
+    "name": "Shinjuku",
+    "frame": "Bronze",
+    "bonus": {
+      "Saber": 0,
+      "Archer": 150,
+      "Lancer": 50,
+      "Rider": 50,
+      "Caster": -50,
+      "Assassin": 100,
+      "Berserker": 50
+    },
+    "effect": "defenderBonus",
+    "text": "The servant that was already standing here gets +100.",
+    "lore": "Moriarty's ambushes"
+  },
+  {
+    "id": "agartha",
+    "name": "Agartha",
+    "frame": "Bronze",
+    "bonus": {
+      "Saber": 50,
+      "Archer": 0,
+      "Lancer": 100,
+      "Rider": 150,
+      "Caster": 50,
+      "Assassin": -50,
+      "Berserker": 0
+    },
+    "effect": "lowerPowerBonus",
+    "text": "The servant with the lower printed Power gets +100.",
+    "lore": "Agartha's queens lift up the underdog"
+  },
+  {
+    "id": "shimousa",
+    "name": "Shimousa",
+    "frame": "Bronze",
+    "bonus": {
+      "Saber": 150,
+      "Archer": -50,
+      "Lancer": 50,
+      "Rider": 0,
+      "Caster": 0,
+      "Assassin": 100,
+      "Berserker": 50
+    },
+    "effect": "noClassAdvantage",
+    "text": "Class affinity doesn't apply in this battle.",
+    "lore": "Pure swordsmanship against the Seven Heroic Swordsmen"
+  },
+  {
+    "id": "salem",
+    "name": "Salem",
+    "frame": "Bronze",
+    "bonus": {
+      "Saber": 50,
+      "Archer": 100,
+      "Lancer": 50,
+      "Rider": 0,
+      "Caster": 0,
+      "Assassin": 150,
+      "Berserker": -50
+    },
+    "effect": "casterPenalty",
+    "text": "A Caster gets −100.",
+    "lore": "The witch trials"
+  },
+  {
+    "id": "solomon",
+    "name": "Solomon",
+    "frame": "Bronze",
+    "bonus": {
+      "Saber": 50,
+      "Archer": 50,
+      "Lancer": 50,
+      "Rider": 50,
+      "Caster": 50,
+      "Assassin": 50,
+      "Berserker": 50
+    },
+    "effect": "comebackBonus",
+    "text": "If you have fewer Holy Grails than your opponent, your servant gets +100.",
+    "lore": "Every Heroic Spirit answers the call in the final battle"
+  },
+  {
+    "id": "se-ra-ph",
+    "name": "SE.RA.PH",
+    "frame": "Bronze",
+    "bonus": {
+      "Saber": 100,
+      "Archer": 50,
+      "Lancer": 0,
+      "Rider": -50,
+      "Caster": 150,
+      "Assassin": 50,
+      "Berserker": 0
+    },
+    "effect": "highPowerPenalty",
+    "text": "A servant with printed Power 500 or more gets −100.",
+    "lore": "BB's Moon Cell holds back the strongest"
+  },
+  {
+    "id": "anastasia",
+    "name": "Anastasia",
+    "frame": "Gold",
+    "bonus": {
+      "Saber": 50,
+      "Archer": 100,
+      "Lancer": 50,
+      "Rider": 0,
+      "Caster": 100,
+      "Assassin": 50,
+      "Berserker": 0
+    },
+    "effect": "noItems",
+    "text": "No CEs can be played in this battle.",
+    "lore": "Nothing is spared in Yaga's frozen land"
+  },
+  {
+    "id": "gotterdammerung",
+    "name": "Götterdämmerung",
+    "frame": "Gold",
+    "bonus": {
+      "Saber": 100,
+      "Archer": 0,
+      "Lancer": 100,
+      "Rider": 50,
+      "Caster": 0,
+      "Assassin": 0,
+      "Berserker": 50
+    },
+    "effect": "doubleKO",
+    "text": "Ragnarök: both servants are defeated and nobody gets the Holy Grail.",
+    "lore": "The twilight of the gods"
+  },
+  {
+    "id": "sin",
+    "name": "SIN",
+    "frame": "Gold",
+    "bonus": {
+      "Saber": 50,
+      "Archer": 100,
+      "Lancer": 0,
+      "Rider": 100,
+      "Caster": 100,
+      "Assassin": 0,
+      "Berserker": 0
+    },
+    "effect": "noDefeat",
+    "text": "The losing servant isn't defeated. It goes back to its owner's hand.",
+    "lore": "Qin Shi Huang's immortality"
+  },
+  {
+    "id": "yuga-kshetra",
+    "name": "Yuga Kshetra",
+    "frame": "Gold",
+    "bonus": {
+      "Saber": 0,
+      "Archer": 150,
+      "Lancer": 0,
+      "Rider": 50,
+      "Caster": 50,
+      "Assassin": 100,
+      "Berserker": 0
+    },
+    "effect": "lowerWins",
+    "text": "The lower total wins this battle. Ties still go to the servant that was there first.",
+    "lore": "The cycle of the Yugas turns"
+  },
+  {
+    "id": "atlantis",
+    "name": "Atlantis",
+    "frame": "Gold",
+    "bonus": {
+      "Saber": 0,
+      "Archer": 100,
+      "Lancer": 50,
+      "Rider": 150,
+      "Caster": 50,
+      "Assassin": 0,
+      "Berserker": 0
+    },
+    "effect": "twoItems",
+    "text": "Each player can play up to 2 Battle CEs in this battle.",
+    "lore": "War between the gods' fleets"
+  },
+  {
+    "id": "olympus",
+    "name": "Olympus",
+    "frame": "Gold",
+    "bonus": {
+      "Saber": 50,
+      "Archer": 50,
+      "Lancer": 50,
+      "Rider": 50,
+      "Caster": 50,
+      "Assassin": 50,
+      "Berserker": 50
+    },
+    "effect": "noPrintedPower",
+    "text": "Printed Power doesn't count in this battle. Only bonuses decide it.",
+    "lore": "The machine gods' power dwarfs any Heroic Spirit"
+  },
+  {
+    "id": "avalon-le-fae",
+    "name": "Avalon le Fae",
+    "frame": "Gold",
+    "bonus": {
+      "Saber": 150,
+      "Archer": 0,
+      "Lancer": 0,
+      "Rider": 50,
+      "Caster": 100,
+      "Assassin": 0,
+      "Berserker": 50
+    },
+    "effect": "reverseAdvantage",
+    "text": "The Fae twist the world: class affinity runs backwards (the class that would normally lose gets the +100).",
+    "lore": "Fairy Britain"
+  },
+  {
+    "id": "nahui-mictlan",
+    "name": "Nahui Mictlan",
+    "frame": "Gold",
+    "bonus": {
+      "Saber": 0,
+      "Archer": 50,
+      "Lancer": 100,
+      "Rider": 0,
+      "Caster": 0,
+      "Assassin": 50,
+      "Berserker": 150
+    },
+    "effect": "stealItem",
+    "text": "The winner takes 1 random unused CE from the loser and can use it later.",
+    "lore": "Tezcatlipoca rewards his warriors"
+  }
+]

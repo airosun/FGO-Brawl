@@ -1,0 +1,42 @@
+{
+  "powerBudget": 1500,
+  "classAdvantage": 100,
+  "perfectBonus": 30,
+  "grailsNeeded": 3,
+  "maxCEsPerBattle": 1,
+  "classOrder": [
+    "Saber",
+    "Archer",
+    "Lancer",
+    "Rider",
+    "Caster",
+    "Assassin",
+    "Berserker"
+  ],
+  "affinity": {
+    "Saber": "Lancer",
+    "Lancer": "Archer",
+    "Archer": "Saber",
+    "Rider": "Caster",
+    "Caster": "Assassin",
+    "Assassin": "Rider"
+  },
+  "summon": {
+    "emptyZone": 0.3,
+    "occupiedZone": 0.2,
+    "perfectBand": 0.06,
+    "sweepSeconds": 1.2,
+    "timeLimitSeconds": 5,
+    "luckEmpty": 0.75,
+    "luckOccupied": 0.6,
+    "doubleStandZone": 0.12,
+    "luckDoubleStand": 0.4,
+    "preemptBonus": 0.1
+  },
+  "disconnectForfeitSeconds": 60,
+  "maxFailStreak": 2,
+  "forcedPenalty": 30,
+  "ceBudget": 35,
+  "maxCEs": 5,
+  "maxBondCEs": 1
+}

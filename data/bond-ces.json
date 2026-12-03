@@ -1,0 +1,86 @@
+[
+  {
+    "id": "crown-of-the-star",
+    "name": "Crown of the Star",
+    "servant": "artoria-pendragon",
+    "timing": "battle",
+    "effect": "crown",
+    "text": "+100, and Artoria wins ties in this battle, even if she was summoned in.",
+    "lore": "The King of Knights wears the crown of the star",
+    "rarity": 4,
+    "cost": 9,
+    "bond": true
+  },
+  {
+    "id": "hunter-of-the-red-plains",
+    "name": "Hunter of the Red Plains",
+    "servant": "emiya",
+    "timing": "battle",
+    "effect": "trace",
+    "text": "Trace On: EMIYA also gets the bonus of every CE your opponent plays in this battle, as if he'd played it himself.",
+    "lore": "Unlimited Blade Works copies any weapon he sees",
+    "rarity": 4,
+    "cost": 9,
+    "bond": true
+  },
+  {
+    "id": "star-of-prophecy",
+    "name": "Star of Prophecy",
+    "servant": "cu-chulainn",
+    "timing": "battle",
+    "effect": "gaeBolg",
+    "text": "Gáe Bolg reverses causality: if Cú Chulainn loses this battle by 100 or less, he wins instead.",
+    "lore": "The spear strikes the heart before it is thrown",
+    "rarity": 4,
+    "cost": 9,
+    "bond": true
+  },
+  {
+    "id": "shapeless-isle",
+    "name": "Shapeless Isle",
+    "servant": "medusa",
+    "timing": "battle",
+    "effect": "shapelessIsle",
+    "text": "Play only if Medusa was already standing on this Singularity: your opponent can't play any more CEs in this battle.",
+    "lore": "Mystic Eyes of Petrification, on the island she called home",
+    "rarity": 4,
+    "cost": 9,
+    "bond": true
+  },
+  {
+    "id": "heaven-among-the-mountains",
+    "name": "Heaven Among the Mountains",
+    "servant": "sasaki-kojiro",
+    "timing": "battle",
+    "effect": "gatekeeper",
+    "text": "+150 if Kojirō was already standing on this Singularity.",
+    "lore": "The gatekeeper of Ryūdō Temple never leaves his post",
+    "rarity": 4,
+    "cost": 9,
+    "bond": true
+  },
+  {
+    "id": "hekates-staff",
+    "name": "Hekate's Staff",
+    "servant": "medea",
+    "timing": "battle",
+    "effect": "ruleBreaker",
+    "text": "Rule Breaker: cancel every CE your opponent has played in this battle.",
+    "lore": "Rule Breaker undoes any contract or spell",
+    "rarity": 4,
+    "cost": 9,
+    "bond": true
+  },
+  {
+    "id": "castle-of-snow",
+    "name": "Castle of Snow",
+    "servant": "heracles",
+    "timing": "auto",
+    "effect": "godHand",
+    "text": "God Hand: plays itself the first time Heracles loses a battle. He goes back to your hand instead of being defeated. Works while it's in your CE hand.",
+    "lore": "Guts, three times over",
+    "rarity": 4,
+    "cost": 9,
+    "bond": true
+  }
+]

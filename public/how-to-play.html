@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to play · FGO Brawl</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  .doc{max-width:900px}
+  .doc p,.doc li{max-width:70ch}
+  .doc h2{margin-top:6px}
+  .toc{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;position:relative;padding-left:40px;margin-bottom:10px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#2a1600;font-weight:800;display:grid;place-items:center}
+  .wheel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700;margin:6px 0}
+  .wheel .arrow{color:var(--soft)}
+  .math{background:#050914;border-radius:10px;padding:12px 14px;font-weight:600}
+  .scroll{overflow-x:auto}
+  .ref td,.ref th{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;font-size:14px;vertical-align:top}
+  .ref th{color:var(--soft)}
+  .ref td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .demo{position:relative;height:56px;background:#050914;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.2);margin:10px 0}
+  .demo .zone{position:absolute;top:0;bottom:0;left:40%;width:30%;background:var(--accent)}
+  .demo .perf{position:absolute;top:0;bottom:0;left:52%;width:6%;background:#fff}
+  .demo .marker{position:absolute;top:-4px;bottom:-4px;width:8px;margin-left:-4px;background:#fff;border-radius:4px;box-shadow:0 0 0 3px #000;animation:sweep 2.4s linear infinite alternate}
+  @keyframes sweep{from{left:0}to{left:100%}}
+</style>
+</head>
+<body>
+<header class="top"><strong>FGO Brawl</strong><nav><a href="/">Back to the game</a></nav></header>
+<main class="doc">
+  <div class="panel">
+    <h2>How to play</h2>
+    <p><b>Collect 3 Holy Grails, or defeat your opponent's whole team.</b> Each turn you summon one of your servants onto a face-down Singularity. When two opposing servants meet on the same one, it's revealed and they battle. The higher total wins that Singularity's Holy Grail.</p>
+    <nav class="toc"><a href="#loadout">Loadout</a><a href="#setup">Setup</a><a href="#turn">Your turn</a><a href="#summon">Summoning</a><a href="#battle">Battles</a><a href="#ces">Craft Essences</a><a href="#after">After a battle</a><a href="#win">Winning</a><a href="#controls">Controls</a><a href="#servants">Servant list</a><a href="#stages">Singularity list</a><a href="#celist">CE list</a></nav>
+  </div>
+
+  <div class="panel" id="loadout">
+    <h2>1. Build your loadout</h2>
+    <ul>
+      <li><b>3 different servants</b> whose Power adds up to <b id="budget">1500</b> or less. A servant's Power comes from its FGO rarity and its max ATK + HP: <span class="math" style="display:inline;padding:2px 8px">300 + 30 × rarity + (ATK + HP) ÷ 250</span>, rounded to the nearest 10.</li>
+      <li><b>3 Singularities:</b> 1 Lostbelt (gold), 1 Singularity (silver) and 1 Pseudo-Singularity (bronze).</li>
+      <li><b>Up to <span id="maxces">5</span> Craft Essences</b> with a total cost of <b id="cebudget">35</b> or less. Costs follow FGO: 1★ costs 1, 2★ 3, 3★ 5, 4★ 9 and 5★ 12. Each CE can be used once per game.</li>
+      <li><b>Bond CEs:</b> every servant has their Bond CE, which only works for them. You can bring <b>at most 1</b>, and only for a servant on your team. If that servant falls early, the CE is dead in your hand, so choosing whose Bond CE to build around is a big part of team building.</li>
+    </ul>
+    <p class="muted">Your opponent can't see your loadout. They only see a servant once it manifests, and a Singularity once it's revealed in a battle.</p>
+  </div>
+
+  <div class="panel" id="setup">
+    <h2>2. Setup</h2>
+    <p>Each Master places 1 of their Singularities face down. That makes a field of 2. A coin flip decides who goes first.</p>
+  </div>
+
+  <div class="panel" id="turn">
+    <h2>3. Your turn</h2>
+    <ol class="steps">
+      <li><b>Pick a servant</b> from your hand. Servants already standing on the field can't be summoned.</li>
+      <li><b>Pick a Singularity.</b> Any one works, even one where your own servant already stands (a <b>Double Stand</b>, below). A servant just can't be summoned onto the Singularity it's already standing on.</li>
+      <li><b>Summon</b> with the timing meter (below).</li>
+      <li><b>What happens next:</b> if the servant <b>fails to manifest</b>, it rests: it can't be summoned again until your hand is empty, then all your resting servants come back. Manifesting on an empty Singularity claims it: your servant stands there. Manifesting on your opponent's servant starts a battle.</li>
+    </ol>
+    <p>Some CEs are used before you summon and don't use up your turn: <b>Meditation</b> lets you look at a face-down Singularity, and <b>Preemption</b> makes this turn's summoning zone wider.</p>
+  </div>
+
+  <div class="panel" id="summon">
+    <h2>4. Summoning</h2>
+    <p>A marker slides back and forth across a bar. <b>Stop it inside the gold zone</b> to manifest. The thin white band in the middle is a <b>Perfect summon</b>.</p>
+    <div class="demo" aria-hidden="true"><div class="zone"></div><div class="perf"></div><div class="marker"></div></div>
+    <ul>
+      <li>The zone is <b>30%</b> of the bar for an empty Singularity, <b>20%</b> for one with an enemy servant on it, and only <b>12%</b> for a Double Stand.</li>
+      <li>A Perfect summon that starts a battle gives your servant <b>+30</b> in that battle.</li>
+      <li>The zone moves every summon, and you have 5 seconds before it counts as a failure.</li>
+      <li><b>Failure limit:</b> after 2 failed summons in a row, your next summon manifests automatically. If it starts a battle, your servant gets <b>−30</b> in that battle (the opposite of a Perfect summon).</li>
+      <li>In <b>Luck mode</b> there's no meter: you have a 75% chance to manifest on an empty Singularity and 60% on an occupied one.</li>
+    </ul>
+  </div>
+
+  <div class="panel" id="battle">
+    <h2>5. Battles</h2>
+    <p>When a battle starts, the Singularity is revealed and its rule (if it has one) takes effect. Then Masters take turns playing a CE or passing, starting with the one who summoned. When both pass in a row, the totals are compared:</p>
+    <p class="math">Total = printed Power + class affinity + Perfect summon (+30) or forced manifestation (−30) + Singularity bonus + CEs</p>
+    <ul>
+      <li><b>Higher total wins.</b> A tie goes to the servant that was standing there first.</li>
+      <li><b>Singularity bonus:</b> each Singularity gives every class a bonus (sometimes negative), based on who fought there in FGO. Your servant gets the bonus for its own class.</li>
+      <li><b>Class affinity:</b> if your servant's class beats the other's, you get <b>+100</b>.</li>
+    </ul>
+    <h3>Class affinity</h3>
+    <div class="wheel" id="knights"></div>
+    <div class="wheel" id="cavalry"></div>
+    <p class="small muted">Knight vs Cavalry is even.</p>
+    <p><span id="bzk"></span> <b>Mad Enhancement:</b> whenever a Berserker is in the battle, the servant that was <b>summoned in</b> gets +100. A Berserker that attacks has the advantage over anyone; a Berserker that's attacked gives the attacker the advantage. Berserker vs Berserker: the one summoned in gets it.</p>
+  </div>
+
+  <div class="panel" id="ces">
+    <h2>6. Craft Essences</h2>
+    <ul>
+      <li><b>Battle CEs:</b> normally <b>1 per battle</b> each. Atlantis allows 2, and Anastasia allows none.</li>
+      <li><b>⚡ Instant CEs:</b> play them whenever their condition is met. They don't count toward the Battle CE limit, so you can play several in one battle, alongside a Battle CE. For example, Rin's Pendant after a Perfect summon, Dragon's Meridian in a servant's first battle, or Necromancy when your servant is losing. <b>Parted Sea</b> is played the moment an enemy servant manifests on your servant's Singularity: your servant evades and no battle happens.</li>
+      <li><b>Before-summoning CEs:</b> Meditation and Preemption, used on your turn before you summon.</li>
+      <li><b>Bond CEs</b> only work in their own servant's battle. Heracles' Castle of Snow plays itself the first time he loses.</li>
+    </ul>
+  </div>
+
+  <div class="panel" id="after">
+    <h2>7. After a battle</h2>
+    <ul>
+      <li>The winner takes that Singularity's <b>Holy Grail</b>. It counts toward their 3.</li>
+      <li>The losing servant is <b>defeated</b> and out for the rest of the game.</li>
+      <li>The winning servant goes back to its Master's hand and can be summoned again.</li>
+      <li>The field is refilled to 2 Singularities. The Master who lost places the new one (or the other Master, if the loser has none left).</li>
+    </ul>
+  </div>
+
+  <div class="panel" id="win">
+    <h2>8. Winning</h2>
+    <ul>
+      <li>The first Master to collect <b>3 Holy Grails</b> wins the Holy Grail War.</li>
+      <li>A Master who defeats <b>all 3 of the opponent's servants</b> wins right away, even right after a battle such as a Götterdämmerung double KO. If both run out at once, whoever has more Holy Grails wins, or it's a draw.</li>
+      <li><b>Recall rule:</b> if your hand is empty but you have servants standing on the field, you pick one of them up and summon it.</li>
+      <li><b>Double Stand:</b> summon a servant onto a Singularity where your own servant already stands. It's the hardest summon (12% zone; 40% in Luck mode). If it manifests, the new servant moves on: to an empty Singularity if there is one, otherwise onto an opponent's servant to start a battle. If every other Singularity is yours too, you take the Holy Grail where you summoned and both servants go back to your hand.</li>
+      <li>If you still can't summon, you pass. If both Masters pass in a row, whoever has more Holy Grails wins; if that's tied too, it's a draw.</li>
+    </ul>
+  </div>
+
+  <div class="panel" id="controls">
+    <h2>Controls</h2>
+    <ul>
+      <li>Click a servant in your hand, then click a Singularity on the field.</li>
+      <li>Press <kbd>Space</kbd> (or the Summon button) to start the meter, then <kbd>Space</kbd> again, a click or a tap to stop it.</li>
+      <li>On the field, servants with a <span style="color:var(--you);font-weight:700">blue</span> glow are yours and a <span style="color:var(--them);font-weight:700">red</span> glow are your opponent's. Each base is the color of the servant's class. In a battle, your servant is always on the left.</li>
+      <li>The dots next to each name are servants: they start filled and empty as servants are defeated. The cups are Holy Grails won.</li>
+      <li>When anyone summons, both Masters see which Singularity it's aimed at.</li>
+      <li>In the log, hover over (or tap) a CE or Singularity name to see its effect.</li>
+      <li>When the game ends, a pop-up shows the winner and their MVP servant. <b>View stats</b> opens a stats window with each side's summons, battles, defeats, CEs and MVPs. You can close it and reopen it any time.</li>
+      <li>Press <b>Class affinity</b> (top bar, loadout screen or battle panel) to see which class beats which.</li>
+      <li>Building a team takes three pages: <b>Servants</b>, then <b>Singularities</b>, then <b>Craft Essences</b>. <b>Random team</b> picks a team near the Power budget with Singularities and CEs that suit it, and takes you to the CE page to review.</li>
+    </ul>
+  </div>
+
+  <div class="panel" id="servants">
+    <h2>Servant list</h2>
+    <div class="scroll"><table class="ref" id="servantTable"></table></div>
+  </div>
+
+  <div class="panel" id="stages">
+    <h2>Singularity list</h2>
+    <p class="muted">Singularities (silver) only give bonuses. Pseudo-Singularities (bronze) add a condition. Lostbelts (gold) change how the battle works.</p>
+    <div class="scroll"><table class="ref" id="stageTable"></table></div>
+  </div>
+
+  <div class="panel" id="celist">
+    <h2>Craft Essence list</h2>
+    <div class="scroll"><table class="ref" id="ceTable"></table></div>
+  </div>
+</main>
+<script src="/class-icons.js"></script>
+<script>
+{
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const chip = c => `<span class="chip" style="background:var(--${c})">${classIcon(c, 13)}${c}</span>`;
+  fetch('/api/data').then(r => r.json()).then(D => {
+    const S = D.settings;
+    document.getElementById('budget').textContent = S.powerBudget;
+    document.getElementById('cebudget').textContent = S.ceBudget;
+    document.getElementById('maxces').textContent = S.maxCEs;
+    const tri = a => [...a, a[0]].map(chip).join('<span class="arrow">beats</span>');
+    document.getElementById('knights').innerHTML = tri(['Saber', 'Lancer', 'Archer']);
+    document.getElementById('cavalry').innerHTML = tri(['Rider', 'Caster', 'Assassin']);
+    document.getElementById('bzk').innerHTML = chip('Berserker');
+    const classes = S.classOrder;
+    const fr = { Gold: 'Lostbelt', Silver: 'Singularity', Bronze: 'Pseudo-Singularity' };
+    const sname = id => (D.servants.find(f => f.id === id) || {}).name || id;
+    document.getElementById('servantTable').innerHTML = '<tr><th>Servant</th><th>Class</th><th>Rarity</th><th>Max ATK</th><th>Max HP</th><th>NP</th><th>Power</th><th>Bond CE</th></tr>' +
+      D.servants.map(f => { const b = D.ces.find(c => c.bond && c.servant === f.id);
+        return `<tr><td><b>${esc(f.name)}</b></td><td>${chip(f.class)}</td><td>${'★'.repeat(f.rarity)}</td><td class="num">${f.atk}</td><td class="num">${f.hp}</td><td>${esc(f.npName)} <span class="np np-${f.np}">${f.np}</span></td><td class="num"><b>${f.power}</b></td><td>${b ? `<b>${esc(b.name)}</b>: ${esc(b.text)}` : ''}</td></tr>`; }).join('');
+    document.getElementById('stageTable').innerHTML = `<tr><th>Name</th><th>Type</th>${classes.map(c => `<th>${c}</th>`).join('')}<th>Rule</th></tr>` +
+      ['Silver', 'Bronze', 'Gold'].flatMap(f => D.stages.filter(s => s.frame === f)).map(s =>
+        `<tr><td><b>${esc(s.name)}</b><br><span class="small muted">${esc(s.lore || '')}</span></td><td>${fr[s.frame]}</td>${classes.map(c => { const v = s.bonus[c]; return `<td class="num ${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${v}</td>`; }).join('')}<td>${esc(s.text || '')}</td></tr>`).join('');
+    const when = { battle: 'Battle CE', instant: '⚡ Instant', beforeSummon: 'Before summoning', auto: 'Plays itself' };
+    document.getElementById('ceTable').innerHTML = '<tr><th>CE</th><th>Rarity</th><th>Cost</th><th>Type</th><th>Effect</th></tr>' +
+      ['battle', 'instant', 'beforeSummon'].flatMap(t => D.ces.filter(c => c.timing === t && !c.bond).sort((a, b) => b.rarity - a.rarity))
+        .concat(D.ces.filter(c => c.bond))
+        .map(c => `<tr><td><b>${esc(c.name)}</b>${c.bond ? `<br><span class="small" style="color:#f5a3bb">Bond CE: ${esc(sname(c.servant))}</span>` : ''}</td><td>${'★'.repeat(c.rarity)}</td><td class="num">${c.cost}</td><td>${when[c.timing]}</td><td>${esc(c.text)}<br><span class="small muted">In FGO: ${esc(c.lore)}</span></td></tr>`).join('');
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>

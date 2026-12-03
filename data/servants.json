@@ -1,0 +1,86 @@
+[
+  {
+    "id": "artoria-pendragon",
+    "name": "Artoria Pendragon",
+    "class": "Saber",
+    "rarity": 5,
+    "power": 560,
+    "np": "Buster",
+    "npName": "Excalibur",
+    "atk": 11221,
+    "hp": 15150,
+    "num": "2"
+  },
+  {
+    "id": "emiya",
+    "name": "EMIYA",
+    "class": "Archer",
+    "rarity": 4,
+    "power": 500,
+    "np": "Arts",
+    "npName": "Unlimited Blade Works",
+    "atk": 9398,
+    "hp": 11521,
+    "num": "11"
+  },
+  {
+    "id": "cu-chulainn",
+    "name": "Cú Chulainn",
+    "class": "Lancer",
+    "rarity": 3,
+    "power": 460,
+    "np": "Quick",
+    "npName": "Gáe Bolg",
+    "atk": 7239,
+    "hp": 9593,
+    "num": "17"
+  },
+  {
+    "id": "medusa",
+    "name": "Medusa",
+    "class": "Rider",
+    "rarity": 3,
+    "power": 450,
+    "np": "Quick",
+    "npName": "Bellerophon",
+    "atk": 7200,
+    "hp": 8937,
+    "num": "23"
+  },
+  {
+    "id": "sasaki-kojiro",
+    "name": "Sasaki Kojirō",
+    "class": "Assassin",
+    "rarity": 1,
+    "power": 380,
+    "np": "Quick",
+    "npName": "Swallow Reversal",
+    "atk": 5735,
+    "hp": 6220,
+    "num": "39"
+  },
+  {
+    "id": "medea",
+    "name": "Medea",
+    "class": "Caster",
+    "rarity": 3,
+    "power": 450,
+    "np": "Arts",
+    "npName": "Rule Breaker",
+    "atk": 7418,
+    "hp": 8643,
+    "num": "31"
+  },
+  {
+    "id": "heracles",
+    "name": "Heracles",
+    "class": "Berserker",
+    "rarity": 4,
+    "power": 500,
+    "np": "Buster",
+    "npName": "Nine Lives",
+    "atk": 10655,
+    "hp": 10327,
+    "num": "47"
+  }
+]
