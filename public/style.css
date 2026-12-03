@@ -620,3 +620,14 @@ button.sigbtn:not(.ghost){background:linear-gradient(90deg,#ffc2d4,#e0708f);colo
 .scard .stats{grid-template-columns:repeat(2,minmax(0,1fr));font-size:calc(var(--w)*.046)}
 .icard{width:200px}
 .icard.noimg{padding-right:12px}
+
+/* sprites face left: servants on the left side are flipped to face right */
+.figure.face-right .fig-img,.dko-fighter.face-right .dko-img{transform:scaleX(-1)}
+/* Holy Grail image */
+img.grail{object-fit:contain;display:block}
+.grail-slot{width:38px;height:38px}
+.scard .back .seal .seal-grail{width:70%;height:70%}
+.wtag-grail{width:32px;height:32px}
+/* CE art is portrait: show the top of the card */
+.icard .iimg{width:56px;height:76px;object-fit:cover;object-position:50% 15%;border-radius:6px}
+.fx .fximg{width:110px;height:160px;object-fit:cover;object-position:50% 15%;border-radius:10px}

@@ -184,7 +184,8 @@
     },
     "effect": "noClassAdvantage",
     "text": "Class affinity doesn't apply in this battle.",
-    "lore": "Pure swordsmanship against the Seven Heroic Swordsmen"
+    "lore": "Pure swordsmanship against the Seven Heroic Swordsmen",
+    "image": "shimosa"
   },
   {
     "id": "salem",

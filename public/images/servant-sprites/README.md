@@ -1,16 +1,16 @@
 # Servant sprites
 
-One full-body battle sprite per servant, named by the servant's id. These stand on the Singularity cards (on a base in their class color), appear in battles, summon results, the MVP pop-up and the home page.
+One full-body battle sprite per servant, named as listed below (set by the `card` and `sprite` fields in `data/servants.json`). These stand on the Singularity cards (on a base in their class color), appear in battles, summon results, the MVP pop-up and the home page.
 
-Recommended: transparent background, feet at the bottom edge of the image, about 320 px tall.
+Recommended: transparent background, feet at the bottom edge of the image. Sprites face left; the game flips them to face right for servants on the left side of a battle.
 
 | File name | Servant |
 | --- | --- |
-| artoria-pendragon.png | Artoria Pendragon |
+| artoria.png | Artoria Pendragon |
 | emiya.png | EMIYA |
-| cu-chulainn.png | Cú Chulainn |
+| cu.png | Cú Chulainn |
 | medusa.png | Medusa |
-| sasaki-kojiro.png | Sasaki Kojirō |
+| kojiro.png | Sasaki Kojirō |
 | medea.png | Medea |
 | heracles.png | Heracles |
 

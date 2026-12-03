@@ -1,16 +1,16 @@
 # Servant cards
 
-One card portrait per servant, named by the servant's id. These show on the servant select screen, in your hand and on the team bar.
+One card portrait per servant, named as listed below (set by the `card` and `sprite` fields in `data/servants.json`). These show on the servant select screen, in your hand and on the team bar.
 
 Recommended: portrait card art (like FGO's servant cards), about 300 x 400 px. The round hand tokens crop to the upper middle of the image.
 
 | File name | Servant |
 | --- | --- |
-| artoria-pendragon.png | Artoria Pendragon |
+| artoria.png | Artoria Pendragon |
 | emiya.png | EMIYA |
-| cu-chulainn.png | Cú Chulainn |
+| cu.png | Cú Chulainn |
 | medusa.png | Medusa |
-| sasaki-kojiro.png | Sasaki Kojirō |
+| kojirou.png | Sasaki Kojirō |
 | medea.png | Medea |
 | heracles.png | Heracles |
 

@@ -88,7 +88,7 @@ function updateBackground() {
   if (el.dataset.stage !== bgStage) {
     el.dataset.stage = bgStage;
     const art = `url("data:image/svg+xml,${encodeURIComponent(cardArt(st))}")`;
-    el.style.backgroundImage = `url("/images/singularities/${st.id}.png"), ${art}`;
+    el.style.backgroundImage = `url("/images/singularities/${imageName('singularities', st.id)}.png"), ${art}`;
   }
   el.classList.add('on');
   document.body.classList.add('in-battle');
@@ -103,9 +103,8 @@ const SKULL_SVG = `<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#f4e
   <g fill="#f4ece0"><circle cx="10" cy="60" r="7"/><circle cx="18" cy="56" r="7"/><circle cx="90" cy="60" r="7"/><circle cx="82" cy="56" r="7"/><circle cx="10" cy="96" r="7"/><circle cx="18" cy="99" r="6"/><circle cx="90" cy="96" r="7"/><circle cx="82" cy="99" r="6"/>
   <path d="M50 6C30 6 18 20 18 38c0 10 5 17 12 21v10h40V59c7-4 12-11 12-21C82 20 70 6 50 6z"/></g>
   <g fill="#0a1024"><ellipse cx="37" cy="40" rx="9" ry="10"/><ellipse cx="63" cy="40" rx="9" ry="10"/><path d="M50 50l-6 10h12z"/><rect x="38" y="63" width="4" height="7"/><rect x="48" y="63" width="4" height="7"/><rect x="58" y="63" width="4" height="7"/></g></svg>`;
-// A simple original Holy Grail cup
-const GRAIL_SVG = (cls = '') => `<svg class="grail ${cls}" viewBox="0 0 40 48" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#e8c766"/><stop offset="1" stop-color="#9a7420"/></linearGradient></defs>
-  <path fill="url(#gg)" stroke="#5a4210" stroke-width="1.5" d="M5 4h30c0 12-5 20-12 22v8c0 2 6 3 8 6v4H9v-4c2-3 8-4 8-6v-8C10 24 5 16 5 4z"/><circle cx="20" cy="13" r="3.2" fill="#c43a4a"/></svg>`;
+// The Holy Grail image (images/class-icons/holy-grail.png)
+const GRAIL_SVG = (cls = '') => `<img class="grail ${cls}" src="/images/class-icons/holy-grail.png" alt="" aria-hidden="true">`;
 function fx(html, ms) { fxQueue.push({ html, ms }); if (!fxBusy) nextFx(); }
 function nextFx() {
   const item = fxQueue.shift();
@@ -138,7 +137,7 @@ function stageCard(st, opts = {}) {
   const cls = ['scard', opts.size || '', opts.down ? 'down' : '', opts.flip ? 'flip' : '', opts.deal ? `deal-${opts.deal}` : '', opts.sel ? 'sel' : '', opts.target ? 'target' : '', opts.attrs ? 'clickable' : ''].join(' ');
   const front = st ? `<div class="face front ${st.frame}">
       <div class="title"><span class="nm">${esc(st.name)}</span><span class="fr">${FRAME_NAME[st.frame]}</span></div>
-      <div class="art">${cardArt(st)}<img src="/images/singularities/${st.id}.png" alt="" loading="lazy" onerror="this.remove()"></div>
+      <div class="art">${cardArt(st)}<img src="/images/singularities/${imageName('singularities', st.id)}.png" alt="" loading="lazy" onerror="this.remove()"></div>
       <div class="stats ${opts.hl && opts.hl.length ? 'has-hl' : ''}">${CLASS_ORDER().map(c => { const v = st.bonus[c]; return `<span class="${opts.hl && opts.hl.includes(c) ? 'hl' : ''}"><span><i style="background:var(--${c})"></i>${c}</span><b class="${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${v}</b></span>`; }).join('')}</div>
       ${st.text ? `<div class="rule">${esc(st.text)}</div>` : ''}
     </div>` : '<div class="face front Silver"></div>';
@@ -148,16 +147,17 @@ function stageCard(st, opts = {}) {
 }
 // Images live in /images/servant-cards, /images/servant-sprites, /images/ces and /images/singularities,
 // named by id (e.g. emiya.png). A missing image simply falls back to the text design.
-const imgTag = (folder, id, cls = '') => `<img class="${cls}" src="/images/${folder}/${id}.png" alt="" loading="lazy" onerror="this.closest('[data-hasimg]')?.classList.add('noimg');this.remove()">`;
+const imageName = (folder, id) => folder === 'servant-cards' ? (SV(id) || {}).card || id : folder === 'servant-sprites' ? (SV(id) || {}).sprite || id : folder === 'singularities' ? (S(id) || {}).image || id : id;
+const imgTag = (folder, id, cls = '') => `<img class="${cls}" src="/images/${folder}/${imageName(folder, id)}.png" alt="" loading="lazy" onerror="this.closest('[data-hasimg]')?.classList.add('noimg');this.remove()">`;
 function token(id, opts = {}) {
   const f = SV(id);
   const el = opts.attrs ? 'button' : 'div';
   return `<${el} class="token ${opts.side || ''} ${opts.sel ? 'sel' : ''} ${opts.out ? 'out' : ''}" data-hasimg style="--c:var(--${f.class})" ${opts.attrs || ''}>${imgTag('servant-cards', id, 'portrait')}<span class="nm">${esc(f.name)}</span>${chip(f.class)}<span class="pw">${f.power}</span>${opts.label ? `<span class="tlabel">${opts.label}</span>` : ''}</${el}>`;
 }
 // A servant standing on a Singularity: their battle sprite on a round base, like a figure on a stand.
-function figure(id, side) {
+function figure(id, side, faceRight = false) {
   const f = SV(id);
-  return `<div class="figure ${side}" data-hasimg style="--cls:var(--${f.class})">${imgTag('servant-sprites', id, 'fig-img')}<div class="fig-fallback">${esc(f.name)}</div>
+  return `<div class="figure ${side} ${faceRight ? 'face-right' : ''}" data-hasimg style="--cls:var(--${f.class})">${imgTag('servant-sprites', id, 'fig-img')}<div class="fig-fallback">${esc(f.name)}</div>
     <div class="base"><img class="base-emblem" src="${CLASS_ICON_URL(f.class)}" alt="" aria-hidden="true" onerror="this.remove()"></div><span class="fig-class"><b>${esc(f.name)}</b> ${f.power} · ${f.class}</span></div>`;
 }
 
@@ -261,7 +261,7 @@ function playEvent(e) {
     const card = p => {
       const f = SV(e.servants[p]);
       const dead = !e.saved || !e.saved[p];
-      return `<div class="dko-fighter ${sideCls(p)} ${dead ? 'dead' : 'saved'}"><div class="small"><b>${who(p)}</b></div>
+      return `<div class="dko-fighter ${sideCls(p)} ${dead ? 'dead' : 'saved'} ${p === game.you ? 'face-right' : ''}"><div class="small"><b>${who(p)}</b></div>
         <div class="dko-pic" data-hasimg style="--c:var(--${f.class})">${imgTag('servant-sprites', f.id, 'dko-img')}${dead ? `<div class="skull">${SKULL_SVG}</div>` : ''}</div>
         <div class="fname">${esc(f.name)}</div>${chip(f.class)}<div class="small">${dead ? 'Defeated' : `Saved${e.savedBy && e.savedBy[p] ? ` by ${esc(e.savedBy[p])}` : ''}`}</div></div>`;
     };
@@ -738,7 +738,7 @@ function fieldCard(f) {
   const inBattle = g.battle && g.battle.uid === f.uid;
   // during a battle both servants stand on the card: yours on the left
   const standing = inBattle
-    ? `<div class="standing duo">${[you, 1 - you].map((p, i) => `${i ? '<span class="vs-mark">VS</span>' : ''}<div class="${p === g.battle.attacker ? 'arrive' : ''}">${figure(g.battle.servants[p], sideCls(p))}</div>`).join('')}</div>`
+    ? `<div class="standing duo">${[you, 1 - you].map((p, i) => `${i ? '<span class="vs-mark">VS</span>' : ''}<div class="${p === g.battle.attacker ? 'arrive' : ''}">${figure(g.battle.servants[p], sideCls(p), i === 0)}</div>`).join('')}</div>`
     : f.occupant ? `<div class="standing ${arrive ? 'arrive' : ''}">${figure(f.occupant.servantId, sideCls(f.occupant.player))}</div>
       <span class="owner-flag ${sideCls(f.occupant.player)}">${isMe(f.occupant.player) ? 'YOURS' : 'THEIRS'}</span>` : '';
   const tag = inBattle ? 'BATTLE'

@@ -1,6 +1,5 @@
-// Class icons: the images in /images/class-icons (Saber.png, Archer.png, Lancer.png,
-// Rider.png, Caster.png, Assassin.png, Berserker.png). They're shown as they are, so
-// use the full-color FGO-style class emblems on a transparent background.
-window.CLASS_ICON_URL = cls => `/images/class-icons/${cls}.png`;
+// Class icons: the images in /images/class-icons, named by the class in lowercase
+// (saber.png, archer.png, … alter-ego.png). They're shown in full color.
+window.CLASS_ICON_URL = cls => `/images/class-icons/${String(cls).toLowerCase().replace(/\s+/g, '-')}.png`;
 window.classIcon = (cls, size = 14) =>
   `<img class="cicon" src="${window.CLASS_ICON_URL(cls)}" width="${size}" height="${size}" alt="" aria-hidden="true" onerror="this.remove()">`;

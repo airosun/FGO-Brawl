@@ -28,7 +28,7 @@ Open two browser tabs, create a room in one and join with the code in the other.
 
 | Folder | What goes in it |
 | --- | --- |
-| `public/images/class-icons` | One full-color icon per class (`Saber.png` … `Berserker.png`) |
+| `public/images/class-icons` | One full-color icon per class in lowercase (`saber.png` … `berserker.png`), plus `holy-grail.png` for the Holy Grails |
 | `public/images/servant-cards` | Card portraits for the servant select screen, hand and team bar |
 | `public/images/servant-sprites` | Full-body sprites that stand on the Singularities and fight in battles |
 | `public/images/ces` | Craft Essence art, including Bond CEs |

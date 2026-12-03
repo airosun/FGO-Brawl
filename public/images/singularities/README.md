@@ -16,7 +16,7 @@ Recommended: about 600 x 400 px, landscape.
 | babylonia.png | Babylonia | Singularity |
 | shinjuku.png | Shinjuku | Pseudo-Singularity |
 | agartha.png | Agartha | Pseudo-Singularity |
-| shimousa.png | Shimousa | Pseudo-Singularity |
+| shimosa.png | Shimousa | Pseudo-Singularity |
 | salem.png | Salem | Pseudo-Singularity |
 | solomon.png | Solomon | Pseudo-Singularity |
 | se-ra-ph.png | SE.RA.PH | Pseudo-Singularity |

@@ -9,7 +9,9 @@
     "npName": "Excalibur",
     "atk": 11221,
     "hp": 15150,
-    "num": "2"
+    "num": "2",
+    "card": "artoria",
+    "sprite": "artoria"
   },
   {
     "id": "emiya",
@@ -21,7 +23,9 @@
     "npName": "Unlimited Blade Works",
     "atk": 9398,
     "hp": 11521,
-    "num": "11"
+    "num": "11",
+    "card": "emiya",
+    "sprite": "emiya"
   },
   {
     "id": "cu-chulainn",
@@ -33,7 +37,9 @@
     "npName": "Gáe Bolg",
     "atk": 7239,
     "hp": 9593,
-    "num": "17"
+    "num": "17",
+    "card": "cu",
+    "sprite": "cu"
   },
   {
     "id": "medusa",
@@ -45,7 +51,9 @@
     "npName": "Bellerophon",
     "atk": 7200,
     "hp": 8937,
-    "num": "23"
+    "num": "23",
+    "card": "medusa",
+    "sprite": "medusa"
   },
   {
     "id": "sasaki-kojiro",
@@ -57,7 +65,9 @@
     "npName": "Swallow Reversal",
     "atk": 5735,
     "hp": 6220,
-    "num": "39"
+    "num": "39",
+    "card": "kojirou",
+    "sprite": "kojiro"
   },
   {
     "id": "medea",
@@ -69,7 +79,9 @@
     "npName": "Rule Breaker",
     "atk": 7418,
     "hp": 8643,
-    "num": "31"
+    "num": "31",
+    "card": "medea",
+    "sprite": "medea"
   },
   {
     "id": "heracles",
@@ -81,6 +93,8 @@
     "npName": "Nine Lives",
     "atk": 10655,
     "hp": 10327,
-    "num": "47"
+    "num": "47",
+    "card": "heracles",
+    "sprite": "heracles"
   }
 ]
