@@ -418,5 +418,19 @@
     "num": "93",
     "card": "amakusa",
     "sprite": "amakusa"
+  },
+  {
+    "id": "angra-mainyu",
+    "name": "Angra Mainyu",
+    "class": "Avenger",
+    "rarity": 0,
+    "power": 350,
+    "np": "Arts",
+    "npName": "Verg Avesta",
+    "atk": 5683,
+    "hp": 7981,
+    "num": "107",
+    "card": "angra",
+    "sprite": "angra"
   }
 ]

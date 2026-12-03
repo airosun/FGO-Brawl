@@ -20,7 +20,7 @@ const C = id => D.ces.find(i => i.id === id);
 const BOND = servantId => D.ces.find(i => i.bond && i.servant === servantId);
 const FRAME_NAME = { Gold: 'Lostbelt', Silver: 'Singularity', Bronze: 'Pseudo-Singularity' };
 const TIMING = { battle: 'Battle CE', instant: '⚡ Instant CE', beforeSummon: 'Before summoning', auto: 'Plays itself' };
-const stars = n => '★'.repeat(n);
+const stars = n => (n ? '★'.repeat(n) : '0★');
 // CE frame by rarity, like the cards in FGO
 const ceFrame = ce => (ce.rarity >= 4 ? 'gold' : ce.rarity === 3 ? 'silver' : 'bronze');
 // One CE card: Bond CEs get a pink edge and their servant's name, Instant CEs a ⚡.

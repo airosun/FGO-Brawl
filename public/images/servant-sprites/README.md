@@ -36,5 +36,6 @@ Recommended: transparent background, feet at the bottom edge of the image. Sprit
 | frankenstein.png | Frankenstein |
 | jeanne.png | Jeanne d'Arc |
 | amakusa.png | Amakusa Shirō |
+| angra.png | Angra Mainyu |
 
 Use lowercase `.png` file names exactly as listed: the server is case-sensitive, so `EMIYA.PNG` won't be found. Anything without an image falls back to the text design.

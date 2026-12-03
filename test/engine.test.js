@@ -281,3 +281,14 @@ test("EMIYA's Arts/Buster NP gets +150 from both Projection and Verdant Sound", 
   assert.equal(g.cePower(ce('verdant-sound-of-destruction'), c), 150);
   assert.equal(g.cePower(ce('gandr'), c), 50);
 });
+
+test("Angra Mainyu's Verg Avesta takes the winner down with him", () => {
+  const A = { ...LOAD_A, servants: ['angra-mainyu', 'medusa', 'sasaki-kojiro'], ces: ['final-fragment'] };
+  const B = { ...LOAD_B, ces: ['fruitful'] };
+  const g = setUp({}, A, B); g.current = 1;
+  battle(g, 'emiya', 'angra-mainyu');
+  while (g.phase === 'battle') { const p = g.battle.toAct; const pl = g.viewFor(p).battle.playable; g.act(p, pl.length ? { type: 'battleCE', ceId: pl[0] } : { type: 'battlePass' }); }
+  assert.ok(g.players[0].servants.defeated.includes('angra-mainyu'));
+  assert.ok(g.players[1].servants.defeated.includes('emiya'));
+  assert.equal(g.players[1].stages.won.length, 1);
+});

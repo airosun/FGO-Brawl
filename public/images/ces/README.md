@@ -61,5 +61,7 @@ Recommended: the CE art, square or close to it, about 200 x 200 px.
 | path-to-humanity.png | Path to Humanity (Bond CE: Frankenstein) |
 | revelation-from-heaven.png | Revelation from Heaven (Bond CE: Jeanne d'Arc) |
 | amakusa-shirous-rally-flag.png | Amakusa Shirō's Rally Flag (Bond CE: Amakusa Shirō) |
+| final-fragment.png | Final Fragment (Bond CE: Angra Mainyu) |
+| final-fragment.png | Final Fragment (Bond CE: Angra Mainyu) |
 
 Use lowercase `.png` file names exactly as listed: the server is case-sensitive, so `EMIYA.PNG` won't be found. Anything without an image falls back to the text design.

@@ -221,6 +221,7 @@ function decide(game, seat, level = 'normal', rng = Math.random) {
       if (ce.effect === 'zabaniya') gain += 90;
       if (['kavacha', 'luminosite', 'amarantos'].includes(ce.effect)) gain += 60;
       if (ce.effect === 'blastedTree') gain -= 60;
+      if (ce.effect === 'vergAvesta') gain += 80;
       if (ce.effect === 'hundred') gain += 40;
       if (ce.effect === 'blackGrail' && SV[b.servants[seat]].power >= 500 && game.grails(seat) < 2) gain -= 120;
       if (!bestPlay || gain > bestPlay.gain) bestPlay = { gain, action: { type: 'battleCE', ceId } };

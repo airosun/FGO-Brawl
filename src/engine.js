@@ -754,7 +754,7 @@ class Game {
       case 'prelati': return Math.min(250, 50 * (this.players[0].servants.defeated.length + this.players[1].servants.defeated.length));
       case 'hundred': return 50;
       case 'rebellion': return c.oppClass === 'Saber' ? 200 : 100;
-      case 'fafnir': case 'kavacha': case 'casseur': case 'luminosite': return 50;
+      case 'fafnir': case 'vergAvesta': case 'kavacha': case 'casseur': case 'luminosite': return 50;
       case 'phoebus': return c.att ? 150 : 0;
       case 'sage': case 'amarantos': return 100;
       case 'golem': return Math.min(240, 60 * this.players[c.p].ces.hand.length);
@@ -800,6 +800,7 @@ class Game {
     }
     if (this.has(p, 'blackGrail')) return ['defeated', ' (The Black Grail)'];
     if (this.has(p, 'blastedTree') || this.has(this.other(p), 'blastedTree')) return ['defeated', ' (Blasted Tree)'];
+    if (this.has(this.other(p), 'vergAvesta')) return ['defeated', ' (Verg Avesta)'];
     return ['hand', ''];
   }
 

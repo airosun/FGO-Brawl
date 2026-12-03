@@ -358,5 +358,17 @@
     "rarity": 4,
     "cost": 9,
     "bond": true
+  },
+  {
+    "id": "final-fragment",
+    "name": "Final Fragment",
+    "servant": "angra-mainyu",
+    "timing": "battle",
+    "effect": "vergAvesta",
+    "text": "+50. Verg Avesta: if Angra Mainyu loses this battle, the servant that beat him is defeated too (it still wins the Holy Grail).",
+    "lore": "Every wound he takes is returned to the one who dealt it",
+    "rarity": 4,
+    "cost": 9,
+    "bond": true
   }
 ]

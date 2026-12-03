@@ -175,7 +175,7 @@
     const sname = id => (D.servants.find(f => f.id === id) || {}).name || id;
     document.getElementById('servantTable').innerHTML = '<tr><th>Servant</th><th>Class</th><th>Rarity</th><th>Max ATK</th><th>Max HP</th><th>NP</th><th>Power</th><th>Bond CE</th></tr>' +
       D.servants.map(f => { const b = D.ces.find(c => c.bond && c.servant === f.id);
-        return `<tr><td><b>${esc(f.name)}</b></td><td>${chip(f.class)}</td><td>${'★'.repeat(f.rarity)}</td><td class="num">${f.atk}</td><td class="num">${f.hp}</td><td>${esc(f.npName)} ${f.np.split('/').map(c => `<span class="np np-${c}">${c}</span>`).join(' ')}</td><td class="num"><b>${f.power}</b></td><td>${b ? `<b>${esc(b.name)}</b>: ${esc(b.text)}` : ''}</td></tr>`; }).join('');
+        return `<tr><td><b>${esc(f.name)}</b></td><td>${chip(f.class)}</td><td>${f.rarity ? '★'.repeat(f.rarity) : '0★'}</td><td class="num">${f.atk}</td><td class="num">${f.hp}</td><td>${esc(f.npName)} ${f.np.split('/').map(c => `<span class="np np-${c}">${c}</span>`).join(' ')}</td><td class="num"><b>${f.power}</b></td><td>${b ? `<b>${esc(b.name)}</b>: ${esc(b.text)}` : ''}</td></tr>`; }).join('');
     document.getElementById('stageTable').innerHTML = `<tr><th>Name</th><th>Type</th>${classes.map(c => `<th>${c}</th>`).join('')}<th>Rule</th></tr>` +
       ['Silver', 'Bronze', 'Gold'].flatMap(f => D.stages.filter(s => s.frame === f)).map(s =>
         `<tr><td><b>${esc(s.name)}</b><br><span class="small muted">${esc(s.lore || '')}</span></td><td>${fr[s.frame]}</td>${classes.map(c => { const v = s.bonus[c]; return `<td class="num ${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${v}</td>`; }).join('')}<td>${esc(s.text || '')}</td></tr>`).join('');
