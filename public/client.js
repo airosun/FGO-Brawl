@@ -154,7 +154,7 @@ function token(id, opts = {}) {
   const el = opts.attrs ? 'button' : 'div';
   return `<${el} class="token ${opts.side || ''} ${opts.sel ? 'sel' : ''} ${opts.out ? 'out' : ''}" data-hasimg style="--c:var(--${f.class})" ${opts.attrs || ''}>${imgTag('servant-cards', id, 'portrait')}<span class="nm">${esc(f.name)}</span>${chip(f.class)}<span class="pw">${f.power}</span>${opts.label ? `<span class="tlabel">${opts.label}</span>` : ''}</${el}>`;
 }
-// A servant standing on a Singularity: their battle sprite on a round base, like a figure on a stand.
+// A servant standing on a Singularity (the only place battle sprites are used): their sprite on a round base, like a figure on a stand.
 function figure(id, side, faceRight = false) {
   const f = SV(id);
   return `<div class="figure ${side} ${faceRight ? 'face-right' : ''}" data-hasimg style="--cls:var(--${f.class})">${imgTag('servant-sprites', id, 'fig-img')}<div class="fig-fallback">${esc(f.name)}</div>
@@ -217,7 +217,7 @@ function playEvent(e) {
     const sub = !e.hit ? `${esc(f.name)} rests until ${isMe(e.player) ? 'your' : 'their'} hand is empty${e.note ? ` (${esc(e.note)})` : ''}.`
       : e.forced ? `${esc(e.forced)} ${esc(f.name)} ${e.battle ? 'appears on an occupied Singularity. Battle!' : 'claims an empty Singularity.'}`
       : e.battle ? `${esc(f.name)} appears on an occupied Singularity. Battle!` : `${esc(f.name)} claims an empty Singularity.`;
-    fx(`<div class="fxcard pop"><div class="small muted">${who(e.player)}</div><div data-hasimg>${imgTag('servant-sprites', f.id, 'fx-sprite')}</div><div class="fxbig" style="color:${color};font-size:clamp(28px,6vw,52px)">${word}</div><p>${sub}${e.perfect && e.battle ? ' +30 in this battle.' : ''}${e.forced && e.battle ? ' −30 in this battle.' : ''}</p></div>`, 1200);
+    fx(`<div class="fxcard pop"><div class="small muted">${who(e.player)}</div><div data-hasimg>${imgTag('servant-cards', f.id, 'fx-card')}</div><div class="fxbig" style="color:${color};font-size:clamp(28px,6vw,52px)">${word}</div><p>${sub}${e.perfect && e.battle ? ' +30 in this battle.' : ''}${e.forced && e.battle ? ' −30 in this battle.' : ''}</p></div>`, 1200);
     render();
   }
   if (e.type === 'doubleStand') {
@@ -249,6 +249,7 @@ function playEvent(e) {
     if (e.cancelledIds && e.cancelledIds.length) bits.push(`Cancels ${e.cancelledIds.map(id => esc(C(id).name)).join(' and ')}!`);
     if (e.blocked !== null && e.blocked !== undefined) bits.push(`${who(e.blocked)} can't play any more CEs this battle.`);
     if (e.evade) bits.push('The servant evades. No battle!');
+    if (e.stolen) bits.push(`Lancelot takes ${esc(C(e.stolen).name)}!`);
     if (e.auto) bits.push(`${esc(SV(ce.servant).name)} rises again!`);
     const extra = bits.map(t => `<p><b>${t}</b></p>`).join('');
     fx(`<div class="fxcard ${isMe(e.player) ? 'fromleft' : 'fromright'} t-${ce.timing} ${ceFrame(ce)} ${ce.bond ? 'sig' : ''}"><div class="small muted">${who(e.player)} ${isMe(e.player) ? 'play' : 'plays'} ${ce.bond ? `${esc(SV(ce.servant).name)}'s Bond CE` : ce.timing === 'instant' ? 'an Instant CE' : 'a Craft Essence'}</div>
@@ -261,8 +262,8 @@ function playEvent(e) {
     const card = p => {
       const f = SV(e.servants[p]);
       const dead = !e.saved || !e.saved[p];
-      return `<div class="dko-fighter ${sideCls(p)} ${dead ? 'dead' : 'saved'} ${p === game.you ? 'face-right' : ''}"><div class="small"><b>${who(p)}</b></div>
-        <div class="dko-pic" data-hasimg style="--c:var(--${f.class})">${imgTag('servant-sprites', f.id, 'dko-img')}${dead ? `<div class="skull">${SKULL_SVG}</div>` : ''}</div>
+      return `<div class="dko-fighter ${sideCls(p)} ${dead ? 'dead' : 'saved'}"><div class="small"><b>${who(p)}</b></div>
+        <div class="dko-pic" data-hasimg style="--c:var(--${f.class})">${imgTag('servant-cards', f.id, 'dko-img')}${dead ? `<div class="skull">${SKULL_SVG}</div>` : ''}</div>
         <div class="fname">${esc(f.name)}</div>${chip(f.class)}<div class="small">${dead ? 'Defeated' : `Saved${e.savedBy && e.savedBy[p] ? ` by ${esc(e.savedBy[p])}` : ''}`}</div></div>`;
     };
     fx(`<div class="fxcard pop dko-card"><div class="small muted">${esc(st.name)}</div>
@@ -278,7 +279,7 @@ function playEvent(e) {
       const win = p === e.winner;
       const lines = e.score[p].lines.map(([l, v], i) => `<div class="rline" style="animation-delay:${0.15 + i * 0.25}s"><span>${esc(l)}</span><b class="${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${v}</b></div>`).join('');
       const delay = 0.2 + e.score[p].lines.length * 0.25;
-      return `<div class="fighter ${sideCls(p)} ${win ? 'winner' : 'loser'}" style="--ko-delay:${delay + 0.3}s"><div class="small"><b>${who(p)}</b></div><div class="fname">${esc(f.name)}</div>${chip(f.class)}
+      return `<div class="fighter ${sideCls(p)} ${win ? 'winner' : 'loser'}" style="--ko-delay:${delay + 0.3}s"><div class="sb-head" data-hasimg>${imgTag('servant-cards', f.id, 'sb-card')}<div><div class="small"><b>${who(p)}</b></div><div class="fname">${esc(f.name)}</div>${chip(f.class)}</div></div>
         <div class="rlines">${lines}</div><div class="total" style="animation-delay:${delay}s">${e.score[p].total}</div>${win ? `<div class="wtag" style="animation-delay:${delay + 0.3}s">${GRAIL_SVG('wtag-grail')}<b>Holy Grail</b></div>` : `<div class="stamp" style="animation-delay:${delay + 0.4}s">${e.defeated ? 'DEFEATED' : 'RETREAT'}</div>`}</div>`;
     };
     const order = [game.you, 1 - game.you];
@@ -342,7 +343,7 @@ function renderHome() {
   const showcase = ['fuyuki', 'camelot', 'avalon-le-fae'].map(id => S(id)).filter(Boolean);
   const strip = [...D.servants].sort(() => Math.random() - 0.5).slice(0, 14);
   $app.innerHTML = `<section class="hero">
-      <div class="hero-strip" aria-hidden="true">${strip.map(f => imgTag('servant-sprites', f.id, 'hero-fig')).join('')}</div>
+      <div class="hero-strip" aria-hidden="true">${strip.map(f => imgTag('servant-cards', f.id, 'hero-fig')).join('')}</div>
       <div class="hero-inner">
         <div class="hero-copy">
           <h1>FGO <span>Brawl</span></h1>
@@ -670,7 +671,7 @@ function statsHtml() {
   };
   const mvpCard = p => { const m = mvp(p); if (!m) return ''; const [id, x] = m;
     const f = SV(id);
-    return `<div class="mvp ${sideCls(p)}" data-hasimg><div class="mvp-pic" style="--c:var(--${f.class})">${imgTag('servant-sprites', id, 'mvp-img')}</div><div class="mvp-text"><div class="small muted">${p === you ? 'Your' : 'Their'} MVP</div><b class="mvp-name">${esc(f.name)}</b><div>${chip(f.class)} <b>${f.power}</b> Power</div><div class="small">${x.wins} battle win${x.wins === 1 ? '' : 's'} · ${x.kos} defeated · manifested ${x.manifested}/${x.summons}</div></div></div>`; };
+    return `<div class="mvp ${sideCls(p)}" data-hasimg><div class="mvp-pic" style="--c:var(--${f.class})">${imgTag('servant-cards', id, 'mvp-img')}</div><div class="mvp-text"><div class="small muted">${p === you ? 'Your' : 'Their'} MVP</div><b class="mvp-name">${esc(f.name)}</b><div>${chip(f.class)} <b>${f.power}</b> Power</div><div class="small">${x.wins} battle win${x.wins === 1 ? '' : 's'} · ${x.kos} defeated · manifested ${x.manifested}/${x.summons}</div></div></div>`; };
   const title = g.winner === 'draw' ? 'Draw' : g.winner === you ? 'Victory!' : 'Defeat';
   return `<div class="stats-screen">
     <div class="stats-title ${g.winner === you ? 'win' : g.winner === 'draw' ? '' : 'lose'}">${title}</div>
@@ -712,7 +713,7 @@ function showWinner() {
     <div class="stats-title ${w === null ? '' : w === g.you ? 'win' : 'lose'}">${w === null ? 'Draw!' : w === g.you ? 'Victory!' : 'Defeat'}</div>
     <p style="margin:4px 0 0;font-size:18px">${w === null ? esc(g.endReason) : `<b>${esc(g.players[w].name)}</b> wins the Holy Grail War`}</p>
     ${w !== null ? `<p class="small muted" style="margin:2px 0 0">${esc(g.endReason)}</p>` : ''}
-    ${f ? `<div class="winner-mvp" data-hasimg><div class="mvp-label">MVP</div><div class="winner-fig figure ${sideCls(w)}" style="--w:260px;--cls:var(--${f.class})">${imgTag('servant-sprites', f.id, 'fig-img')}<div class="base"><img class="base-emblem" src="${CLASS_ICON_URL(f.class)}" alt="" onerror="this.remove()"></div></div>
+    ${f ? `<div class="winner-mvp" data-hasimg><div class="mvp-label">MVP</div><div class="winner-card-art ${sideCls(w)}" data-hasimg style="--c:var(--${f.class})">${imgTag('servant-cards', f.id, 'card-art')}<div class="fig-fallback">${esc(f.name)}</div></div>
       <div class="mvp-name" style="font-size:26px">${esc(f.name)}</div><div>${chip(f.class)} <b>${f.power}</b> Power</div>
       <div class="small muted">${m[1].wins} battle win${m[1].wins === 1 ? '' : 's'} · ${m[1].kos} defeated · manifested ${m[1].manifested}/${m[1].summons}</div></div>` : ''}
     <div class="row" style="justify-content:center;margin-top:14px"><button id="winStats">View stats</button><button class="ghost" id="winClose">Close</button></div></div>`;
@@ -783,7 +784,7 @@ function battleHtml() {
   const b = game.battle, you = game.you, st = S(b.stageId);
   const key = `${b.uid}:${b.servants[0]}:${b.servants[1]}`;
   const side = p => { const f = SV(b.servants[p]); const lead = b.leader === p; return `<div class="fighter ${sideCls(p)} ${lead ? 'leading' : ''}"><div class="small"><b>${who(p)}</b> · ${p === b.attacker ? 'summoned in' : 'defending'}${lead ? ' · <b>winning</b>' : ''}</div>
-    <div class="fname">${esc(f.name)}</div>${chip(f.class)} <span class="np np-${f.np}">${f.np}</span>
+    <div class="sb-head" data-hasimg>${imgTag('servant-cards', f.id, 'sb-card')}<div><div class="fname">${esc(f.name)}</div>${chip(f.class)} <span class="np np-${f.np}">${f.np}</span></div></div>
     ${b.blocked && b.blocked[p] ? `<div class="small neg">Can't play CEs (${esc(b.blocked[p])})</div>` : ''}
     ${scoreList(b.score[p].lines, b.score[p].total, `${key}:${p}`)}</div>`; };
   const mine = b.toAct === you;

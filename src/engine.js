@@ -519,7 +519,8 @@ class Game {
     this.autoPass();
   }
 
-  active(p, key) { return this.battle.played[p].filter(x => !x.cancelled && CE[x.ceId].effect === key); }
+  // played CEs with this effect; a CE Lancelot took with Knight of Owner counts for him too
+  active(p, key) { return this.battle.played[p].filter(x => !x.cancelled && (CE[x.ceId].effect === key || (x.stolen && CE[x.stolen].effect === key))); }
   has(p, key) { return this.active(p, key).length > 0; }
   battleCEsPlayed(p) { return this.battle.played[p].filter(x => CE[x.ceId].timing === 'battle').length; }
   classOf(p) { return SV[this.battle.servants[p]].class; }
@@ -548,6 +549,7 @@ class Game {
     if (ce.timing === 'battle') {
       if (this.battleCEsPlayed(p) >= b.maxCEs) return false;
       if (ce.effect === 'shapelessIsle' && p !== b.defender) return false;
+      if (ce.effect === 'knightOfOwner' && !b.played[q].some(x => !x.cancelled && CE[x.ceId].timing === 'battle')) return false;
       return true;
     }
     // Instant CEs: playable whenever their condition is met, on top of the Battle CE limit
@@ -599,10 +601,14 @@ class Game {
     }
     if (ce.effect === 'ruleBreaker') b.played[q].forEach(x => { if (!x.cancelled) { x.cancelled = true; cancelled.push(x.ceId); } });
     if (ce.effect === 'shapelessIsle') b.blocked[q] = ce.name;
+    if (ce.effect === 'knightOfOwner') {
+      const target = [...b.played[q]].reverse().find(x => !x.cancelled && CE[x.ceId].timing === 'battle');
+      if (target) { target.cancelled = true; rec.stolen = target.ceId; }
+    }
     b.played[p].push(rec);
     if (sim) return rec;
-    this.say(`${this.name(p)} played ${ce.name}.${cancelled.length ? ` It cancels ${cancelled.map(id => CE[id].name).join(' and ')}.` : ''}${ce.effect === 'shapelessIsle' ? ` ${this.name(q)} can't play any more CEs this battle.` : ''}`);
-    this.events.push({ type: 'cePlayed', player: p, ceId, cancelledIds: cancelled, blocked: ce.effect === 'shapelessIsle' ? q : null });
+    this.say(`${this.name(p)} played ${ce.name}.${rec.stolen ? ` Lancelot takes ${CE[rec.stolen].name}!` : ''}${cancelled.length ? ` It cancels ${cancelled.map(id => CE[id].name).join(' and ')}.` : ''}${ce.effect === 'shapelessIsle' ? ` ${this.name(q)} can't play any more CEs this battle.` : ''}`);
+    this.events.push({ type: 'cePlayed', player: p, ceId, stolen: rec.stolen || null, cancelledIds: cancelled, blocked: ce.effect === 'shapelessIsle' ? q : null });
     return rec;
   }
 
@@ -679,16 +685,19 @@ class Game {
       if (p === b.attacker && b.perfect) L.push(['Perfect summon', this.s.perfectBonus]);
       if (p === b.attacker && b.forced) L.push(vessel ? ['Forced manifestation (Vessel of the Saint)', 0] : ['Forced manifestation after failing', -this.s.forcedPenalty]);
       // Singularity bonus
+      const dearg = this.has(q, 'gaeDearg');
       let sb = stage.bonus[c.myClass], sbl = `${stage.name} bonus (${c.myClass})`;
-      if (sb < 0 && vessel) { sb = 0; sbl += ' (Vessel of the Saint)'; }
+      if (dearg) { sb = 0; sbl += ' (cut by Gáe Dearg)'; }
+      else if (sb < 0 && vessel) { sb = 0; sbl += ' (Vessel of the Saint)'; }
       L.push([sbl, sb]);
       // Singularity text
       const minus = (label, v) => L.push(vessel ? [`${label} (Vessel of the Saint)`, 0] : [label, v]);
-      if (E === 'lowerPowerBonus' && pow[p] < pow[q]) L.push([`${stage.name}: lower printed Power`, 100]);
-      if (E === 'comebackBonus' && this.grails(p) < this.grails(q)) L.push([`${stage.name}: fewer Holy Grails`, 100]);
-      if (E === 'highPowerPenalty' && pow[p] >= 500) minus(`${stage.name}: printed Power 500 or more`, -100);
-      if (E === 'casterPenalty' && c.myClass === 'Caster') minus(`${stage.name}: witch trial`, -100);
-      if (E === 'defenderBonus' && p === b.defender) L.push([`${stage.name}: was here first`, 100]);
+      const SE = dearg ? null : E; // Gáe Dearg switches the Singularity text off for this servant
+      if (SE === 'lowerPowerBonus' && pow[p] < pow[q]) L.push([`${stage.name}: lower printed Power`, 100]);
+      if (SE === 'comebackBonus' && this.grails(p) < this.grails(q)) L.push([`${stage.name}: fewer Holy Grails`, 100]);
+      if (SE === 'highPowerPenalty' && pow[p] >= 500) minus(`${stage.name}: printed Power 500 or more`, -100);
+      if (SE === 'casterPenalty' && c.myClass === 'Caster') minus(`${stage.name}: witch trial`, -100);
+      if (SE === 'defenderBonus' && p === b.defender) L.push([`${stage.name}: was here first`, 100]);
       if (b.camlann[p]) L.push(['Battle of Camlann (fallen ally)', 150]);
       // CEs
       for (const rec of b.played[p]) {
@@ -696,6 +705,7 @@ class Game {
         if (rec.cancelled) { L.push([`${ce.name} (cancelled)`, 0]); continue; }
         const v = this.cePower(ce, c);
         if (v !== null) L.push([ce.name, v]);
+        if (rec.stolen) { const sv2 = this.cePower(CE[rec.stolen], c); if (sv2 !== null) L.push([`Knight of Owner: ${CE[rec.stolen].name}`, sv2]); }
       }
       // EMIYA's Trace On: the bonus of every CE the opponent played, as if he'd played it
       if (this.has(p, 'trace')) {
@@ -730,9 +740,16 @@ class Game {
       // Bond CEs
       case 'crown': return 100;
       case 'gatekeeper': return c.def ? 150 : 0;
+      case 'gateOfBabylon': return Math.min(250, 50 * this.players[c.p].ces.used.filter(id => CE[id].effect !== 'gateOfBabylon').length);
+      case 'gaeDearg': return 50;
+      case 'ionioi': return 75 * this.team(c.p).filter(id => id !== c.me.id && this.inGame(c.p, id)).length;
+      case 'prelati': return Math.min(250, 50 * (this.players[0].servants.defeated.length + this.players[1].servants.defeated.length));
+      case 'hundred': return 50;
       default: return null; // effects that aren't Power (Trueshot, Necromancy, Rule Breaker, …)
     }
   }
+
+  team(p) { return this.players[p].loadout ? this.players[p].loadout.servants : []; }
 
   // Does this side win ties this battle (Crown of the Star)?
   winsTies(p) { return this.has(p, 'crown'); }
@@ -744,6 +761,7 @@ class Game {
     if (!won) {
       if (E === 'noDefeat') return ['hand', ''];
       if (this.has(p, 'surviveDefeat')) return ['hand', ' (Volumen Hydrargyrum)'];
+      if (this.has(p, 'hundred')) return ['resting', ' (Delusional Illusion: he rests instead)'];
       // Heracles' God Hand plays itself from the CE hand
       const god = pl.ces.hand.find(id => CE[id].effect === 'godHand' && CE[id].servant === servantId);
       if (god) {
@@ -787,6 +805,12 @@ class Game {
       notes.push(`Gáe Bolg reverses causality: ${SV[b.servants[loser0]].name} wins instead.`);
       winner = loser0;
     }
+    // Hassan of the Cursed Arm's Zabaniya: a 1 in 3 chance to win outright
+    const zab = this.other(winner);
+    if (this.has(zab, 'zabaniya') && this.rng() < 1 / 3) {
+      notes.push(`Zabaniya! ${SV[b.servants[zab]].name} crushes the enemy's heart and wins.`);
+      winner = zab;
+    } else if (this.has(zab, 'zabaniya')) notes.push('Zabaniya misses.');
     const loser = this.other(winner);
     const slot = this.slot(b.uid);
     const wf = b.servants[winner];

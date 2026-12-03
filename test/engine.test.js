@@ -241,3 +241,26 @@ test('opponents never see each other\'s hands', () => {
   assert.equal(v.players[1].servants.hand, null);
   assert.ok(Array.isArray(v.players[0].ces.hand));
 });
+
+test("Lancelot's Knight of Owner takes the opponent's Battle CE", () => {
+  const A = { ...LOAD_A, servants: ['lancelot', 'medusa', 'sasaki-kojiro'], ces: ['black-knights-helmet'] };
+  const B = { ...LOAD_B, ces: ['jack-o-lantern'] };
+  const g = setUp({}, A, B); g.current = 1;
+  battle(g, 'emiya', 'lancelot');
+  assert.equal(g.battle.toAct, 1); // Lancelot can't play the helmet before EMIYA plays something
+  g.act(1, { type: 'battleCE', ceId: 'jack-o-lantern' });
+  g.act(0, { type: 'battleCE', ceId: 'black-knights-helmet' });
+  const s = g.battle ? g.scoreBattle() : g.lastBattle.score;
+  assert.ok(s[1].lines.some(([l]) => l === "Jack-o'-lantern (cancelled)"));
+  assert.ok(s[0].lines.some(([l, v]) => l === "Knight of Owner: Jack-o'-lantern" && v === 100));
+});
+
+test("Diarmuid's Gáe Dearg removes the opponent's Singularity bonus", () => {
+  const A = { ...LOAD_A, ces: ['fruitful'] };
+  const B = { ...LOAD_B, servants: ['diarmuid', 'cu-chulainn', 'medea'], ces: ['knights-oath'] };
+  const g = setUp({}, A, B); g.current = 0;
+  battle(g, 'artoria-pendragon', 'diarmuid');
+  g.act(1, { type: 'battleCE', ceId: 'knights-oath' });
+  const s = g.scoreBattle();
+  assert.ok(s[0].lines.some(([l, v]) => /cut by Gáe Dearg/.test(l) && v === 0));
+});

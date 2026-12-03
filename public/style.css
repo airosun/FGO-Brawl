@@ -631,3 +631,18 @@ img.grail{object-fit:contain;display:block}
 /* CE art is portrait: show the top of the card */
 .icard .iimg{width:56px;height:76px;object-fit:cover;object-position:50% 15%;border-radius:6px}
 .fx .fximg{width:110px;height:160px;object-fit:cover;object-position:50% 15%;border-radius:10px}
+
+/* card art everywhere except the field */
+.sb-head{display:flex;gap:10px;align-items:center;text-align:left}
+.sb-card{width:52px;aspect-ratio:512/724;object-fit:cover;border-radius:6px;box-shadow:0 0 0 2px rgba(232,199,102,.6);flex:none}
+.result .sb-head{justify-content:flex-start}
+.fx .fx-card{height:150px;width:auto;aspect-ratio:512/724;object-fit:cover;border-radius:10px;display:block;margin:0 auto 6px;box-shadow:0 0 0 3px rgba(232,199,102,.7),0 0 20px rgba(232,199,102,.4)}
+.dko-pic{border-radius:12px;width:110px;height:auto;aspect-ratio:512/724}
+.dko-img{object-fit:cover;object-position:50% 20%}
+.mvp-pic{border-radius:10px;width:70px;height:auto;aspect-ratio:512/724}
+.mvp-img{object-fit:cover;object-position:50% 20%}
+.winner-card-art{width:180px;aspect-ratio:512/724;margin:6px auto 8px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 4px var(--c),0 0 30px rgba(232,199,102,.45);background:#0b1228;display:grid;place-items:center}
+.winner-card-art .card-art{width:100%;height:100%;object-fit:cover}
+.winner-card-art .fig-fallback{display:none;font-weight:800;padding:8px;text-align:center}
+.winner-card-art.noimg .fig-fallback{display:block}
+.hero-fig{max-width:7%;height:90%;object-fit:cover;border-radius:8px;margin:0 4px}

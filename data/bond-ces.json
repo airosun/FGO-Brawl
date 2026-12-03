@@ -82,5 +82,89 @@
     "rarity": 4,
     "cost": 9,
     "bond": true
+  },
+  {
+    "id": "key-of-the-kings-law",
+    "name": "Key of the King's Law",
+    "servant": "gilgamesh",
+    "timing": "battle",
+    "effect": "gateOfBabylon",
+    "text": "Gate of Babylon: +50 for each CE you've already used this game (up to +250).",
+    "lore": "The key to the treasury that holds the original of every treasure",
+    "rarity": 4,
+    "cost": 9,
+    "bond": true
+  },
+  {
+    "id": "knights-oath",
+    "name": "Knight's Oath",
+    "servant": "diarmuid",
+    "timing": "battle",
+    "effect": "gaeDearg",
+    "text": "+50. Gáe Dearg cuts through magecraft: the opposing servant gets no Singularity bonus and no Singularity effect in this battle.",
+    "lore": "The crimson rose of exorcism nullifies magical energy",
+    "rarity": 4,
+    "cost": 9,
+    "bond": true
+  },
+  {
+    "id": "gordian-knot",
+    "name": "Gordian Knot",
+    "servant": "iskandar",
+    "timing": "battle",
+    "effect": "ionioi",
+    "text": "Ionioi Hetairoi: +75 for each of your other servants still in the game.",
+    "lore": "The King of Conquerors calls his army of heroes",
+    "rarity": 4,
+    "cost": 9,
+    "bond": true
+  },
+  {
+    "id": "letter-from-a-friend",
+    "name": "Letter From a Friend",
+    "servant": "gilles-de-rais",
+    "timing": "battle",
+    "effect": "prelati",
+    "text": "Prelati's Spellbook: +50 for each servant already defeated this game, on either side (up to +250).",
+    "lore": "Endless horrors rise from the fallen",
+    "rarity": 4,
+    "cost": 9,
+    "bond": true
+  },
+  {
+    "id": "library-of-the-hundred-personas",
+    "name": "Library of the Hundred Personas",
+    "servant": "hassan-of-the-hundred-personas",
+    "timing": "battle",
+    "effect": "hundred",
+    "text": "+50. Delusional Illusion: if Hassan loses, he isn't defeated; he rests until your hand is empty.",
+    "lore": "One body falls, another of the hundred takes its place",
+    "rarity": 4,
+    "cost": 9,
+    "bond": true
+  },
+  {
+    "id": "shaytans-arm",
+    "name": "Shaytan's Arm",
+    "servant": "hassan-of-the-cursed-arm",
+    "timing": "battle",
+    "effect": "zabaniya",
+    "text": "Zabaniya: when the battle ends, roll. On a 1 in 3 chance Hassan crushes the enemy's heart and wins, whatever the totals.",
+    "lore": "The cursed arm grasps a copy of the heart and crushes it",
+    "rarity": 4,
+    "cost": 9,
+    "bond": true
+  },
+  {
+    "id": "black-knights-helmet",
+    "name": "Black Knight's Helmet",
+    "servant": "lancelot",
+    "timing": "battle",
+    "effect": "knightOfOwner",
+    "text": "Play when your opponent has played a Battle CE in this battle. Knight of Owner: Lancelot takes it. It's cancelled for them and counts for him instead.",
+    "lore": "Anything Lancelot grips becomes his own Noble Phantasm",
+    "rarity": 4,
+    "cost": 9,
+    "bond": true
   }
 ]

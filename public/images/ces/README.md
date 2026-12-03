@@ -38,5 +38,12 @@ Recommended: the CE art, square or close to it, about 200 x 200 px.
 | heaven-among-the-mountains.png | Heaven Among the Mountains (Bond CE: Sasaki Kojirō) |
 | hekates-staff.png | Hekate's Staff (Bond CE: Medea) |
 | castle-of-snow.png | Castle of Snow (Bond CE: Heracles) |
+| key-of-the-kings-law.png | Key of the King's Law (Bond CE: Gilgamesh) |
+| knights-oath.png | Knight's Oath (Bond CE: Diarmuid Ua Duibhne) |
+| gordian-knot.png | Gordian Knot (Bond CE: Iskandar) |
+| letter-from-a-friend.png | Letter From a Friend (Bond CE: Gilles de Rais) |
+| library-of-the-hundred-personas.png | Library of the Hundred Personas (Bond CE: Hassan of the Hundred Personas) |
+| shaytans-arm.png | Shaytan's Arm (Bond CE: Hassan of the Cursed Arm) |
+| black-knights-helmet.png | Black Knight's Helmet (Bond CE: Lancelot) |
 
 Use lowercase `.png` file names exactly as listed: the server is case-sensitive, so `EMIYA.PNG` won't be found. Anything without an image falls back to the text design.
