@@ -696,3 +696,16 @@ img.grail{object-fit:contain;display:block}
 .chip{box-shadow:0 0 0 1px rgba(255,255,255,.28)}
 .figure .fig-class{color:var(--clsInk,#fff);text-shadow:none}
 .figure .fig-class .fs{opacity:.85}
+
+/* servant select cards: one fact per line, class chip never wraps */
+.fcard{align-items:center}
+.fcard .finfo{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;text-align:left}
+.fcard .fl-name{line-height:1.15}
+.fcard .fl{display:block;max-width:100%}
+.fcard .chip{white-space:nowrap;margin-right:0}
+.fcard .sig-line{white-space:normal;overflow:visible;line-height:1.2}
+.fcard .pw-line{white-space:nowrap}
+.fcard .pw-line b{display:inline;font-size:inherit}
+.fcard .sig-line{white-space:normal!important}
+.fcard .chip{font-size:11px;padding:1px 6px}
+.fcard .thumb{width:48px;height:48px}

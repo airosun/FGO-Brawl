@@ -456,7 +456,7 @@ function renderLoadout() {
         const sel = ui.servants.includes(f.id);
         const tooMuch = !sel && (ui.servants.length >= 3 || power + f.power > budget);
         const bd = BOND(f.id);
-        return `<button class="card fcard ${sel ? 'sel' : ''} ${tooMuch ? 'dim' : ''}" data-f="${f.id}" data-hasimg ${bd ? `title="Bond CE: ${esc(bd.name)} (cost ${bd.cost}). ${esc(bd.text)}"` : ''}>${imgTag('servant-cards', f.id, 'thumb')}<span><b>${esc(f.name)}</b>${chip(f.class)}<span class="small"><span class="rar">${stars(f.rarity)}</span> · ${f.power}</span><span class="small muted">No.${esc(f.num)} · ${esc(f.npName)} ${npChips(f.np)}</span>${bd ? `<span class="sig-line small">Bond: ${esc(bd.name)}</span>` : ''}</span></button>`;
+        return `<button class="card fcard ${sel ? 'sel' : ''} ${tooMuch ? 'dim' : ''}" data-f="${f.id}" data-hasimg ${bd ? `title="Bond CE: ${esc(bd.name)} (cost ${bd.cost}). ${esc(bd.text)}"` : ''}>${imgTag('servant-cards', f.id, 'thumb')}<span class="finfo"><b class="fl-name">${esc(f.name)}</b><span class="fl">${chip(f.class)}</span><span class="fl rar">${stars(f.rarity)}</span><span class="fl small pw-line"><b>${f.power}</b> Power</span><span class="fl" title="${esc(f.npName)}">${npChips(f.np)}</span>${bd ? `<span class="fl sig-line small">Bond: ${esc(bd.name)}</span>` : ''}</span></button>`;
       }).join('')}</div></div>`;
   } else if (step === 2) {
     // how much a Singularity gives the picked servants, and filters by class
