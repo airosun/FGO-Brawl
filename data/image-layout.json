@@ -35,6 +35,11 @@
       "y": 3.4,
       "scale": 0.88
     },
+    "bb": {
+      "x": -4.2,
+      "y": 5.4,
+      "scale": 0.9
+    },
     "chiron": {
       "x": -1,
       "y": 5.4,
@@ -55,10 +60,20 @@
       "y": 4.4,
       "scale": 0.93
     },
+    "francis-drake": {
+      "x": 4.8,
+      "y": 4.8,
+      "scale": 1
+    },
     "frankenstein": {
       "x": -8.2,
       "y": 8.8,
       "scale": 0.85
+    },
+    "gawain": {
+      "x": 2.7,
+      "y": 6.7,
+      "scale": 1.01
     },
     "gilgamesh": {
       "x": 1.3,
@@ -110,6 +125,16 @@
       "y": 14.6,
       "scale": 1.16
     },
+    "li-shuwen": {
+      "x": -2.7,
+      "y": 7.2,
+      "scale": 1.34
+    },
+    "lu-bu-fengxian": {
+      "x": 3.6,
+      "y": 8.2,
+      "scale": 1.58
+    },
     "medea": {
       "x": 6.8,
       "y": -6.5,
@@ -120,10 +145,35 @@
       "y": 13.2,
       "scale": 0.98
     },
+    "meltryllis": {
+      "x": 8.8,
+      "y": 6.6,
+      "scale": 1.14
+    },
     "mordred": {
       "x": 6.1,
       "y": 5.4,
       "scale": 0.87
+    },
+    "nero-claudius": {
+      "x": -16,
+      "y": 23.9,
+      "scale": 1.16
+    },
+    "nursery-rhyme": {
+      "x": -1.2,
+      "y": 6.3,
+      "scale": 0.71
+    },
+    "passionlip": {
+      "x": 0.9,
+      "y": 19.3,
+      "scale": 1.26
+    },
+    "robin-hood": {
+      "x": 3.3,
+      "y": 5.8,
+      "scale": 0.9
     },
     "sasaki-kojiro": {
       "x": -19.5,
@@ -145,10 +195,20 @@
       "y": 7.1,
       "scale": 0.84
     },
+    "tamamo-no-mae": {
+      "x": 17.8,
+      "y": 4.8,
+      "scale": 1.14
+    },
     "vlad-iii": {
       "x": -7.1,
       "y": 19.8,
       "scale": 1.27
+    },
+    "vlad-iii-extra": {
+      "x": 2.1,
+      "y": 6.1,
+      "scale": 0.98
     },
     "william-shakespeare": {
       "x": -1.7,
@@ -192,6 +252,11 @@
       "y": 12.6,
       "zoom": 1
     },
+    "bb": {
+      "x": 52.4,
+      "y": 23.9,
+      "zoom": 1
+    },
     "chiron": {
       "x": 88.3,
       "y": 0,
@@ -212,8 +277,18 @@
       "y": 0,
       "zoom": 1
     },
+    "francis-drake": {
+      "x": 73.5,
+      "y": 0,
+      "zoom": 1
+    },
     "frankenstein": {
-      "x": 65.4,
+      "x": 40.4,
+      "y": 0,
+      "zoom": 1
+    },
+    "gawain": {
+      "x": 57.2,
       "y": 0,
       "zoom": 1
     },
@@ -267,6 +342,16 @@
       "y": 0,
       "zoom": 1
     },
+    "li-shuwen": {
+      "x": 69.6,
+      "y": 20,
+      "zoom": 1
+    },
+    "lu-bu-fengxian": {
+      "x": 41.1,
+      "y": 31.2,
+      "zoom": 1
+    },
     "medea": {
       "x": 68,
       "y": 0,
@@ -277,9 +362,34 @@
       "y": 0,
       "zoom": 1
     },
+    "meltryllis": {
+      "x": 48,
+      "y": 0.6,
+      "zoom": 1
+    },
     "mordred": {
       "x": 48.8,
       "y": 0,
+      "zoom": 1
+    },
+    "nero-claudius": {
+      "x": 60.2,
+      "y": 3.9,
+      "zoom": 1
+    },
+    "nursery-rhyme": {
+      "x": 56.7,
+      "y": 5.2,
+      "zoom": 1
+    },
+    "passionlip": {
+      "x": 52.4,
+      "y": 1.8,
+      "zoom": 1
+    },
+    "robin-hood": {
+      "x": 38.6,
+      "y": 1.4,
       "zoom": 1
     },
     "sasaki-kojiro": {
@@ -297,9 +407,19 @@
       "y": 0,
       "zoom": 1
     },
+    "tamamo-no-mae": {
+      "x": 50.3,
+      "y": 7,
+      "zoom": 1
+    },
     "vlad-iii": {
       "x": 51.7,
       "y": 0,
+      "zoom": 1
+    },
+    "vlad-iii-extra": {
+      "x": 51.4,
+      "y": 55.5,
       "zoom": 1
     },
     "william-shakespeare": {
@@ -307,5 +427,50 @@
       "y": 24.5,
       "zoom": 1
     }
+  },
+  "nicknames": {
+    "achilles": "Achilles",
+    "amakusa-shiro": "Shirō",
+    "angra-mainyu": "Angra Mainyu",
+    "artoria-pendragon": "Artoria",
+    "astolfo": "Astolfo",
+    "atalanta": "Atalanta",
+    "avicebron": "Avicebron",
+    "bb": "BB",
+    "chiron": "Chiron",
+    "cu-chulainn": "Cú",
+    "diarmuid": "Diarmuid",
+    "emiya": "EMIYA",
+    "francis-drake": "Drake",
+    "frankenstein": "Frankenstein",
+    "gawain": "Gawain",
+    "gilgamesh": "Gilgamesh",
+    "gilles-de-rais": "Gilles",
+    "hassan-of-the-cursed-arm": "Cursed Arm",
+    "hassan-of-the-hundred-personas": "Hundred Personas",
+    "heracles": "Heracles",
+    "iskandar": "Iskandar",
+    "jack-the-ripper": "Jack",
+    "jeanne-darc": "Jeanne",
+    "karna": "Karna",
+    "lancelot": "Lancelot",
+    "li-shuwen": "Li",
+    "lu-bu-fengxian": "Lu Bu",
+    "medea": "Medea",
+    "medusa": "Medusa",
+    "meltryllis": "Meltryllis",
+    "mordred": "Mordred",
+    "nero-claudius": "Nero",
+    "nursery-rhyme": "Nursery Rhyme",
+    "passionlip": "Passionlip",
+    "robin-hood": "Robin Hood",
+    "sasaki-kojiro": "Kojirō",
+    "semiramis": "Semiramis",
+    "siegfried": "Siegfried",
+    "spartacus": "Spartacus",
+    "tamamo-no-mae": "Tamamo",
+    "vlad-iii": "Vlad III",
+    "vlad-iii-extra": "Vlad III (EXTRA)",
+    "william-shakespeare": "Shakespeare"
   }
 }
