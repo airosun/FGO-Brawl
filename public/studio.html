@@ -76,6 +76,7 @@
   const L = window.ImageLayout;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const cvar = c => `var(--${String(c).replace(/\s+/g, '-')})`;
+  const cink = c => `var(--${String(c).replace(/\s+/g, '-')}-ink)`;
   const $ = id => document.getElementById(id);
   let D, sel, tab = 'sprite';
   const SV = id => D.servants.find(s => s.id === id);
@@ -99,7 +100,7 @@
 
   // ---- pieces copied from the game so previews match exactly ----
   const cropImg = (s, cls) => `<span class="crop ${cls}"><img src="${cardSrc(s)}" style="${L.cardStyle(s.id)}" alt=""></span>`;
-  const figure = (s, side, faceRight) => `<div class="figure ${side} ${faceRight ? 'face-right' : ''}" style="--cls:${cvar(s.class)};${L.spriteVars(s.id)}">
+  const figure = (s, side, faceRight) => `<div class="figure ${side} ${faceRight ? 'face-right' : ''}" style="--cls:${cvar(s.class)};--clsInk:${cink(s.class)};${L.spriteVars(s.id)}">
     <img class="fig-img" src="${spriteSrc(s)}" alt="" draggable="false"><div class="base"><img class="base-emblem" src="${CLASS_ICON_URL(s.class)}" alt="" onerror="this.remove()"></div>
     <span class="fig-class"><b class="fn">${esc(L.nick(s.id, s.name))}</b><span class="fs">${s.power} · ${s.class}</span></span></div>`;
   const pvCard = (inner, w, extra = '') => `<div class="pv-card ${extra}" style="--w:${w};background-image:url('/images/singularities/fuyuki.png')">${inner}</div>`;
@@ -219,7 +220,7 @@
       <div class="scroll"><table class="stats-table" style="width:100%"><tr><th style="text-align:left">Servant</th><th style="text-align:left">Class</th><th style="text-align:left">Nickname</th><th style="text-align:left">On the field</th></tr>
       ${[...D.servants].map(sv => `<tr><td style="text-align:left"><b>${esc(sv.name)}</b></td><td style="text-align:left">${esc(sv.class)}</td>
         <td style="text-align:left"><input data-nick="${sv.id}" value="${esc(m[sv.id] || '')}" placeholder="${esc(sv.name)}" maxlength="24" style="width:100%;min-width:140px"></td>
-        <td style="text-align:left"><span class="fig-class-pv" id="pv-${sv.id}" style="background:${cvar(sv.class)}">${esc(L.nick(sv.id, sv.name))}</span></td></tr>`).join('')}</table></div>`;
+        <td style="text-align:left"><span class="fig-class-pv" id="pv-${sv.id}" style="background:${cvar(sv.class)};color:${cink(sv.class)};text-shadow:none">${esc(L.nick(sv.id, sv.name))}</span></td></tr>`).join('')}</table></div>`;
   }
   function bindNick() {
     document.querySelectorAll('[data-nick]').forEach(inp => inp.oninput = () => {
@@ -239,7 +240,7 @@
     if (tab === 'sprite') {
       const v = L.sprite(sel);
       const fig = document.querySelector('#bigStand .figure');
-      if (fig) fig.setAttribute('style', `--cls:${cvar(s.class)};${L.spriteVars(sel)}`);
+      if (fig) fig.setAttribute('style', `--cls:${cvar(s.class)};--clsInk:${cink(s.class)};${L.spriteVars(sel)}`);
       $('spritePreviews').innerHTML = spritePreviews(s);
       [['sx', 'x'], ['sy', 'y'], ['ss', 'scale']].forEach(([id, k]) => { if (document.activeElement !== $(id)) $(id).value = v[k]; if (document.activeElement !== $(id + 'n')) $(id + 'n').value = v[k]; });
     } else {

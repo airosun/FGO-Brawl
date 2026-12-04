@@ -29,7 +29,7 @@ function ceCard(ce, { tag = 'div', sel = false, dim = false, attrs = '', extra =
     <span class="rar">${stars(ce.rarity)}</span><span class="cost">Cost ${ce.cost}</span>
     ${ce.bond ? `<span class="sig-tag">Bond · ${esc(SV(ce.servant).name)}</span>` : `<span class="ttag">${TIMING[ce.timing]}</span>`}<b>${esc(ce.name)}</b><span>${esc(ce.text)}</span>${helps ? `<em class="helps-tag">${helps}</em>` : ''}${extra}</${tag}>`;
 }
-const chip = cls => `<span class="chip" style="background:${cvar(cls)}">${classIcon(cls, 13)}${cls}</span>`;
+const chip = cls => `<span class="chip" style="background:${cvar(cls)};color:${cink(cls)}">${classIcon(cls, 13)}${cls}</span>`;
 const send = a => socket.emit('action', a);
 const isMe = p => game && p === game.you;
 const who = p => (isMe(p) ? 'You' : esc(game.players[p].name));
@@ -40,6 +40,8 @@ const CLASS_ORDER = () => D.settings.classOrder.filter(c => D.servants.some(s =>
 // NP card chips (EMIYA has two: Arts/Buster)
 const npChips = np => np.split('/').map(c => `<span class="np np-${c}">${c}</span>`).join(' ');
 const cvar = cls => `var(--${String(cls).replace(/\s+/g, '-')})`;
+// text color that reads on a class color (dark ink on Ruler, Pretender and other light colors)
+const cink = cls => `var(--${String(cls).replace(/\s+/g, '-')}-ink)`;
 
 // Log lines: CE and Singularity names get a hover/tap tooltip with their effect.
 let tipTerms = null;
@@ -167,7 +169,7 @@ function token(id, opts = {}) {
 // A servant standing on a Singularity (the only place battle sprites are used): their sprite on a round base, like a figure on a stand.
 function figure(id, side, faceRight = false) {
   const f = SV(id);
-  return `<div class="figure ${side} ${faceRight ? 'face-right' : ''}" data-hasimg style="--cls:${cvar(f.class)};${ImageLayout.spriteVars(id)}">${imgTag('servant-sprites', id, 'fig-img')}<div class="fig-fallback">${esc(f.name)}</div>
+  return `<div class="figure ${side} ${faceRight ? 'face-right' : ''}" data-hasimg style="--cls:${cvar(f.class)};--clsInk:${cink(f.class)};${ImageLayout.spriteVars(id)}">${imgTag('servant-sprites', id, 'fig-img')}<div class="fig-fallback">${esc(f.name)}</div>
     <div class="base"><img class="base-emblem" src="${CLASS_ICON_URL(f.class)}" alt="" aria-hidden="true" onerror="this.remove()"></div><span class="fig-class"><b class="fn" title="${esc(f.name)}">${esc(ImageLayout.nick(id, f.name))}</b><span class="fs">${f.power} · ${f.class}</span></span></div>`;
 }
 

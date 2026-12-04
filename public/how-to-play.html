@@ -162,7 +162,7 @@
 <script>
 {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const chip = c => `<span class="chip" style="background:var(--${c.replace(/\s+/g, '-')})">${classIcon(c, 13)}${c}</span>`;
+  const chip = c => `<span class="chip" style="background:var(--${c.replace(/\s+/g, '-')});color:var(--${c.replace(/\s+/g, '-')}-ink)">${classIcon(c, 13)}${c}</span>`;
   fetch('/api/data').then(r => r.json()).then(D => {
     const S = D.settings;
     document.getElementById('budget').textContent = S.powerBudget;
