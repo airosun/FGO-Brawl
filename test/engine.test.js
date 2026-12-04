@@ -93,29 +93,42 @@ test('after 2 failures in a row the next summon is forced, at -30 in its battle'
   assert.ok(s[p].lines.some(([l, v]) => /Forced manifestation/.test(l) && v === -30));
 });
 
-test('class affinity: Saber beats Lancer, and Knight vs Cavalry is even', () => {
+test('class affinity goes both ways: Saber +50, Lancer -50', () => {
   const g = setUp({ seed: 3 });
-  // put players so that player 0 summons first for a predictable setup
   g.current = 0;
-  const { attacker } = battle(g, 'artoria-pendragon', 'cu-chulainn');
-  assert.equal(attacker, 1);
+  battle(g, 'artoria-pendragon', 'cu-chulainn');
   const s = g.scoreBattle();
-  assert.ok(s[0].lines.some(([l, v]) => /Saber beats Lancer/.test(l) && v === 100));
-  assert.ok(!s[1].lines.some(([l]) => /affinity/i.test(l)));
+  assert.ok(s[0].lines.some(([l, v]) => /Saber beats Lancer/.test(l) && v === 50));
+  assert.ok(s[1].lines.some(([l, v]) => /Lancer is weak to Saber/.test(l) && v === -50));
 });
 
-test('Mad Enhancement: the servant summoned in gets +100 when a Berserker is in the battle', () => {
+test('Berserker: both sides get +100 (Mad Enhancement and the Berserker weakness)', () => {
   const A = { ...LOAD_A, servants: ['heracles', 'medusa', 'sasaki-kojiro'], ces: ['fruitful'] };
-  const B = { ...LOAD_B, servants: ['emiya', 'cu-chulainn', 'medea'], ces: ['fruitful'] };
-  let g = setUp({}, A, B); g.current = 0;
-  battle(g, 'heracles', 'emiya'); // EMIYA attacks a standing Berserker
+  const B = { ...LOAD_B, servants: ['emiya', 'cu-chulainn', 'medea'], ces: ['fruitful', 'holy-shroud-of-magdalene'] };
+  let g = setUp({}, B, A); g.current = 0;
+  battle(g, 'emiya', 'heracles');
   let s = g.scoreBattle();
-  assert.ok(s[1].lines.some(([l, v]) => /Mad Enhancement/.test(l) && v === 100));
-  assert.ok(!s[0].lines.some(([l]) => /Mad Enhancement/.test(l)));
-  g = setUp({}, B, A); g.current = 0;
-  battle(g, 'emiya', 'heracles'); // Heracles attacks
-  s = g.scoreBattle();
-  assert.ok(s[1].lines.some(([l, v]) => /Mad Enhancement \(Berserker summoned in\)/.test(l) && v === 100));
+  assert.ok(s[1].lines.some(([l, v]) => l === 'Mad Enhancement' && v === 100));
+  assert.ok(s[0].lines.some(([l, v]) => l === "Berserker's weakness" && v === 100));
+  // a Berserker with Holy Shroud keeps Mad Enhancement and takes away the opponent's +100
+  const A2 = { ...A, ces: ['holy-shroud-of-magdalene'] };
+  g = setUp({}, A2, { ...B, ces: ['fruitful'] }); g.current = 1;
+  battle(g, 'emiya', 'heracles');
+  g.act(0, { type: 'battleCE', ceId: 'holy-shroud-of-magdalene' });
+  s = g.battle ? g.scoreBattle() : g.lastBattle.score;
+  assert.ok(s[0].lines.some(([l, v]) => l === 'Mad Enhancement' && v === 100));
+  assert.ok(s[1].lines.some(([l, v]) => /Berserker's weakness \(blocked/.test(l) && v === 0));
+});
+
+test('Alter Ego: +50 against Cavalry, -50 against Knights, and the other side stays neutral', () => {
+  const { classLines, SETTINGS } = require('../src/engine');
+  const sum = (a, b) => classLines(SETTINGS, a, b).reduce((t, [, v]) => t + v, 0);
+  assert.equal(sum('Alter Ego', 'Rider'), 50);
+  assert.equal(sum('Rider', 'Alter Ego'), 0);
+  assert.equal(sum('Alter Ego', 'Saber'), -50);
+  assert.equal(sum('Saber', 'Alter Ego'), 0);
+  assert.equal(sum('Alter Ego', 'Foreigner'), 50);
+  assert.equal(sum('Pretender', 'Alter Ego'), 50);
 });
 
 test('winning a battle takes the Holy Grail and defeats the loser', () => {
@@ -267,10 +280,10 @@ test("Diarmuid's Gáe Dearg removes the opponent's Singularity bonus", () => {
 
 test('Extra triangle: Avenger beats Ruler (and Ruler beats Moon Cancer)', () => {
   const { affinityBeats, SETTINGS } = require('../src/engine');
-  assert.equal(affinityBeats(SETTINGS, 'Ruler', 'Moon Cancer', false), 'affinity');
-  assert.equal(affinityBeats(SETTINGS, 'Moon Cancer', 'Avenger', false), 'affinity');
-  assert.equal(affinityBeats(SETTINGS, 'Avenger', 'Ruler', false), 'affinity');
-  assert.equal(affinityBeats(SETTINGS, 'Ruler', 'Saber', false), null);
+  assert.equal(affinityBeats(SETTINGS, 'Ruler', 'Moon Cancer'), 'affinity');
+  assert.equal(affinityBeats(SETTINGS, 'Moon Cancer', 'Avenger'), 'affinity');
+  assert.equal(affinityBeats(SETTINGS, 'Avenger', 'Ruler'), 'affinity');
+  assert.equal(affinityBeats(SETTINGS, 'Ruler', 'Saber'), null);
 });
 
 test("EMIYA's Arts/Buster NP gets +150 from both Projection and Verdant Sound", () => {
@@ -291,4 +304,25 @@ test("Angra Mainyu's Verg Avesta takes the winner down with him", () => {
   assert.ok(g.players[0].servants.defeated.includes('angra-mainyu'));
   assert.ok(g.players[1].servants.defeated.includes('emiya'));
   assert.equal(g.players[1].stages.won.length, 1);
+});
+
+test('Mystic Eyes of Distortion flips class affinity for the servant behind on it', () => {
+  const A = { ...LOAD_A, ces: ['fruitful'] };
+  const B = { ...LOAD_B, ces: ['mystic-eyes-of-distortion', 'fruitful'] };
+  const g = setUp({}, A, B); g.current = 0;
+  battle(g, 'artoria-pendragon', 'cu-chulainn'); // Cú (Lancer) is weak to Saber
+  assert.ok(g.viewFor(1).battle.playable.includes('mystic-eyes-of-distortion'));
+  g.act(1, { type: 'battleCE', ceId: 'mystic-eyes-of-distortion' });
+  assert.equal(g.affinitySum(1), 50);
+  assert.equal(g.affinitySum(0), -50);
+});
+
+test("BB's C.C.C. swaps printed Power", () => {
+  const A = { ...LOAD_A, servants: ['bb', 'medusa', 'sasaki-kojiro'], ces: ['a-dream-by-the-wayside'] };
+  const B = { ...LOAD_B, ces: ['fruitful'] };
+  const g = setUp({}, A, B); g.current = 1;
+  battle(g, 'medea', 'bb');
+  g.act(0, { type: 'battleCE', ceId: 'a-dream-by-the-wayside' });
+  const s = g.battle ? g.scoreBattle() : g.lastBattle.score;
+  assert.ok(s[0].lines.some(([l, v]) => /swapped by C.C.C./.test(l) && v === 450));
 });

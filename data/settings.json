@@ -1,6 +1,5 @@
 {
   "powerBudget": 1500,
-  "classAdvantage": 100,
   "perfectBonus": 30,
   "grailsNeeded": 3,
   "maxCEsPerBattle": 1,
@@ -14,7 +13,10 @@
     "Berserker",
     "Ruler",
     "Avenger",
-    "Moon Cancer"
+    "Moon Cancer",
+    "Alter Ego",
+    "Foreigner",
+    "Pretender"
   ],
   "affinity": {
     "Saber": "Lancer",
@@ -25,7 +27,10 @@
     "Assassin": "Rider",
     "Ruler": "Moon Cancer",
     "Moon Cancer": "Avenger",
-    "Avenger": "Ruler"
+    "Avenger": "Ruler",
+    "Alter Ego": "Foreigner",
+    "Foreigner": "Pretender",
+    "Pretender": "Alter Ego"
   },
   "summon": {
     "emptyZone": 0.3,
@@ -44,5 +49,39 @@
   "forcedPenalty": 30,
   "ceBudget": 35,
   "maxCEs": 5,
-  "maxBondCEs": 1
+  "maxBondCEs": 1,
+  "triangles": [
+    [
+      "Saber",
+      "Lancer",
+      "Archer"
+    ],
+    [
+      "Rider",
+      "Caster",
+      "Assassin"
+    ],
+    [
+      "Ruler",
+      "Moon Cancer",
+      "Avenger"
+    ],
+    [
+      "Alter Ego",
+      "Foreigner",
+      "Pretender"
+    ]
+  ],
+  "triangleBonus": 50,
+  "berserkerBonus": 100,
+  "oneWay": {
+    "Alter Ego": {
+      "Rider": 50,
+      "Caster": 50,
+      "Assassin": 50,
+      "Saber": -50,
+      "Archer": -50,
+      "Lancer": -50
+    }
+  }
 }

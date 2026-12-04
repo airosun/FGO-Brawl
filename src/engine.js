@@ -19,6 +19,7 @@ const ST = byId(STAGES);
 const CE = byId(CES);
 
 class RuleError extends Error {}
+const CE_TIMING_BATTLE = ce => ce.timing === 'battle';
 const fail = msg => { throw new RuleError(msg); };
 
 // Small seeded RNG so games (and tests) can be replayed.
@@ -33,13 +34,28 @@ function makeRng(seed) {
   };
 }
 
-// Does class a have affinity over class b? attacker: a's servant is the one that was summoned in.
+// Does class a beat class b in one of the affinity triangles?
 // Knights: Saber > Lancer > Archer > Saber. Cavalry: Rider > Caster > Assassin > Rider.
-// Mad Enhancement: whenever a Berserker is in the battle, the servant that was summoned in has the advantage.
-function affinityBeats(settings, a, b, aIsAttacker) {
-  if (settings.affinity[a] === b) return 'affinity';
-  if (aIsAttacker && (a === 'Berserker' || b === 'Berserker')) return 'mad';
-  return null;
+// Extra: Ruler > Moon Cancer > Avenger > Ruler. Extra II: Alter Ego > Foreigner > Pretender > Alter Ego.
+function affinityBeats(settings, a, b) {
+  return settings.affinity[a] === b ? 'affinity' : null;
+}
+
+// The class-affinity lines servant class X gets against class Y, each [label, value, kind]:
+//   offense  - X's own strength (beats Y, Alter Ego vs Cavalry, Mad Enhancement)
+//   weakness - X's own weakness (weak to Y, Alter Ego vs Knights)
+//   exploit  - X's bonus for hitting Y's weakness (attacking a Berserker); it belongs to Y's weakness
+// Triangles go both ways (+50 / -50); Alter Ego's extra matchups only count for the Alter Ego.
+function classLines(settings, X, Y) {
+  const out = [];
+  const t = settings.triangleBonus;
+  if (settings.affinity[X] === Y) out.push([`Class affinity (${X} beats ${Y})`, t, 'offense']);
+  if (settings.affinity[Y] === X) out.push([`Class affinity (${X} is weak to ${Y})`, -t, 'weakness']);
+  const ow = (settings.oneWay[X] || {})[Y];
+  if (ow) out.push([`${X} vs ${Y}`, ow, ow > 0 ? 'offense' : 'weakness']);
+  if (X === 'Berserker') out.push(['Mad Enhancement', settings.berserkerBonus, 'offense']);
+  if (Y === 'Berserker') out.push(["Berserker's weakness", settings.berserkerBonus, 'exploit']);
+  return out;
 }
 
 class Game {
@@ -548,7 +564,7 @@ class Game {
     if (b.maxCEs === 0) return false; // Anastasia: no CEs at all
     const q = this.other(p);
     if (ce.timing === 'battle') {
-      if (this.battleCEsPlayed(p) >= b.maxCEs) return false;
+      if (this.battleCEsPlayed(p) >= b.maxCEs + (this.has(p, 'amaterasu') ? 1 : 0)) return false;
       if (ce.effect === 'shapelessIsle' && p !== b.defender) return false;
       if (ce.effect === 'knightOfOwner' && !b.played[q].some(x => !x.cancelled && CE[x.ceId].timing === 'battle')) return false;
       return true;
@@ -561,6 +577,8 @@ class Game {
       case 'coveringFire': return b.played[q].some(x => !x.cancelled && CE[x.ceId].timing === 'battle');
       case 'trueshot': return b.played[q].some(x => !x.cancelled && CE[x.ceId].timing === 'instant');
       case 'necromancy': case 'camlann': return this.leader() !== p;
+      case 'weakShield': return !this.shieldOf(p) && (this.affinityFor(p).some(([, v]) => v < 0) || this.affinityFor(q).some(([, v, k]) => k === 'exploit' && v > 0));
+      case 'distortion': return this.affinitySum(p) < this.affinitySum(q);
       default: return false;
     }
   }
@@ -603,6 +621,7 @@ class Game {
     }
     if (ce.effect === 'ruleBreaker') b.played[q].forEach(x => { if (!x.cancelled) { x.cancelled = true; cancelled.push(x.ceId); } });
     if (ce.effect === 'shapelessIsle') b.blocked[q] = ce.name;
+    if (ce.effect === 'originBullet') b.played[q].forEach(x => { if (!x.cancelled && ['weakShield', 'surviveDefeat', 'vessel'].includes(CE[x.ceId].effect)) { x.cancelled = true; cancelled.push(x.ceId); } });
     if (ce.effect === 'casseur') { b.noInstants[q] = ce.name; b.played[q].forEach(x => { if (!x.cancelled && CE[x.ceId].timing === 'instant') { x.cancelled = true; cancelled.push(x.ceId); } }); }
     if (ce.effect === 'knightOfOwner') {
       const target = [...b.played[q]].reverse().find(x => !x.cancelled && CE[x.ceId].timing === 'battle');
@@ -641,27 +660,39 @@ class Game {
     this.autoPass();
   }
 
-  // How much class affinity side p gets in this battle.
-  advantageOf(p) {
-    const b = this.battle, E = this.stageEffect(), q = this.other(p);
-    const myClass = this.classOf(p), oppClass = this.classOf(q);
-    if (E === 'noClassAdvantage') return { amount: 0, kind: null };
-    // Avalon le Fae: the side that would normally lose gets it
-    const kind = E === 'reverseAdvantage'
-      ? affinityBeats(this.s, oppClass, myClass, q === b.attacker)
-      : affinityBeats(this.s, myClass, oppClass, p === b.attacker);
-    return { amount: kind ? this.s.classAdvantage : 0, kind };
+  // The class each side counts as for class affinity (Nursery Rhyme's Wonderland copies the opponent's).
+  affinityClass(p) { return this.has(p, 'wonderland') ? this.classOf(this.other(p)) : this.classOf(p); }
+  // Does this side ignore its own class weaknesses? (Holy Shroud, Heroic New Year, Armor of Fafnir)
+  shieldOf(p) {
+    for (const [key, name] of [['weakShield', null], ['fafnir', 'Armor of Fafnir']]) {
+      const rec = this.active(p, key)[0];
+      if (rec) return name || CE[rec.ceId].name;
+    }
+    return null;
+  }
+  // Class affinity runs backwards on Avalon le Fae and after Mystic Eyes of Distortion (both cancel out).
+  reversed() {
+    const eyes = (this.active(0, 'distortion').length + this.active(1, 'distortion').length) % 2 === 1;
+    return (this.stageEffect() === 'reverseAdvantage') !== eyes;
   }
 
-  affinityLabel(p, adv) {
-    const myClass = this.classOf(p), oppClass = this.classOf(this.other(p));
-    const rev = this.stageEffect() === 'reverseAdvantage' ? 'Reversed ' : '';
-    if (adv.kind === 'mad') {
-      const att = p === this.battle.attacker;
-      return `${rev}Mad Enhancement (${myClass === 'Berserker' && (att !== !!rev) ? 'Berserker summoned in' : 'attacking a Berserker'})`;
-    }
-    return rev ? `Reversed class affinity (${myClass} over ${oppClass})` : `Class affinity (${myClass} beats ${oppClass})`;
+  // Side p's class affinity lines for this battle, with blocks applied. Blocked lines stay at 0.
+  affinityFor(p) {
+    const q = this.other(p);
+    if (this.stageEffect() === 'noClassAdvantage') return [];
+    const X = this.affinityClass(p), Y = this.affinityClass(q);
+    const rev = this.reversed();
+    const raw = rev ? classLines(this.s, Y, X).map(([l, v, k]) => [`Reversed class affinity (${X} gets ${Y}'s ${v > 0 ? 'bonus' : 'minus'})`, v, k]) : classLines(this.s, X, Y);
+    const myShield = this.shieldOf(p), theirShield = this.shieldOf(q);
+    const blocker = this.has(q, 'fafnir') ? 'Armor of Fafnir' : this.has(q, 'sage') ? 'Wisdom of the Great Sage' : null;
+    return raw.map(([label, v, kind]) => {
+      if (v < 0 && myShield) return [`${label} (ignored: ${myShield})`, 0, kind];
+      if (kind === 'exploit' && theirShield) return [`${label} (blocked by ${theirShield})`, 0, kind];
+      if (v > 0 && blocker) return [`${label} (blocked by ${blocker})`, 0, kind];
+      return [label, v, kind];
+    });
   }
+  affinitySum(p) { return this.affinityFor(p).reduce((sum, [, v]) => sum + v, 0); }
 
   // Works out each side's total with a line-by-line breakdown.
   scoreBattle() {
@@ -671,7 +702,10 @@ class Game {
     const sides = [b.attacker, b.defender];
     const pow = {};
     for (const p of sides) pow[p] = SV[b.servants[p]].power;
+    const ccc = this.has(0, 'ccc') || this.has(1, 'ccc'); // BB swaps the printed Powers
+    if (ccc) [pow[0], pow[1]] = [pow[1], pow[0]];
     const lines = { 0: [], 1: [] };
+    const ceSum = { 0: 0, 1: 0 };
     const ctxOf = p => {
       const q = this.other(p);
       return { p, q, me: SV[b.servants[p]], opp: SV[b.servants[q]], myClass: this.classOf(p), oppClass: this.classOf(q), myPow: pow[p], oppPow: pow[q], att: p === b.attacker, def: p === b.defender };
@@ -683,11 +717,8 @@ class Game {
       const vessel = this.has(p, 'vessel');
       if (E === 'noPrintedPower') L.push([`${c.me.name} printed Power (doesn't count here)`, 0]);
       else if (this.has(p, 'firstFolio') && pow[q] > pow[p]) L.push([`${c.me.name} printed Power (First Folio: ${c.opp.name}'s)`, pow[q]]);
-      else L.push([`${c.me.name} printed Power`, pow[p]]);
-      // Siegfried's Armor of Fafnir and Chiron's Wisdom shut off the opponent's class affinity
-      const guard = this.has(q, 'fafnir') ? 'Armor of Fafnir' : this.has(q, 'sage') ? 'Wisdom of the Great Sage' : null;
-      const adv = this.advantageOf(p);
-      if (adv.amount) L.push(guard ? [`${this.affinityLabel(p, adv)} (blocked by ${guard})`, 0] : [this.affinityLabel(p, adv), adv.amount]);
+      else L.push([`${c.me.name} printed Power${ccc ? ' (swapped by C.C.C.)' : ''}`, pow[p]]);
+      for (const [label, v] of this.affinityFor(p)) L.push([label, v]);
       if (p === b.attacker && b.perfect) L.push(this.has(q, 'fafnir') ? ['Perfect summon (blocked by Armor of Fafnir)', 0] : ['Perfect summon', this.s.perfectBonus]);
       if (p === b.attacker && b.forced) L.push(vessel ? ['Forced manifestation (Vessel of the Saint)', 0] : ['Forced manifestation after failing', -this.s.forcedPenalty]);
       // Singularity bonus
@@ -707,12 +738,14 @@ class Game {
       if (b.camlann[p]) L.push(['Battle of Camlann (fallen ally)', 150]);
       if (this.has(q, 'kazikli')) minus('Kazikli Bey (from opponent)', q === b.defender ? -200 : -100);
       if (this.has(q, 'gardens')) minus('Hanging Gardens poison (from opponent)', -50);
+      if (this.has(q, 'yewBow')) minus('Yew Bow poison (from opponent)', -150);
+      if (this.has(q, 'faith') && p === b.attacker) minus('Impaled on arrival (from opponent)', -100);
       // CEs
       for (const rec of b.played[p]) {
         const ce = CE[rec.ceId];
         if (rec.cancelled) { L.push([`${ce.name} (cancelled)`, 0]); continue; }
         const v = this.cePower(ce, c);
-        if (v !== null) L.push([ce.name, v]);
+        if (v !== null) { L.push([ce.name, v]); if (v > 0) ceSum[p] += v; }
         if (rec.stolen) { const sv2 = this.cePower(CE[rec.stolen], c); if (sv2 !== null) L.push([`Knight of Owner: ${CE[rec.stolen].name}`, sv2]); }
       }
       // EMIYA's Trace On: the bonus of every CE the opponent played, as if he'd played it
@@ -722,6 +755,15 @@ class Game {
           const v = this.cePower(CE[rec.ceId], c);
           if (v) L.push([`Trace On: ${CE[rec.ceId].name}`, v]);
         }
+      }
+    }
+    // Meltryllis' Melt Virus drains half of the opponent's CE bonus
+    for (const p of sides) {
+      const q = this.other(p);
+      if (this.has(p, 'meltVirus') && ceSum[q] > 0) {
+        const half = Math.floor(ceSum[q] / 2);
+        lines[q].push(this.has(q, 'vessel') ? ['Melt Virus drain (Vessel of the Saint)', 0] : ['Melt Virus drain (from opponent)', -half]);
+        if (!this.has(q, 'vessel')) lines[p].push(['Melt Virus', half]);
       }
     }
     const out = {};
@@ -764,6 +806,16 @@ class Game {
       case 'blastedTree': return 200;
       case 'bigCrunch': return 100 * this.grails(c.q);
       case 'kazikli': case 'firstFolio': return null;
+      case 'weakShield': return CE_TIMING_BATTLE(ce) ? 50 : null;
+      case 'originBullet': return c.oppClass === 'Caster' ? 200 : 100;
+      case 'idealKing': return 100 * this.onField(c.p).filter(f => f.uid !== this.battle.uid).length;
+      case 'imperium': return this.battle.stageId === 'septem' ? 200 : 100;
+      case 'amaterasu': case 'wonderland': return 50;
+      case 'godForce': return 250;
+      case 'plunder': case 'noSecond': case 'faith': return 100;
+      case 'galatine': return ST[this.battle.stageId].frame === 'Silver' ? 200 : 50;
+      case 'crush': return Math.min(250, 50 * this.players[c.q].ces.hand.length);
+      case 'yewBow': case 'meltVirus': case 'ccc': case 'distortion': return null;
       default: return null; // effects that aren't Power (Trueshot, Necromancy, Rule Breaker, …)
     }
   }
@@ -771,13 +823,14 @@ class Game {
   team(p) { return this.players[p].loadout ? this.players[p].loadout.servants : []; }
 
   // Does this side win ties this battle (Crown of the Star)?
-  winsTies(p) { return this.has(p, 'crown'); }
+  winsTies(p) { return this.has(p, 'crown') || this.has(p, 'noSecond') || this.has(this.other(p), 'godForce'); }
 
   // Where a battling servant goes afterwards: 'hand', 'resting' or 'defeated', with a note.
   fateOf(p, servantId, won, sim = false) {
     const E = this.stageEffect();
     const pl = this.players[p];
     if (!won) {
+      if (this.battle && this.has(this.other(p), 'noSecond')) return ['defeated', ' (No Second Strike)'];
       if (E === 'noDefeat') return ['hand', ''];
       if (this.has(p, 'surviveDefeat')) return ['hand', ' (Volumen Hydrargyrum)'];
       if (this.has(p, 'luminosite') || this.has(this.other(p), 'luminosite')) return ['hand', ' (Luminosité Eternelle)'];
@@ -856,7 +909,7 @@ class Game {
       (saved ? ` ${SV[lf].name} isn't defeated${lnote}.` : ` ${SV[lf].name} is defeated${lnote}.`) +
       (notes.length ? ` ${notes.join(' ')}` : ''));
     let stolen = null;
-    if (E === 'stealItem') {
+    if (E === 'stealItem' || this.has(winner, 'plunder')) {
       const pool = this.players[loser].ces.hand.filter(id => !CE[id].bond);
       if (pool.length) {
         const taken = pool[Math.floor(this.rng() * pool.length)];
@@ -958,4 +1011,4 @@ class Game {
   }
 }
 
-module.exports = { Game, RuleError, SERVANTS, STAGES, CES, SETTINGS, affinityBeats };
+module.exports = { Game, RuleError, SERVANTS, STAGES, CES, SETTINGS, affinityBeats, classLines };

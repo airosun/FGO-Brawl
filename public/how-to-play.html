@@ -83,14 +83,17 @@
     <ul>
       <li><b>Higher total wins.</b> A tie goes to the servant that was standing there first.</li>
       <li><b>Singularity bonus:</b> each Singularity gives every class a bonus (sometimes negative), based on who fought there in FGO. Your servant gets the bonus for its own class.</li>
-      <li><b>Class affinity:</b> if your servant's class beats the other's, you get <b>+100</b>.</li>
+      <li><b>Class affinity:</b> the stronger class gets <b>+50</b> and the weaker one <b>−50</b> (see below).</li>
     </ul>
     <h3>Class affinity</h3>
     <div class="wheel" id="knights"></div>
     <div class="wheel" id="cavalry"></div>
     <div class="wheel" id="extra"></div>
-    <p class="small muted">Matchups between the Knight, Cavalry and Extra groups are even.</p>
-    <p><span id="bzk"></span> <b>Mad Enhancement:</b> whenever a Berserker is in the battle, the servant that was <b>summoned in</b> gets +100. A Berserker that attacks has the advantage over anyone; a Berserker that's attacked gives the attacker the advantage. Berserker vs Berserker: the one summoned in gets it.</p>
+    <div class="wheel" id="extra2"></div>
+    <p>In each triangle the class that wins the matchup gets <b>+50</b> and the class that loses gets <b>−50</b>. Classes in different triangles are even.</p>
+    <p><span id="ae"></span> <b>Alter Ego</b> also gets <b>+50</b> against Riders, Casters and Assassins and <b>−50</b> against Sabers, Archers and Lancers. The other class gets nothing from these matchups.</p>
+    <p><span id="bzk"></span> <b>Mad Enhancement:</b> a Berserker gets <b>+100</b> against everyone, and its opponent gets <b>+100</b> for hitting the Berserker's weakness. On their own these cancel out, but CEs that take away a weakness (Holy Shroud of Magdalene, Heroic New Year) let a Berserker keep its +100 while the opponent loses theirs.</p>
+    <p>On Avalon le Fae, or after Mystic Eyes of Distortion, class affinity runs backwards: each servant gets what the other would normally get.</p>
   </div>
 
   <div class="panel" id="ces">
@@ -169,8 +172,10 @@
     document.getElementById('knights').innerHTML = tri(['Saber', 'Lancer', 'Archer']);
     document.getElementById('cavalry').innerHTML = tri(['Rider', 'Caster', 'Assassin']);
     document.getElementById('extra').innerHTML = tri(['Ruler', 'Moon Cancer', 'Avenger']);
+    document.getElementById('extra2').innerHTML = tri(['Alter Ego', 'Foreigner', 'Pretender']);
+    document.getElementById('ae').innerHTML = chip('Alter Ego');
     document.getElementById('bzk').innerHTML = chip('Berserker');
-    const classes = S.classOrder;
+    const classes = S.classOrder.filter(c => D.servants.some(s => s.class === c));
     const fr = { Gold: 'Lostbelt', Silver: 'Singularity', Bronze: 'Pseudo-Singularity' };
     const sname = id => (D.servants.find(f => f.id === id) || {}).name || id;
     document.getElementById('servantTable').innerHTML = '<tr><th>Servant</th><th>Class</th><th>Rarity</th><th>Max ATK</th><th>Max HP</th><th>NP</th><th>Power</th><th>Bond CE</th></tr>' +

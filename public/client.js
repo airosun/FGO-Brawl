@@ -34,7 +34,8 @@ const send = a => socket.emit('action', a);
 const isMe = p => game && p === game.you;
 const who = p => (isMe(p) ? 'You' : esc(game.players[p].name));
 const sideCls = p => (isMe(p) ? 'you' : 'them');
-const CLASS_ORDER = () => D.settings.classOrder;
+// classes shown on Singularity cards and filters: only those with at least one servant
+const CLASS_ORDER = () => D.settings.classOrder.filter(c => D.servants.some(s => s.class === c));
 // CSS color variable for a class ("Moon Cancer" -> var(--Moon-Cancer))
 // NP card chips (EMIYA has two: Arts/Buster)
 const npChips = np => np.split('/').map(c => `<span class="np np-${c}">${c}</span>`).join(' ');
@@ -168,31 +169,36 @@ function figure(id, side, faceRight = false) {
     <div class="base"><img class="base-emblem" src="${CLASS_ICON_URL(f.class)}" alt="" aria-hidden="true" onerror="this.remove()"></div><span class="fig-class"><b class="fn">${esc(f.name)}</b><span class="fs">${f.power} · ${f.class}</span></span></div>`;
 }
 
-// Class affinity chart: the Knight and Cavalry triangles, plus Berserker's Mad Enhancement.
+// Class affinity chart: the four triangles (each arrow: +50 for the tail, -50 for the head),
+// Alter Ego's one-way matchups and Berserker's Mad Enhancement.
 function affinitySvg() {
-  const r = 38;
-  const tri = (names, cx) => {
-    const pts = names.map((cl, i) => { const a = -Math.PI / 2 + (i * Math.PI * 2) / 3; return { cl, x: cx + 92 * Math.cos(a), y: 172 + 92 * Math.sin(a) }; });
+  const r = 34;
+  const tri = (names, cx, cy) => {
+    const pts = names.map((cl, i) => { const a = -Math.PI / 2 + (i * Math.PI * 2) / 3; return { cl, x: cx + 82 * Math.cos(a), y: cy + 82 * Math.sin(a) }; });
     const arrows = pts.map((p, i) => {
       const q = pts[(i + 1) % 3];
       const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len;
       return `<line x1="${p.x + ux * (r + 5)}" y1="${p.y + uy * (r + 5)}" x2="${q.x - ux * (r + 9)}" y2="${q.y - uy * (r + 9)}" stroke="#aebbd9" stroke-width="3" marker-end="url(#wa)"/>`;
     }).join('');
     const nodes = pts.map(p => `<g><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${cvar(p.cl)}"/>
-      <image href="${CLASS_ICON_URL(p.cl)}" x="${p.x - 26}" y="${p.y - 30}" width="52" height="52"/>
-      <text x="${p.x}" y="${p.y + r + 16}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${p.cl}</text></g>`).join('');
+      <image href="${CLASS_ICON_URL(p.cl)}" x="${p.x - 23}" y="${p.y - 26}" width="46" height="46"/>
+      <text x="${p.x}" y="${p.y + r + 15}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">${p.cl}</text></g>`).join('');
     return arrows + nodes;
   };
-  return `<svg viewBox="0 0 780 320" width="100%" role="img" aria-label="Class affinity: Saber beats Lancer, Lancer beats Archer, Archer beats Saber; Rider beats Caster, Caster beats Assassin, Assassin beats Rider; Ruler beats Moon Cancer, Moon Cancer beats Avenger, Avenger beats Ruler">
+  const tris = D.settings.triangles;
+  const labels = ['Knights', 'Cavalry', 'Extra', 'Extra II'];
+  const pos = [[130, 120], [390, 120], [130, 400], [390, 400]];
+  return `<svg viewBox="0 0 520 540" width="100%" role="img" aria-label="${esc(tris.map(t => t.map((c, i) => `${c} beats ${t[(i + 1) % 3]}`).join(', ')).join('; '))}">
     <defs><marker id="wa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#aebbd9"/></marker></defs>
-    <text x="130" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#e8c766">Knights</text><text x="390" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#e8c766">Cavalry</text><text x="650" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#e8c766">Extra</text>
-    ${tri(['Saber', 'Lancer', 'Archer'], 130)}${tri(['Rider', 'Caster', 'Assassin'], 390)}${tri(['Ruler', 'Moon Cancer', 'Avenger'], 650)}</svg>`;
+    ${tris.map((t, i) => `<text x="${pos[i][0]}" y="${pos[i][1] - 105}" text-anchor="middle" font-size="14" font-weight="800" fill="#e8c766">${labels[i] || ''}</text>${tri(t, pos[i][0], pos[i][1] + 14)}`).join('')}</svg>`;
 }
 function showWheel() {
   const m = document.getElementById('modal');
+  const S = D.settings, ow = Object.entries(S.oneWay || {});
   m.innerHTML = `<div class="modal-card" role="dialog" aria-label="Class affinity" style="max-width:720px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Class affinity</h2><button class="ghost" id="closeWheel">Close</button></div>
-    ${affinitySvg()}<p class="small" style="text-align:left">Each arrow points to the class it beats. If your servant's class beats your opponent's, it gets <b>+${D.settings.classAdvantage}</b> in the battle. Matchups between the three groups are even.</p>
-    <p class="small" style="text-align:left">${chip('Berserker')} <b>Mad Enhancement:</b> whenever a Berserker is in the battle, the servant that was <b>summoned in</b> gets <b>+${D.settings.classAdvantage}</b>. A Berserker hits hard when it attacks and is easy prey when it's attacked.</p></div>`;
+    ${affinitySvg()}<p class="small" style="text-align:left">Each arrow points to the class it beats. In a battle the stronger class gets <b>+${S.triangleBonus}</b> and the weaker class gets <b>−${S.triangleBonus}</b>. Classes in different triangles are even.</p>
+    ${ow.map(([cl, m2]) => `<p class="small" style="text-align:left">${chip(cl)} also gets ${Object.entries(m2).map(([c, v]) => `<b>${v > 0 ? '+' : '−'}${Math.abs(v)}</b> against ${esc(c)}`).join(', ')}. The other side gets nothing from these.</p>`).join('')}
+    <p class="small" style="text-align:left">${chip('Berserker')} <b>Mad Enhancement:</b> a Berserker gets <b>+${S.berserkerBonus}</b> against everyone, and its opponent also gets <b>+${S.berserkerBonus}</b> for hitting the Berserker's weakness. CEs like Holy Shroud of Magdalene take away your weakness, so a Berserker keeps its +${S.berserkerBonus} and the opponent loses theirs.</p></div>`;
   m.hidden = false;
   document.getElementById('closeWheel').onclick = () => (m.hidden = true);
   m.onclick = e => { if (e.target === m) m.hidden = true; };

@@ -17,8 +17,8 @@ Recommended: portrait card art (like FGO's servant cards), about 300 x 400 px. T
 | diarmuid.png | Diarmuid Ua Duibhne |
 | iskandar.png | Iskandar |
 | gilles.png | Gilles de Rais |
-| hassan-hundred.png | Hassan of the Hundred Personas |
-| hassan-cursed.png | Hassan of the Cursed Arm |
+| hundred_faces.png | Hassan of the Hundred Personas |
+| cursed-arm.png | Hassan of the Cursed Arm |
 | lancelot.png | Lancelot |
 | mordred.png | Mordred |
 | siegfried.png | Siegfried |
@@ -37,5 +37,17 @@ Recommended: portrait card art (like FGO's servant cards), about 300 x 400 px. T
 | jeanne.png | Jeanne d'Arc |
 | amakusa.png | Amakusa Shirō |
 | angra.png | Angra Mainyu |
+| nero.png | Nero Claudius |
+| tamamo.png | Tamamo-no-Mae |
+| lu-bu.png | Lu Bu Fengxian |
+| drake.png | Francis Drake |
+| gawain.png | Gawain |
+| robin.png | Robin Hood |
+| nursery.png | Nursery Rhyme |
+| li-shuwen.png | Li Shuwen |
+| vlad-extra.png | Vlad III (EXTRA) |
+| meltryllis.png | Meltryllis |
+| passionlip.png | Passionlip |
+| bb.png | BB |
 
 Use lowercase `.png` file names exactly as listed: the server is case-sensitive, so `EMIYA.PNG` won't be found. Anything without an image falls back to the text design.

@@ -1,7 +1,7 @@
 /* FGO-Brawl client styles. */
 :root{--bg:#060a17;--panel:#0e1630;--panel2:#16213f;--ink:#fff;--soft:#aebbd9;--accent:#e8c766;--red:#0f1a3c;--ok:#5ee08a;--bad:#ff6b6b;
 --you:#3fa7ff;--them:#ff5a5a;--gold:#e8b931;--silver:#b8c0cc;--bronze:#c9824a;
---Saber:#3d6fe0;--Archer:#d4463c;--Lancer:#2f9e6b;--Rider:#c8952a;--Caster:#8a55d6;--Assassin:#4c5566;--Berserker:#b5243a;--Ruler:#d8b24a;--Avenger:#5b2a6e;--Moon-Cancer:#2aa6a0}
+--Saber:#3d6fe0;--Archer:#d4463c;--Lancer:#2f9e6b;--Rider:#c8952a;--Caster:#8a55d6;--Assassin:#4c5566;--Berserker:#b5243a;--Ruler:#d8b24a;--Avenger:#5b2a6e;--Moon-Cancer:#2aa6a0;--Alter-Ego:#c0569b;--Foreigner:#3c4fa8;--Pretender:#7a8a3a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 a{color:var(--accent)}

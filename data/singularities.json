@@ -13,7 +13,10 @@
       "Berserker": 100,
       "Ruler": 100,
       "Avenger": 100,
-      "Moon Cancer": 100
+      "Moon Cancer": 100,
+      "Alter Ego": 100,
+      "Foreigner": 100,
+      "Pretender": 100
     },
     "effect": null,
     "text": null,
@@ -33,7 +36,10 @@
       "Berserker": 100,
       "Ruler": 200,
       "Avenger": 150,
-      "Moon Cancer": -100
+      "Moon Cancer": -100,
+      "Alter Ego": -50,
+      "Foreigner": 0,
+      "Pretender": 0
     },
     "effect": null,
     "text": null,
@@ -53,7 +59,10 @@
       "Berserker": 100,
       "Ruler": 0,
       "Avenger": 0,
-      "Moon Cancer": 50
+      "Moon Cancer": 50,
+      "Alter Ego": 0,
+      "Foreigner": 0,
+      "Pretender": 50
     },
     "effect": null,
     "text": null,
@@ -73,7 +82,10 @@
       "Berserker": 150,
       "Ruler": 0,
       "Avenger": -100,
-      "Moon Cancer": 50
+      "Moon Cancer": 50,
+      "Alter Ego": 0,
+      "Foreigner": 50,
+      "Pretender": 0
     },
     "effect": null,
     "text": null,
@@ -93,7 +105,10 @@
       "Berserker": 50,
       "Ruler": 50,
       "Avenger": 0,
-      "Moon Cancer": 0
+      "Moon Cancer": 0,
+      "Alter Ego": 50,
+      "Foreigner": 0,
+      "Pretender": 0
     },
     "effect": null,
     "text": null,
@@ -113,7 +128,10 @@
       "Berserker": 200,
       "Ruler": 0,
       "Avenger": 100,
-      "Moon Cancer": -50
+      "Moon Cancer": -50,
+      "Alter Ego": 0,
+      "Foreigner": -50,
+      "Pretender": 0
     },
     "effect": null,
     "text": null,
@@ -133,7 +151,10 @@
       "Berserker": 0,
       "Ruler": 50,
       "Avenger": -50,
-      "Moon Cancer": 0
+      "Moon Cancer": 0,
+      "Alter Ego": -50,
+      "Foreigner": 0,
+      "Pretender": 0
     },
     "effect": null,
     "text": null,
@@ -153,7 +174,10 @@
       "Berserker": -100,
       "Ruler": -50,
       "Avenger": 150,
-      "Moon Cancer": 0
+      "Moon Cancer": 0,
+      "Alter Ego": 0,
+      "Foreigner": 0,
+      "Pretender": 100
     },
     "effect": null,
     "text": null,
@@ -173,7 +197,10 @@
       "Berserker": 50,
       "Ruler": -50,
       "Avenger": 150,
-      "Moon Cancer": 0
+      "Moon Cancer": 0,
+      "Alter Ego": 0,
+      "Foreigner": 0,
+      "Pretender": 50
     },
     "effect": "defenderBonus",
     "text": "The servant that was already standing here gets +100.",
@@ -193,7 +220,10 @@
       "Berserker": 0,
       "Ruler": 50,
       "Avenger": 0,
-      "Moon Cancer": 50
+      "Moon Cancer": 50,
+      "Alter Ego": 50,
+      "Foreigner": 0,
+      "Pretender": 0
     },
     "effect": "lowerPowerBonus",
     "text": "The servant with the lower printed Power gets +100.",
@@ -213,7 +243,10 @@
       "Berserker": 50,
       "Ruler": 0,
       "Avenger": 100,
-      "Moon Cancer": -50
+      "Moon Cancer": -50,
+      "Alter Ego": 0,
+      "Foreigner": 100,
+      "Pretender": 0
     },
     "effect": "noClassAdvantage",
     "text": "Class affinity doesn't apply in this battle.",
@@ -234,7 +267,10 @@
       "Berserker": -50,
       "Ruler": -50,
       "Avenger": 50,
-      "Moon Cancer": 100
+      "Moon Cancer": 100,
+      "Alter Ego": 0,
+      "Foreigner": 200,
+      "Pretender": 0
     },
     "effect": "casterPenalty",
     "text": "A Caster gets −100.",
@@ -254,7 +290,10 @@
       "Berserker": 50,
       "Ruler": 50,
       "Avenger": 50,
-      "Moon Cancer": 50
+      "Moon Cancer": 50,
+      "Alter Ego": 50,
+      "Foreigner": 50,
+      "Pretender": 50
     },
     "effect": "comebackBonus",
     "text": "If you have fewer Holy Grails than your opponent, your servant gets +100.",
@@ -274,7 +313,10 @@
       "Berserker": 0,
       "Ruler": 0,
       "Avenger": -50,
-      "Moon Cancer": 200
+      "Moon Cancer": 200,
+      "Alter Ego": 200,
+      "Foreigner": -50,
+      "Pretender": 0
     },
     "effect": "highPowerPenalty",
     "text": "A servant with printed Power 500 or more gets −100.",
@@ -294,7 +336,10 @@
       "Berserker": 0,
       "Ruler": 0,
       "Avenger": 100,
-      "Moon Cancer": 0
+      "Moon Cancer": 0,
+      "Alter Ego": 0,
+      "Foreigner": 0,
+      "Pretender": 0
     },
     "effect": "noItems",
     "text": "No CEs can be played in this battle.",
@@ -314,7 +359,10 @@
       "Berserker": 50,
       "Ruler": 50,
       "Avenger": 0,
-      "Moon Cancer": 0
+      "Moon Cancer": 0,
+      "Alter Ego": 0,
+      "Foreigner": 0,
+      "Pretender": 0
     },
     "effect": "doubleKO",
     "text": "Ragnarök: both servants are defeated and nobody gets the Holy Grail.",
@@ -334,7 +382,10 @@
       "Berserker": 0,
       "Ruler": 100,
       "Avenger": 0,
-      "Moon Cancer": 50
+      "Moon Cancer": 50,
+      "Alter Ego": 0,
+      "Foreigner": 0,
+      "Pretender": 0
     },
     "effect": "noDefeat",
     "text": "The losing servant isn't defeated. It goes back to its owner's hand.",
@@ -354,7 +405,10 @@
       "Berserker": 0,
       "Ruler": 50,
       "Avenger": 0,
-      "Moon Cancer": 0
+      "Moon Cancer": 0,
+      "Alter Ego": 0,
+      "Foreigner": 50,
+      "Pretender": 0
     },
     "effect": "lowerWins",
     "text": "The lower total wins this battle. Ties still go to the servant that was there first.",
@@ -374,7 +428,10 @@
       "Berserker": 0,
       "Ruler": 0,
       "Avenger": 0,
-      "Moon Cancer": 50
+      "Moon Cancer": 50,
+      "Alter Ego": 0,
+      "Foreigner": 0,
+      "Pretender": 50
     },
     "effect": "twoItems",
     "text": "Each player can play up to 2 Battle CEs in this battle.",
@@ -394,7 +451,10 @@
       "Berserker": 50,
       "Ruler": 50,
       "Avenger": 50,
-      "Moon Cancer": 50
+      "Moon Cancer": 50,
+      "Alter Ego": 50,
+      "Foreigner": 50,
+      "Pretender": 100
     },
     "effect": "noPrintedPower",
     "text": "Printed Power doesn't count in this battle. Only bonuses decide it.",
@@ -414,10 +474,13 @@
       "Berserker": 50,
       "Ruler": 0,
       "Avenger": 50,
-      "Moon Cancer": 100
+      "Moon Cancer": 100,
+      "Alter Ego": 50,
+      "Foreigner": 0,
+      "Pretender": 150
     },
     "effect": "reverseAdvantage",
-    "text": "The Fae twist the world: class affinity runs backwards (the class that would normally lose gets the +100).",
+    "text": "The Fae twist the world: class affinity runs backwards (each servant gets what the other would normally get).",
     "lore": "Fairy Britain"
   },
   {
@@ -434,7 +497,10 @@
       "Berserker": 150,
       "Ruler": 0,
       "Avenger": 100,
-      "Moon Cancer": 0
+      "Moon Cancer": 0,
+      "Alter Ego": 0,
+      "Foreigner": 100,
+      "Pretender": 0
     },
     "effect": "stealItem",
     "text": "The winner takes 1 random unused CE from the loser and can use it later.",

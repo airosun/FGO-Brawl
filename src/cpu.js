@@ -1,7 +1,7 @@
 // CPU opponent. It decides from the same view a human gets (no peeking at
 // hidden cards), plus the public battle scoring, and returns one action at a time.
 
-const { Game, SERVANTS, STAGES, CES, SETTINGS, affinityBeats } = require('./engine');
+const { Game, SERVANTS, STAGES, CES, SETTINGS, classLines } = require('./engine');
 
 const SV = Object.fromEntries(SERVANTS.map(f => [f.id, f]));
 const CE = Object.fromEntries(CES.map(i => [i.id, i]));
@@ -83,6 +83,10 @@ function buildLoadout(rng = Math.random, budget = SETTINGS.powerBudget) {
       case 'lowRarity': return 10 + 90 * team.filter(f => f.rarity <= 3).length / 3;
       case 'evade': return 90;
       case 'necromancy': return 90;
+      case 'weakShield': return ce.timing === 'battle' ? 90 : 70;
+      case 'originBullet': return 140;
+      case 'distortion': return 60;
+      case 'idealKing': return 110;
       case 'meridian': return 100;
       case 'coveringFire': return 90;
       case 'camlann': return 80;
@@ -114,8 +118,8 @@ function buildLoadout(rng = Math.random, budget = SETTINGS.powerBudget) {
 // Rough battle strength of one of my servants summoned against a standing opponent.
 function edge(mine, theirs) {
   let v = SV[mine].power - SV[theirs].power;
-  if (affinityBeats(SETTINGS, SV[mine].class, SV[theirs].class, true)) v += SETTINGS.classAdvantage;
-  if (affinityBeats(SETTINGS, SV[theirs].class, SV[mine].class, false)) v -= SETTINGS.classAdvantage;
+  const sum = (a, b) => classLines(SETTINGS, a, b).reduce((t, [, x]) => t + x, 0);
+  v += sum(SV[mine].class, SV[theirs].class) - sum(SV[theirs].class, SV[mine].class);
   return v;
 }
 
