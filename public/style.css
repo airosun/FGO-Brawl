@@ -660,3 +660,12 @@ img.grail{object-fit:contain;display:block}
 .mvp-pic .mvp-img.crop,.dko-pic .dko-img.crop,.winner-card-art .card-art.crop{position:absolute;inset:0;width:100%;height:100%}
 .mvp-pic,.dko-pic,.winner-card-art{position:relative;overflow:hidden}
 .hero-fig.crop{width:7%;max-width:90px;height:90%;aspect-ratio:512/724;border-radius:8px}
+
+/* Name plates under servants on the field: always inside the servant's own width, so
+   two servants in a battle never overlap. Long names wrap to 2 lines, then cut off. */
+.figure .fig-class{display:flex;flex-direction:column;align-items:center;gap:0;width:max-content;max-width:100%;box-sizing:border-box;white-space:normal;text-align:center;line-height:1.1;border-radius:8px;padding:2px 7px}
+.figure .fig-class .fn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;max-width:100%}
+.figure .fig-class .fs{font-size:.82em;font-weight:700;opacity:.92;white-space:nowrap}
+.standing.duo{gap:4%}
+.standing.duo .vs-mark{flex:none}
+.standing.duo .figure .fig-class{padding:1px 5px;font-size:calc(var(--w)*.034)}

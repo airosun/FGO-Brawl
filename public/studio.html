@@ -99,7 +99,7 @@
   const cropImg = (s, cls) => `<span class="crop ${cls}"><img src="${cardSrc(s)}" style="${L.cardStyle(s.id)}" alt=""></span>`;
   const figure = (s, side, faceRight) => `<div class="figure ${side} ${faceRight ? 'face-right' : ''}" style="--cls:${cvar(s.class)};${L.spriteVars(s.id)}">
     <img class="fig-img" src="${spriteSrc(s)}" alt="" draggable="false"><div class="base"><img class="base-emblem" src="${CLASS_ICON_URL(s.class)}" alt="" onerror="this.remove()"></div>
-    <span class="fig-class"><b>${esc(s.name)}</b> ${s.power} · ${s.class}</span></div>`;
+    <span class="fig-class"><b class="fn">${esc(s.name)}</b><span class="fs">${s.power} · ${s.class}</span></span></div>`;
   const pvCard = (inner, w, extra = '') => `<div class="pv-card ${extra}" style="--w:${w};background-image:url('/images/singularities/fuyuki.png')">${inner}</div>`;
 
   function renderList() {
