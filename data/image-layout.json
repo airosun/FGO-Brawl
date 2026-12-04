@@ -1,1 +1,311 @@
-{ "sprites": {}, "cards": {} }
+{
+  "sprites": {
+    "achilles": {
+      "x": -6,
+      "y": 29.8,
+      "scale": 1.43
+    },
+    "amakusa-shiro": {
+      "x": -7.1,
+      "y": 4.7,
+      "scale": 0.91
+    },
+    "angra-mainyu": {
+      "x": -4.8,
+      "y": 10.5,
+      "scale": 0.87
+    },
+    "artoria-pendragon": {
+      "x": 3.4,
+      "y": 11.5,
+      "scale": 0.9
+    },
+    "astolfo": {
+      "x": 3.1,
+      "y": 3.7,
+      "scale": 0.73
+    },
+    "atalanta": {
+      "x": -5.4,
+      "y": 4.4,
+      "scale": 0.84
+    },
+    "avicebron": {
+      "x": 5.1,
+      "y": 3.4,
+      "scale": 0.88
+    },
+    "chiron": {
+      "x": -1,
+      "y": 5.4,
+      "scale": 0.91
+    },
+    "cu-chulainn": {
+      "x": -12.9,
+      "y": 33.7,
+      "scale": 1.36
+    },
+    "diarmuid": {
+      "x": -8.8,
+      "y": 8.5,
+      "scale": 1.04
+    },
+    "emiya": {
+      "x": -3.7,
+      "y": 4.4,
+      "scale": 0.93
+    },
+    "frankenstein": {
+      "x": -8.2,
+      "y": 8.8,
+      "scale": 0.85
+    },
+    "gilgamesh": {
+      "x": 1.3,
+      "y": 5.1,
+      "scale": 0.94
+    },
+    "gilles-de-rais": {
+      "x": -1,
+      "y": 4.1,
+      "scale": 0.91
+    },
+    "hassan-of-the-cursed-arm": {
+      "x": 8.9,
+      "y": 7.4,
+      "scale": 0.84
+    },
+    "hassan-of-the-hundred-personas": {
+      "x": -1.4,
+      "y": 3.1,
+      "scale": 0.79
+    },
+    "heracles": {
+      "x": -9.2,
+      "y": 6.5,
+      "scale": 1.32
+    },
+    "iskandar": {
+      "x": -8.2,
+      "y": 10.5,
+      "scale": 1.41
+    },
+    "jack-the-ripper": {
+      "x": 4.8,
+      "y": 4.8,
+      "scale": 0.73
+    },
+    "jeanne-darc": {
+      "x": 17,
+      "y": 3.4,
+      "scale": 1.58
+    },
+    "karna": {
+      "x": 12.6,
+      "y": 5.1,
+      "scale": 1.3
+    },
+    "lancelot": {
+      "x": -15.6,
+      "y": 14.6,
+      "scale": 1.16
+    },
+    "medea": {
+      "x": 6.8,
+      "y": -6.5,
+      "scale": 0.8
+    },
+    "medusa": {
+      "x": 15.6,
+      "y": 13.2,
+      "scale": 0.98
+    },
+    "mordred": {
+      "x": 6.1,
+      "y": 5.4,
+      "scale": 0.87
+    },
+    "sasaki-kojiro": {
+      "x": -19.5,
+      "y": 22.4,
+      "scale": 1.24
+    },
+    "semiramis": {
+      "x": 6.1,
+      "y": 6.5,
+      "scale": 0.93
+    },
+    "siegfried": {
+      "x": -18.3,
+      "y": 17.3,
+      "scale": 1.27
+    },
+    "spartacus": {
+      "x": -11.5,
+      "y": 7.1,
+      "scale": 0.84
+    },
+    "vlad-iii": {
+      "x": -7.1,
+      "y": 19.8,
+      "scale": 1.27
+    },
+    "william-shakespeare": {
+      "x": -1.7,
+      "y": 5.1,
+      "scale": 0.96
+    }
+  },
+  "cards": {
+    "achilles": {
+      "x": 47.2,
+      "y": 0,
+      "zoom": 1
+    },
+    "amakusa-shiro": {
+      "x": 81.7,
+      "y": 0,
+      "zoom": 1
+    },
+    "angra-mainyu": {
+      "x": 37.1,
+      "y": 0,
+      "zoom": 1
+    },
+    "artoria-pendragon": {
+      "x": 40.6,
+      "y": 9.1,
+      "zoom": 1
+    },
+    "astolfo": {
+      "x": 49.9,
+      "y": 0,
+      "zoom": 1
+    },
+    "atalanta": {
+      "x": 78.8,
+      "y": 32.1,
+      "zoom": 1
+    },
+    "avicebron": {
+      "x": 61.2,
+      "y": 12.6,
+      "zoom": 1
+    },
+    "chiron": {
+      "x": 88.3,
+      "y": 0,
+      "zoom": 1
+    },
+    "cu-chulainn": {
+      "x": 74.4,
+      "y": 9.6,
+      "zoom": 1
+    },
+    "diarmuid": {
+      "x": 60.3,
+      "y": 0,
+      "zoom": 1
+    },
+    "emiya": {
+      "x": 55.6,
+      "y": 0,
+      "zoom": 1
+    },
+    "frankenstein": {
+      "x": 65.4,
+      "y": 0,
+      "zoom": 1
+    },
+    "gilgamesh": {
+      "x": 72.4,
+      "y": 0,
+      "zoom": 1
+    },
+    "gilles-de-rais": {
+      "x": 61.8,
+      "y": 12,
+      "zoom": 1
+    },
+    "hassan-of-the-cursed-arm": {
+      "x": 73.5,
+      "y": 5.1,
+      "zoom": 1
+    },
+    "hassan-of-the-hundred-personas": {
+      "x": 79.1,
+      "y": 0,
+      "zoom": 1
+    },
+    "heracles": {
+      "x": 51.4,
+      "y": 14,
+      "zoom": 1
+    },
+    "iskandar": {
+      "x": 71.5,
+      "y": 3.8,
+      "zoom": 1
+    },
+    "jack-the-ripper": {
+      "x": 59,
+      "y": 2.4,
+      "zoom": 1
+    },
+    "jeanne-darc": {
+      "x": 60.7,
+      "y": 6.8,
+      "zoom": 1
+    },
+    "karna": {
+      "x": 51.2,
+      "y": 9.8,
+      "zoom": 1
+    },
+    "lancelot": {
+      "x": 60.1,
+      "y": 0,
+      "zoom": 1
+    },
+    "medea": {
+      "x": 68,
+      "y": 0,
+      "zoom": 1
+    },
+    "medusa": {
+      "x": 55.4,
+      "y": 0,
+      "zoom": 1
+    },
+    "mordred": {
+      "x": 48.8,
+      "y": 0,
+      "zoom": 1
+    },
+    "sasaki-kojiro": {
+      "x": 57.8,
+      "y": 0,
+      "zoom": 1
+    },
+    "siegfried": {
+      "x": 68.7,
+      "y": 0,
+      "zoom": 1
+    },
+    "spartacus": {
+      "x": 35.5,
+      "y": 0,
+      "zoom": 1
+    },
+    "vlad-iii": {
+      "x": 51.7,
+      "y": 0,
+      "zoom": 1
+    },
+    "william-shakespeare": {
+      "x": 57,
+      "y": 24.5,
+      "zoom": 1
+    }
+  }
+}
