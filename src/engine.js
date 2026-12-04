@@ -34,28 +34,23 @@ function makeRng(seed) {
   };
 }
 
-// Does class a beat class b in one of the affinity triangles?
-// Knights: Saber > Lancer > Archer > Saber. Cavalry: Rider > Caster > Assassin > Rider.
-// Extra: Ruler > Moon Cancer > Avenger > Ruler. Extra II: Alter Ego > Foreigner > Pretender > Alter Ego.
+// Class affinity comes from settings.affinityTable: affinityTable[X][Y] is what a class X
+// servant gets against a class Y servant (missing = 0). Matchups don't have to be mirrored.
 function affinityBeats(settings, a, b) {
-  return settings.affinity[a] === b ? 'affinity' : null;
+  return ((settings.affinityTable[a] || {})[b] || 0) > 0 ? 'affinity' : null;
 }
 
-// The class-affinity lines servant class X gets against class Y, each [label, value, kind]:
-//   offense  - X's own strength (beats Y, Alter Ego vs Cavalry, Mad Enhancement)
-//   weakness - X's own weakness (weak to Y, Alter Ego vs Knights)
-//   exploit  - X's bonus for hitting Y's weakness (attacking a Berserker); it belongs to Y's weakness
-// Triangles go both ways (+50 / -50); Alter Ego's extra matchups only count for the Alter Ego.
+// The class-affinity lines class X gets against class Y, each [label, value, kind]:
+//   offense  - X's own strength against Y
+//   weakness - X's own weakness against Y (a minus)
+//   exploit  - X's bonus for hitting a Berserker's weakness; it belongs to the Berserker's weakness,
+//              so a Berserker that ignores its weakness takes it away
 function classLines(settings, X, Y) {
-  const out = [];
-  const t = settings.triangleBonus;
-  if (settings.affinity[X] === Y) out.push([`Class affinity (${X} beats ${Y})`, t, 'offense']);
-  if (settings.affinity[Y] === X) out.push([`Class affinity (${X} is weak to ${Y})`, -t, 'weakness']);
-  const ow = (settings.oneWay[X] || {})[Y];
-  if (ow) out.push([`${X} vs ${Y}`, ow, ow > 0 ? 'offense' : 'weakness']);
-  if (X === 'Berserker') out.push(['Mad Enhancement', settings.berserkerBonus, 'offense']);
-  if (Y === 'Berserker') out.push(["Berserker's weakness", settings.berserkerBonus, 'exploit']);
-  return out;
+  const v = (settings.affinityTable[X] || {})[Y] || 0;
+  if (!v) return [];
+  if (X === 'Berserker' && v > 0) return [['Mad Enhancement', v, 'offense']];
+  if (Y === 'Berserker' && v > 0) return [["Berserker's weakness", v, 'exploit']];
+  return v > 0 ? [[`Class affinity (${X} vs ${Y})`, v, 'offense']] : [[`Class affinity (${X} is weak to ${Y})`, v, 'weakness']];
 }
 
 class Game {

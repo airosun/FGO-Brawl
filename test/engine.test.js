@@ -98,7 +98,7 @@ test('class affinity goes both ways: Saber +50, Lancer -50', () => {
   g.current = 0;
   battle(g, 'artoria-pendragon', 'cu-chulainn');
   const s = g.scoreBattle();
-  assert.ok(s[0].lines.some(([l, v]) => /Saber beats Lancer/.test(l) && v === 50));
+  assert.ok(s[0].lines.some(([l, v]) => /Saber vs Lancer/.test(l) && v === 50));
   assert.ok(s[1].lines.some(([l, v]) => /Lancer is weak to Saber/.test(l) && v === -50));
 });
 
@@ -343,4 +343,18 @@ test('a battle with no CEs to play still opens, and each side presses Next', () 
   assert.equal(g.phase, 'battle');
   g.act(g.battle.toAct, { type: 'battlePass' });
   assert.notEqual(g.phase, 'battle');
+});
+
+test('affinity table: Beasts, Shielder and the Foreigner matchups', () => {
+  const { classLines, SETTINGS } = require('../src/engine');
+  const sum = (a, b) => classLines(SETTINGS, a, b).reduce((t, [, v]) => t + v, 0);
+  assert.equal(sum('Shielder', 'Berserker'), 0);
+  assert.equal(sum('Berserker', 'Shielder'), 0);
+  assert.equal(sum('Berserker', 'Foreigner'), -50);
+  assert.equal(sum('Saber', 'Ruler'), -50);
+  assert.equal(sum('Ruler', 'Saber'), 0);
+  assert.equal(sum('Beast-D', 'Berserker'), 50);
+  assert.equal(sum('Avenger', 'Beast-S'), 50);
+  assert.equal(sum('Beast-S', 'Avenger'), -50);
+  assert.equal(sum('Foreigner', 'Foreigner'), 100);
 });

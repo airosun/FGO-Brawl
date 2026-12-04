@@ -1,7 +1,7 @@
 /* FGO-Brawl client styles. */
 :root{--bg:#060a17;--panel:#0e1630;--panel2:#16213f;--ink:#fff;--soft:#aebbd9;--accent:#e8c766;--red:#0f1a3c;--ok:#5ee08a;--bad:#ff6b6b;
 --you:#3fa7ff;--them:#ff5a5a;--gold:#e8b931;--silver:#b8c0cc;--bronze:#c9824a;
---Saber:rgb(25,65,220);--Saber-ink:#fff;--Lancer:rgb(255,0,21);--Lancer-ink:#fff;--Archer:rgb(45,160,35);--Archer-ink:#fff;--Rider:rgb(115,75,60);--Rider-ink:#fff;--Caster:rgb(145,45,205);--Caster-ink:#fff;--Assassin:rgb(124,124,124);--Assassin-ink:#fff;--Berserker:rgb(255,90,80);--Berserker-ink:#fff;--Ruler:rgb(255,255,50);--Ruler-ink:#14110a;--Moon-Cancer:rgb(255,90,195);--Moon-Cancer-ink:#fff;--Avenger:rgb(0,0,0);--Avenger-ink:#fff;--Alter-Ego:rgb(35,225,215);--Alter-Ego-ink:#14110a;--Foreigner:rgb(255,195,60);--Foreigner-ink:#14110a;--Pretender:rgb(255,255,255);--Pretender-ink:#14110a}
+--Saber:rgb(25,65,220);--Saber-ink:#fff;--Lancer:rgb(255,0,21);--Lancer-ink:#fff;--Archer:rgb(45,160,35);--Archer-ink:#fff;--Rider:rgb(115,75,60);--Rider-ink:#fff;--Caster:rgb(145,45,205);--Caster-ink:#fff;--Assassin:rgb(124,124,124);--Assassin-ink:#fff;--Berserker:rgb(255,90,80);--Berserker-ink:#fff;--Ruler:rgb(255,255,50);--Ruler-ink:#14110a;--Moon-Cancer:rgb(255,90,195);--Moon-Cancer-ink:#fff;--Avenger:rgb(0,0,0);--Avenger-ink:#fff;--Alter-Ego:rgb(35,225,215);--Alter-Ego-ink:#14110a;--Foreigner:rgb(255,195,60);--Foreigner-ink:#14110a;--Pretender:rgb(255,255,255);--Pretender-ink:#14110a;--Shielder:rgb(217,217,208);--Shielder-ink:#14110a;--Beast-D:rgb(175,60,100);--Beast-D-ink:#fff;--Beast-S:rgb(175,60,100);--Beast-S-ink:#fff;--Beast-U:rgb(175,60,100);--Beast-U-ink:#fff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 a{color:var(--accent)}
@@ -722,3 +722,15 @@ img.grail{object-fit:contain;display:block}
 .scard .stats span.cb.ic{width:calc(var(--w)*.115);height:calc(var(--w)*.085)}
 .scard .stats span.cb.ic .cicon{width:calc(var(--w)*.07);height:calc(var(--w)*.07);min-width:0;min-height:0}
 .scard .stats{font-size:calc(var(--w)*.055);padding:4px 5px}
+
+/* class affinity grid */
+.aff-grid{border-collapse:separate;border-spacing:2px;font-size:12px;margin:8px auto}
+.aff-grid th,.aff-grid td{text-align:center;padding:0}
+.aff-grid td{width:34px;height:26px;border-radius:5px;font-weight:800;font-variant-numeric:tabular-nums}
+.aff-grid td.pos{background:rgba(94,224,138,.22);color:#7ff0a4}
+.aff-grid td.neg{background:rgba(255,107,107,.2);color:#ff9a9a}
+.aff-grid td.zero{color:rgba(255,255,255,.25)}
+.aff-grid .ag-ic{display:inline-grid;place-items:center;width:26px;height:22px;border-radius:99px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.aff-grid .ag-ic .cicon{width:16px;height:16px;margin:0}
+.aff-grid th.ag-row{display:flex;align-items:center;gap:6px;text-align:left;white-space:nowrap;padding-right:6px;font-size:12px}
+.aff-grid .ag-corner{font-size:10px;color:var(--soft);font-weight:600;white-space:nowrap}

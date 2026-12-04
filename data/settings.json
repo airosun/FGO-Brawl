@@ -4,6 +4,7 @@
   "grailsNeeded": 3,
   "maxCEsPerBattle": 1,
   "classOrder": [
+    "Shielder",
     "Saber",
     "Archer",
     "Lancer",
@@ -16,22 +17,11 @@
     "Moon Cancer",
     "Alter Ego",
     "Foreigner",
-    "Pretender"
+    "Pretender",
+    "Beast-D",
+    "Beast-S",
+    "Beast-U"
   ],
-  "affinity": {
-    "Saber": "Lancer",
-    "Lancer": "Archer",
-    "Archer": "Saber",
-    "Rider": "Caster",
-    "Caster": "Assassin",
-    "Assassin": "Rider",
-    "Ruler": "Moon Cancer",
-    "Moon Cancer": "Avenger",
-    "Avenger": "Ruler",
-    "Alter Ego": "Foreigner",
-    "Foreigner": "Pretender",
-    "Pretender": "Alter Ego"
-  },
   "summon": {
     "emptyZone": 0.3,
     "occupiedZone": 0.2,
@@ -50,38 +40,159 @@
   "ceBudget": 35,
   "maxCEs": 5,
   "maxBondCEs": 1,
-  "triangles": [
-    [
-      "Saber",
-      "Lancer",
-      "Archer"
-    ],
-    [
-      "Rider",
-      "Caster",
-      "Assassin"
-    ],
-    [
-      "Ruler",
-      "Moon Cancer",
-      "Avenger"
-    ],
-    [
-      "Alter Ego",
-      "Foreigner",
-      "Pretender"
-    ]
-  ],
-  "triangleBonus": 50,
-  "berserkerBonus": 100,
-  "oneWay": {
+  "affinityTable": {
+    "Shielder": {},
+    "Saber": {
+      "Lancer": 50,
+      "Berserker": 100,
+      "Archer": -50,
+      "Ruler": -50,
+      "Beast-D": -50,
+      "Beast-U": -50
+    },
+    "Archer": {
+      "Saber": 50,
+      "Berserker": 100,
+      "Lancer": -50,
+      "Ruler": -50,
+      "Beast-D": -50,
+      "Beast-U": -50
+    },
+    "Lancer": {
+      "Archer": 50,
+      "Berserker": 100,
+      "Saber": -50,
+      "Ruler": -50,
+      "Beast-D": -50,
+      "Beast-U": -50
+    },
+    "Rider": {
+      "Caster": 50,
+      "Berserker": 100,
+      "Assassin": -50,
+      "Ruler": -50,
+      "Beast-D": -50,
+      "Beast-U": -50
+    },
+    "Caster": {
+      "Assassin": 50,
+      "Berserker": 100,
+      "Rider": -50,
+      "Ruler": -50,
+      "Beast-D": -50,
+      "Beast-U": -50
+    },
+    "Assassin": {
+      "Rider": 50,
+      "Berserker": 100,
+      "Caster": -50,
+      "Ruler": -50,
+      "Beast-D": -50,
+      "Beast-U": -50
+    },
+    "Berserker": {
+      "Saber": 100,
+      "Archer": 100,
+      "Lancer": 100,
+      "Rider": 100,
+      "Caster": 100,
+      "Assassin": 100,
+      "Berserker": 100,
+      "Ruler": 100,
+      "Avenger": 100,
+      "Moon Cancer": 100,
+      "Alter Ego": 100,
+      "Pretender": 100,
+      "Beast-U": 100,
+      "Foreigner": -50,
+      "Beast-D": -50
+    },
+    "Ruler": {
+      "Moon Cancer": 50,
+      "Beast-D": 50,
+      "Berserker": 100,
+      "Avenger": -50,
+      "Beast-S": -50
+    },
+    "Avenger": {
+      "Ruler": 50,
+      "Beast-D": 50,
+      "Beast-S": 50,
+      "Beast-U": 50,
+      "Berserker": 100,
+      "Moon Cancer": -50
+    },
+    "Moon Cancer": {
+      "Avenger": 50,
+      "Beast-D": 50,
+      "Berserker": 100,
+      "Ruler": -50,
+      "Beast-S": -50,
+      "Beast-U": -50
+    },
     "Alter Ego": {
       "Rider": 50,
       "Caster": 50,
       "Assassin": 50,
+      "Foreigner": 50,
+      "Beast-D": 50,
+      "Berserker": 100,
       "Saber": -50,
       "Archer": -50,
-      "Lancer": -50
+      "Lancer": -50,
+      "Pretender": -50,
+      "Beast-S": -50
+    },
+    "Foreigner": {
+      "Berserker": 50,
+      "Pretender": 50,
+      "Beast-D": 50,
+      "Beast-U": 50,
+      "Foreigner": 100,
+      "Alter Ego": -50,
+      "Beast-S": -50
+    },
+    "Pretender": {
+      "Saber": 50,
+      "Archer": 50,
+      "Lancer": 50,
+      "Alter Ego": 50,
+      "Beast-D": 50,
+      "Berserker": 100,
+      "Rider": -50,
+      "Caster": -50,
+      "Assassin": -50,
+      "Foreigner": -50,
+      "Beast-S": -50
+    },
+    "Beast-D": {
+      "Saber": 50,
+      "Archer": 50,
+      "Lancer": 50,
+      "Rider": 50,
+      "Caster": 50,
+      "Assassin": 50,
+      "Berserker": 50,
+      "Ruler": -50,
+      "Avenger": -50,
+      "Moon Cancer": -50,
+      "Alter Ego": -50,
+      "Foreigner": -50,
+      "Pretender": -50
+    },
+    "Beast-S": {
+      "Ruler": 50,
+      "Moon Cancer": 50,
+      "Alter Ego": 50,
+      "Foreigner": 50,
+      "Pretender": 50,
+      "Avenger": -50
+    },
+    "Beast-U": {
+      "Moon Cancer": 50,
+      "Foreigner": 50,
+      "Berserker": 100,
+      "Avenger": -50
     }
   }
 }

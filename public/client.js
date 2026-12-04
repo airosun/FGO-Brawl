@@ -173,36 +173,21 @@ function figure(id, side, faceRight = false) {
     <div class="base"><img class="base-emblem" src="${CLASS_ICON_URL(f.class)}" alt="" aria-hidden="true" onerror="this.remove()"></div><span class="fig-class"><b class="fn" title="${esc(f.name)}">${esc(ImageLayout.nick(id, f.name))}</b><span class="fs">${f.power} · ${f.class}</span></span></div>`;
 }
 
-// Class affinity chart: the four triangles (each arrow: +50 for the tail, -50 for the head),
-// Alter Ego's one-way matchups and Berserker's Mad Enhancement.
-function affinitySvg() {
-  const r = 34;
-  const tri = (names, cx, cy) => {
-    const pts = names.map((cl, i) => { const a = -Math.PI / 2 + (i * Math.PI * 2) / 3; return { cl, x: cx + 82 * Math.cos(a), y: cy + 82 * Math.sin(a) }; });
-    const arrows = pts.map((p, i) => {
-      const q = pts[(i + 1) % 3];
-      const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len;
-      return `<line x1="${p.x + ux * (r + 5)}" y1="${p.y + uy * (r + 5)}" x2="${q.x - ux * (r + 9)}" y2="${q.y - uy * (r + 9)}" stroke="#aebbd9" stroke-width="3" marker-end="url(#wa)"/>`;
-    }).join('');
-    const nodes = pts.map(p => `<g><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${cvar(p.cl)}"/>
-      <image href="${CLASS_ICON_URL(p.cl)}" x="${p.x - 23}" y="${p.y - 26}" width="46" height="46"/>
-      <text x="${p.x}" y="${p.y + r + 15}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">${p.cl}</text></g>`).join('');
-    return arrows + nodes;
-  };
-  const tris = D.settings.triangles;
-  const labels = ['Knights', 'Cavalry', 'Extra', 'Extra II'];
-  const pos = [[130, 120], [390, 120], [130, 400], [390, 400]];
-  return `<svg viewBox="0 0 520 540" width="100%" role="img" aria-label="${esc(tris.map(t => t.map((c, i) => `${c} beats ${t[(i + 1) % 3]}`).join(', ')).join('; '))}">
-    <defs><marker id="wa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#aebbd9"/></marker></defs>
-    ${tris.map((t, i) => `<text x="${pos[i][0]}" y="${pos[i][1] - 105}" text-anchor="middle" font-size="14" font-weight="800" fill="#e8c766">${labels[i] || ''}</text>${tri(t, pos[i][0], pos[i][1] + 14)}`).join('')}</svg>`;
+// Class affinity chart: a grid of every matchup. Row = your servant's class, column = the
+// opposing class; each cell is what you get (+ green, − red). Built from settings.affinityTable.
+function affinityGrid(classes = D.settings.classOrder) {
+  const T = D.settings.affinityTable;
+  const head = c => `<span class="ag-ic" title="${esc(c)}" style="background:${cvar(c)}">${classIcon(c, 16)}</span>`;
+  return `<div class="scroll"><table class="aff-grid"><tr><th class="ag-corner">You ↓ · Them →</th>${classes.map(c => `<th>${head(c)}</th>`).join('')}</tr>
+    ${classes.map(r => `<tr><th class="ag-row">${head(r)}<span>${esc(r)}</span></th>${classes.map(c => { const v = (T[r] || {})[c] || 0;
+      return `<td class="${v > 0 ? 'pos' : v < 0 ? 'neg' : 'zero'}" title="${esc(r)} vs ${esc(c)}: ${v > 0 ? '+' : ''}${v}">${v ? (v > 0 ? '+' : '−') + Math.abs(v) : '·'}</td>`; }).join('')}</tr>`).join('')}</table></div>`;
 }
 function showWheel() {
   const m = document.getElementById('modal');
-  const S = D.settings, ow = Object.entries(S.oneWay || {});
-  m.innerHTML = `<div class="modal-card" role="dialog" aria-label="Class affinity" style="max-width:720px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Class affinity</h2><button class="ghost" id="closeWheel">Close</button></div>
-    ${affinitySvg()}<p class="small" style="text-align:left">Each arrow points to the class it beats. In a battle the stronger class gets <b>+${S.triangleBonus}</b> and the weaker class gets <b>−${S.triangleBonus}</b>. Classes in different triangles are even.</p>
-    ${ow.map(([cl, m2]) => `<p class="small" style="text-align:left">${chip(cl)} also gets ${Object.entries(m2).map(([c, v]) => `<b>${v > 0 ? '+' : '−'}${Math.abs(v)}</b> against ${esc(c)}`).join(', ')}. The other side gets nothing from these.</p>`).join('')}
-    <p class="small" style="text-align:left">${chip('Berserker')} <b>Mad Enhancement:</b> a Berserker gets <b>+${S.berserkerBonus}</b> against everyone, and its opponent also gets <b>+${S.berserkerBonus}</b> for hitting the Berserker's weakness. CEs like Holy Shroud of Magdalene take away your weakness, so a Berserker keeps its +${S.berserkerBonus} and the opponent loses theirs.</p></div>`;
+  m.innerHTML = `<div class="modal-card" role="dialog" aria-label="Class affinity" style="max-width:860px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Class affinity</h2><button class="ghost" id="closeWheel">Close</button></div>
+    <p class="small" style="text-align:left">Find your servant's class on the left and the opposing class along the top. The cell is what your servant gets in the battle. Matchups aren't always mirrored: for example a Saber gets −50 against a Ruler, but the Ruler gets nothing against the Saber.</p>
+    ${affinityGrid()}
+    <p class="small" style="text-align:left">${chip('Berserker')} <b>Mad Enhancement:</b> a Berserker gets +100 against most classes, and most classes get +100 against a Berserker. CEs like Holy Shroud of Magdalene take away your weaknesses, so a Berserker keeps its +100 while the opponent loses theirs.</p></div>`;
   m.hidden = false;
   document.getElementById('closeWheel').onclick = () => (m.hidden = true);
   m.onclick = e => { if (e.target === m) m.hidden = true; };

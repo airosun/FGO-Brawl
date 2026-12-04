@@ -83,16 +83,12 @@
     <ul>
       <li><b>Higher total wins.</b> A tie goes to the servant that was standing there first.</li>
       <li><b>Singularity bonus:</b> each Singularity gives every class a bonus (sometimes negative), based on who fought there in FGO. Your servant gets the bonus for its own class.</li>
-      <li><b>Class affinity:</b> the stronger class gets <b>+50</b> and the weaker one <b>−50</b> (see below).</li>
+      <li><b>Class affinity:</b> a bonus or minus for your servant's class against the opposing class (see the chart below).</li>
     </ul>
     <h3>Class affinity</h3>
-    <div class="wheel" id="knights"></div>
-    <div class="wheel" id="cavalry"></div>
-    <div class="wheel" id="extra"></div>
-    <div class="wheel" id="extra2"></div>
-    <p>In each triangle the class that wins the matchup gets <b>+50</b> and the class that loses gets <b>−50</b>. Classes in different triangles are even.</p>
-    <p><span id="ae"></span> <b>Alter Ego</b> also gets <b>+50</b> against Riders, Casters and Assassins and <b>−50</b> against Sabers, Archers and Lancers. The other class gets nothing from these matchups.</p>
-    <p><span id="bzk"></span> <b>Mad Enhancement:</b> a Berserker gets <b>+100</b> against everyone, and its opponent gets <b>+100</b> for hitting the Berserker's weakness. On their own these cancel out, but CEs that take away a weakness (Holy Shroud of Magdalene, Heroic New Year) let a Berserker keep its +100 while the opponent loses theirs.</p>
+    <p>Find your servant's class on the left and the opposing class along the top: the cell is what your servant gets in the battle. Matchups aren't always mirrored (a Saber gets −50 against a Ruler, but the Ruler gets nothing against the Saber).</p>
+    <div class="scroll" id="affGrid"></div>
+    <p><span id="bzk"></span> <b>Mad Enhancement:</b> a Berserker gets <b>+100</b> against most classes, and most classes get <b>+100</b> against a Berserker. On their own these cancel out, but CEs that take away a weakness (Holy Shroud of Magdalene, Heroic New Year) let a Berserker keep its +100 while the opponent loses theirs.</p>
     <p>On Avalon le Fae, or after Mystic Eyes of Distortion, class affinity runs backwards: each servant gets what the other would normally get.</p>
   </div>
 
@@ -169,11 +165,9 @@
     document.getElementById('cebudget').textContent = S.ceBudget;
     document.getElementById('maxces').textContent = S.maxCEs;
     const tri = a => [...a, a[0]].map(chip).join('<span class="arrow">beats</span>');
-    document.getElementById('knights').innerHTML = tri(['Saber', 'Lancer', 'Archer']);
-    document.getElementById('cavalry').innerHTML = tri(['Rider', 'Caster', 'Assassin']);
-    document.getElementById('extra').innerHTML = tri(['Ruler', 'Moon Cancer', 'Avenger']);
-    document.getElementById('extra2').innerHTML = tri(['Alter Ego', 'Foreigner', 'Pretender']);
-    document.getElementById('ae').innerHTML = chip('Alter Ego');
+    const T = S.affinityTable, ic = c => `<span class="ag-ic" title="${esc(c)}" style="background:var(--${c.replace(/\s+/g, '-')})">${classIcon(c, 16)}</span>`;
+    document.getElementById('affGrid').innerHTML = `<table class="aff-grid"><tr><th class="ag-corner">You ↓ · Them →</th>${S.classOrder.map(c => `<th>${ic(c)}</th>`).join('')}</tr>` +
+      S.classOrder.map(r => `<tr><th class="ag-row">${ic(r)}<span>${esc(r)}</span></th>${S.classOrder.map(c => { const v = (T[r] || {})[c] || 0; return `<td class="${v > 0 ? 'pos' : v < 0 ? 'neg' : 'zero'}" title="${esc(r)} vs ${esc(c)}">${v ? (v > 0 ? '+' : '−') + Math.abs(v) : '·'}</td>`; }).join('')}</tr>`).join('') + '</table>';
     document.getElementById('bzk').innerHTML = chip('Berserker');
     const classes = S.classOrder.filter(c => D.servants.some(s => s.class === c));
     const fr = { Gold: 'Lostbelt', Silver: 'Singularity', Bronze: 'Pseudo-Singularity' };
