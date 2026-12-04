@@ -168,7 +168,7 @@ function token(id, opts = {}) {
 function figure(id, side, faceRight = false) {
   const f = SV(id);
   return `<div class="figure ${side} ${faceRight ? 'face-right' : ''}" data-hasimg style="--cls:${cvar(f.class)};${ImageLayout.spriteVars(id)}">${imgTag('servant-sprites', id, 'fig-img')}<div class="fig-fallback">${esc(f.name)}</div>
-    <div class="base"><img class="base-emblem" src="${CLASS_ICON_URL(f.class)}" alt="" aria-hidden="true" onerror="this.remove()"></div><span class="fig-class"><b class="fn">${esc(f.name)}</b><span class="fs">${f.power} · ${f.class}</span></span></div>`;
+    <div class="base"><img class="base-emblem" src="${CLASS_ICON_URL(f.class)}" alt="" aria-hidden="true" onerror="this.remove()"></div><span class="fig-class"><b class="fn" title="${esc(f.name)}">${esc(ImageLayout.nick(id, f.name))}</b><span class="fs">${f.power} · ${f.class}</span></span></div>`;
 }
 
 // Class affinity chart: the four triangles (each arrow: +50 for the tail, -50 for the head),

@@ -669,3 +669,7 @@ img.grail{object-fit:contain;display:block}
 .standing.duo{gap:4%}
 .standing.duo .vs-mark{flex:none}
 .standing.duo .figure .fig-class{padding:1px 5px;font-size:calc(var(--w)*.034)}
+
+/* name plate hangs just below the disk and grows downward, so a two-line name never
+   pushes or covers the disk and both disks in a battle stay level */
+.figure .fig-class,.standing.duo .figure .fig-class{top:calc(100% - var(--w)*.035);bottom:auto;transform:translateX(-50%)}

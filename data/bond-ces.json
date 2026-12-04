@@ -405,11 +405,12 @@
     "lore": "The Emperor of Roses on her own stage",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Thunderous Applause.webp"
   },
   {
     "id": "tamamos-club",
-    "name": "Tamamo's Club",
+    "name": "Tamamo's Fan Club",
     "servant": "tamamo-no-mae",
     "timing": "battle",
     "effect": "amaterasu",
@@ -417,7 +418,8 @@
     "lore": "A blessing that lets her Master do more",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Tamamos Fan Club.webp"
   },
   {
     "id": "heaven-scorcher-halberd",
@@ -429,11 +431,12 @@
     "lore": "The strongest warrior, and the least loyal",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Heaven Scorcher Halberd.webp"
   },
   {
     "id": "golden-helm",
-    "name": "Golden Helm",
+    "name": "Golden Rudder",
     "servant": "francis-drake",
     "timing": "battle",
     "effect": "plunder",
@@ -441,7 +444,8 @@
     "lore": "A pirate keeps what she plunders",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Golden Rudder.webp"
   },
   {
     "id": "gringolet",
@@ -453,7 +457,8 @@
     "lore": "His strength triples while the sun is up",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Gringolet.webp"
   },
   {
     "id": "no-face-may-king",
@@ -465,7 +470,8 @@
     "lore": "Poison from the yew tree",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "No Face May King.webp"
   },
   {
     "id": "wonderland",
@@ -477,11 +483,12 @@
     "lore": "She becomes the story of whoever reads her",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Wonderland.webp"
   },
   {
     "id": "skill-that-reaches-the-realm-of-gods",
-    "name": "Skill That Reaches the Realm of Gods",
+    "name": "Reaching the Zenith of My Skill",
     "servant": "li-shuwen",
     "timing": "battle",
     "effect": "noSecond",
@@ -489,11 +496,12 @@
     "lore": "One strike is all he needs",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Reaching the Zenith of My Skill.webp"
   },
   {
     "id": "faith-in-the-depths-of-the-earth",
-    "name": "Faith in the Depths of the Earth",
+    "name": "Creed at the Bottom of the Earth",
     "servant": "vlad-iii-extra",
     "timing": "battle",
     "effect": "faith",
@@ -501,11 +509,12 @@
     "lore": "The Lord Impaler guards his faith",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Creed at the Bottom of the Earth.webp"
   },
   {
     "id": "dazzling-radiance",
-    "name": "Dazzling Radiance",
+    "name": "The Radiant One",
     "servant": "meltryllis",
     "timing": "battle",
     "effect": "meltVirus",
@@ -513,11 +522,12 @@
     "lore": "She melts her enemies and takes their strength",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "The Radiant One.webp"
   },
   {
     "id": "look-away-no-longer",
-    "name": "Look Away No Longer",
+    "name": "Don't Avert Your Eyes Away From Me",
     "servant": "passionlip",
     "timing": "battle",
     "effect": "crush",
@@ -525,11 +535,12 @@
     "lore": "Everything in reach gets crushed",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Dont Avert Your Eyes Away From Me.webp"
   },
   {
     "id": "a-dream-by-the-wayside",
-    "name": "A Dream by the Wayside",
+    "name": "A Passerby's Dream",
     "servant": "bb",
     "timing": "battle",
     "effect": "ccc",
@@ -537,6 +548,7 @@
     "lore": "The Moon Cancer edits reality itself",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "A Passerbys Dream.webp"
   }
 ]

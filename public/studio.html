@@ -40,6 +40,7 @@
   .legend i{display:inline-block;width:12px;height:12px;border:2px solid;margin-right:5px;vertical-align:-2px}
   .bar-bottom{position:sticky;bottom:0;background:rgba(6,10,23,.95);border-top:1px solid rgba(232,199,102,.4);padding:10px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;z-index:5}
   .pv .token{--size:96px}
+  .fig-class-pv{display:inline-block;color:#fff;font-weight:900;font-size:13px;border-radius:8px;padding:2px 8px;text-shadow:0 1px 2px #000}
   kbd{font-size:12px}
 </style>
 </head>
@@ -53,7 +54,7 @@
   <section>
     <div class="panel" style="margin:0">
       <div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0" id="title">Loading…</h2><span class="small muted" id="files"></span></div>
-      <div class="tabs"><button id="tabSprite" class="on">Sprite on disk</button><button id="tabCard">Card crop</button></div>
+      <div class="tabs"><button id="tabSprite" class="on">Sprite on disk</button><button id="tabCard">Card crop</button><button id="tabNick">Nicknames</button></div>
       <div id="body"></div>
     </div>
   </section>
@@ -94,13 +95,13 @@
     L.setLocal(l);
     refresh();
   }
-  const edited = id => { const l = L.local(); return !!((l.sprites || {})[id] || (l.cards || {})[id]); };
+  const edited = id => { const l = L.local(); return !!((l.sprites || {})[id] || (l.cards || {})[id] || (l.nicknames || {})[id] !== undefined); };
 
   // ---- pieces copied from the game so previews match exactly ----
   const cropImg = (s, cls) => `<span class="crop ${cls}"><img src="${cardSrc(s)}" style="${L.cardStyle(s.id)}" alt=""></span>`;
   const figure = (s, side, faceRight) => `<div class="figure ${side} ${faceRight ? 'face-right' : ''}" style="--cls:${cvar(s.class)};${L.spriteVars(s.id)}">
     <img class="fig-img" src="${spriteSrc(s)}" alt="" draggable="false"><div class="base"><img class="base-emblem" src="${CLASS_ICON_URL(s.class)}" alt="" onerror="this.remove()"></div>
-    <span class="fig-class"><b class="fn">${esc(s.name)}</b><span class="fs">${s.power} · ${s.class}</span></span></div>`;
+    <span class="fig-class"><b class="fn">${esc(L.nick(s.id, s.name))}</b><span class="fs">${s.power} · ${s.class}</span></span></div>`;
   const pvCard = (inner, w, extra = '') => `<div class="pv-card ${extra}" style="--w:${w};background-image:url('/images/singularities/fuyuki.png')">${inner}</div>`;
 
   function renderList() {
@@ -113,6 +114,8 @@
   function render() {
     const s = SV(sel);
     $('title').textContent = s.name;
+    $('tabNick').classList.toggle('on', tab === 'nick');
+    if (tab === 'nick') { $('title').textContent = 'Nicknames'; $('files').textContent = ''; renderList(); $('body').innerHTML = nickEditor(); bindNick(); refreshStatus(); return; }
     $('files').textContent = tab === 'sprite' ? `servant-sprites/${decodeURIComponent(imgFile(s.sprite || s.id))}` : `servant-cards/${decodeURIComponent(imgFile(s.card || s.id))}`;
     $('tabSprite').classList.toggle('on', tab === 'sprite');
     $('tabCard').classList.toggle('on', tab === 'card');
@@ -209,6 +212,27 @@
     window.onresize = drawFrames;
   }
 
+  // ===== Nicknames: the short name shown under each servant on the field =====
+  function nickEditor() {
+    const m = L.merged().nicknames;
+    return `<p class="small muted">Type a nickname to show under a servant on the field instead of their full name. Leave it empty to use the full name. Everywhere else (scoreboards, log, servant select) still uses the full name.</p>
+      <div class="scroll"><table class="stats-table" style="width:100%"><tr><th style="text-align:left">Servant</th><th style="text-align:left">Class</th><th style="text-align:left">Nickname</th><th style="text-align:left">On the field</th></tr>
+      ${[...D.servants].map(sv => `<tr><td style="text-align:left"><b>${esc(sv.name)}</b></td><td style="text-align:left">${esc(sv.class)}</td>
+        <td style="text-align:left"><input data-nick="${sv.id}" value="${esc(m[sv.id] || '')}" placeholder="${esc(sv.name)}" maxlength="24" style="width:100%;min-width:140px"></td>
+        <td style="text-align:left"><span class="fig-class-pv" id="pv-${sv.id}" style="background:${cvar(sv.class)}">${esc(L.nick(sv.id, sv.name))}</span></td></tr>`).join('')}</table></div>`;
+  }
+  function bindNick() {
+    document.querySelectorAll('[data-nick]').forEach(inp => inp.oninput = () => {
+      const id = inp.dataset.nick, l = L.local();
+      l.nicknames = l.nicknames || {};
+      l.nicknames[id] = inp.value;
+      L.setLocal(l);
+      const sv = SV(id);
+      $(`pv-${id}`).textContent = L.nick(id, sv.name);
+      renderList(); refreshStatus();
+    });
+  }
+
   // update everything that depends on the current values without rebuilding the controls
   function refresh() {
     const s = SV(sel);
@@ -226,12 +250,19 @@
     }
     const item = document.querySelector(`.sitem[data-id="${sel}"]`);
     if (item) { item.querySelector('.crop img').setAttribute('style', L.cardStyle(sel)); if (edited(sel) && !item.querySelector('.dot')) item.insertAdjacentHTML('beforeend', '<span class="dot" title="Changed in this browser"></span>'); }
-    const n = Object.keys(L.local().sprites || {}).length + Object.keys(L.local().cards || {}).length;
+    refreshStatus();
+  }
+  function refreshStatus() {
+    const n = ['sprites', 'cards', 'nicknames'].reduce((t, k) => t + Object.keys(L.local()[k] || {}).length, 0);
     $('status').innerHTML = n ? `<b style="color:var(--accent)">${n} unsaved change${n === 1 ? '' : 's'}</b> (kept in this browser). To make them permanent for everyone, download <b>image-layout.json</b> and upload it to the <b>data</b> folder of the repo.` : 'Everything matches the saved layout file.';
   }
 
   // the full layout to save: the repo file plus this browser's changes
-  const full = () => { const m = L.merged(); const sort = o => Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]])); return { sprites: sort(m.sprites), cards: sort(m.cards) }; };
+  const full = () => {
+    const m = L.merged(); const sort = o => Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]]));
+    const nick = Object.fromEntries(Object.entries(m.nicknames).map(([k, v]) => [k, String(v).trim()]).filter(([, v]) => v));
+    return { sprites: sort(m.sprites), cards: sort(m.cards), nicknames: sort(nick) };
+  };
   $('download').onclick = () => {
     const blob = new Blob([JSON.stringify(full(), null, 2) + '\n'], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'image-layout.json'; a.click(); URL.revokeObjectURL(a.href);
@@ -240,14 +271,15 @@
   $('copy').onclick = () => navigator.clipboard.writeText(JSON.stringify(full(), null, 2)).then(() => toast('Copied the layout JSON.'), () => toast("Couldn't copy. Use Download instead."));
   $('resetOne').onclick = () => {
     const l = L.local(), saved = L.saved();
-    const kind = tab === 'sprite' ? 'sprites' : 'cards';
+    const kind = tab === 'sprite' ? 'sprites' : tab === 'card' ? 'cards' : 'nicknames';
     l[kind] = l[kind] || {};
-    if (saved[kind] && saved[kind][sel]) l[kind][sel] = kind === 'sprites' ? { ...L.SPRITE_DEFAULT } : { ...L.CARD_DEFAULT }; else delete l[kind][sel];
-    L.setLocal(l); render(); toast(`${SV(sel).name}'s ${tab === 'sprite' ? 'sprite' : 'card crop'} is back to the default.`);
+    if (saved[kind] && saved[kind][sel]) l[kind][sel] = kind === 'sprites' ? { ...L.SPRITE_DEFAULT } : kind === 'cards' ? { ...L.CARD_DEFAULT } : ''; else delete l[kind][sel];
+    L.setLocal(l); render(); toast(`${SV(sel).name}'s ${tab === 'sprite' ? 'sprite' : tab === 'card' ? 'card crop' : 'nickname'} is back to the default.`);
   };
   $('discard').onclick = () => { if (!confirm('Discard every change you made in the Studio that is not in the saved file?')) return; L.clearLocal(); render(); };
   $('tabSprite').onclick = () => { tab = 'sprite'; render(); };
   $('tabCard').onclick = () => { tab = 'card'; render(); };
+  $('tabNick').onclick = () => { tab = 'nick'; render(); };
   $('q').oninput = renderList;
 
   fetch('/api/data').then(r => r.json()).then(d => {
