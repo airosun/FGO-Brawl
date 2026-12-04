@@ -646,3 +646,17 @@ img.grail{object-fit:contain;display:block}
 .winner-card-art .fig-fallback{display:none;font-weight:800;padding:8px;text-align:center}
 .winner-card-art.noimg .fig-fallback{display:block}
 .hero-fig{max-width:7%;height:90%;object-fit:cover;border-radius:8px;margin:0 4px}
+
+/* ===== Image layout (set in the Image Studio) ===== */
+/* sprites: shown whole (never cropped), moved and scaled on their disk */
+.figure .fig-img{transform:translate(var(--sx,0%),var(--sy,0%)) scale(var(--ss,1));transform-origin:50% 100%}
+.figure.face-right .fig-img{transform:translate(calc(var(--sx,0%) * -1),var(--sy,0%)) scale(var(--ss,1)) scaleX(-1)}
+/* card art: a box that crops; the image inside fills it around the focus point */
+.crop{display:block;overflow:hidden;position:relative;flex:none}
+.crop>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.fcard .thumb.crop,.tm-img.crop{background:radial-gradient(circle,#2a3a66,#0b1228 70%)}
+.sb-card.crop{height:auto}
+.fx .fx-card.crop{width:auto;height:150px;aspect-ratio:512/724}
+.mvp-pic .mvp-img.crop,.dko-pic .dko-img.crop,.winner-card-art .card-art.crop{position:absolute;inset:0;width:100%;height:100%}
+.mvp-pic,.dko-pic,.winner-card-art{position:relative;overflow:hidden}
+.hero-fig.crop{width:7%;max-width:90px;height:90%;aspect-ratio:512/724;border-radius:8px}

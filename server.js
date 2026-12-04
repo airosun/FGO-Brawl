@@ -15,7 +15,9 @@ const server = http.createServer(app);
 const io = new Server(server);
 
 app.use(express.static(path.join(__dirname, 'public')));
-app.get('/api/data', (_req, res) => res.json({ servants: SERVANTS, stages: STAGES, ces: CES, settings: SETTINGS }));
+// image-layout.json is read on each request so a new file shows up without code changes
+const readLayout = () => { try { return JSON.parse(require('fs').readFileSync(path.join(__dirname, 'data', 'image-layout.json'), 'utf8')); } catch { return { sprites: {}, cards: {} }; } };
+app.get('/api/data', (_req, res) => res.json({ servants: SERVANTS, stages: STAGES, ces: CES, settings: SETTINGS, layout: readLayout() }));
 app.get('/healthz', (_req, res) => res.send('ok'));
 
 const rooms = new Map(); // code -> room

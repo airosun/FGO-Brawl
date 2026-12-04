@@ -151,8 +151,11 @@ function stageCard(st, opts = {}) {
 }
 // Images live in /images/servant-cards, /images/servant-sprites, /images/ces and /images/singularities,
 // named by id (e.g. emiya.png). A missing image simply falls back to the text design.
-const imageName = (folder, id) => folder === 'servant-cards' ? (SV(id) || {}).card || id : folder === 'servant-sprites' ? (SV(id) || {}).sprite || id : folder === 'singularities' ? (S(id) || {}).image || id : id;
-const imgTag = (folder, id, cls = '') => `<img class="${cls}" src="/images/${folder}/${imageName(folder, id)}.png" alt="" loading="lazy" onerror="this.closest('[data-hasimg]')?.classList.add('noimg');this.remove()">`;
+const imageName = (folder, id) => folder === 'servant-cards' ? (SV(id) || {}).card || id : folder === 'servant-sprites' ? (SV(id) || {}).sprite || id : folder === 'singularities' ? (S(id) || {}).image || id : folder === 'ces' ? (C(id) || {}).image || id : id;
+// Servant card art sits in a .crop box so the Image Studio's focus point and zoom apply everywhere.
+const imgTag = (folder, id, cls = '') => folder === 'servant-cards'
+  ? `<span class="crop ${cls}"><img src="/images/${folder}/${imageName(folder, id)}.png" style="${ImageLayout.cardStyle(id)}" alt="" loading="lazy" onerror="this.closest('[data-hasimg]')?.classList.add('noimg');this.remove()"></span>`
+  : `<img class="${cls}" src="/images/${folder}/${imageName(folder, id)}.png" alt="" loading="lazy" onerror="this.closest('[data-hasimg]')?.classList.add('noimg');this.remove()">`;
 function token(id, opts = {}) {
   const f = SV(id);
   const el = opts.attrs ? 'button' : 'div';
@@ -161,7 +164,7 @@ function token(id, opts = {}) {
 // A servant standing on a Singularity (the only place battle sprites are used): their sprite on a round base, like a figure on a stand.
 function figure(id, side, faceRight = false) {
   const f = SV(id);
-  return `<div class="figure ${side} ${faceRight ? 'face-right' : ''}" data-hasimg style="--cls:${cvar(f.class)}">${imgTag('servant-sprites', id, 'fig-img')}<div class="fig-fallback">${esc(f.name)}</div>
+  return `<div class="figure ${side} ${faceRight ? 'face-right' : ''}" data-hasimg style="--cls:${cvar(f.class)};${ImageLayout.spriteVars(id)}">${imgTag('servant-sprites', id, 'fig-img')}<div class="fig-fallback">${esc(f.name)}</div>
     <div class="base"><img class="base-emblem" src="${CLASS_ICON_URL(f.class)}" alt="" aria-hidden="true" onerror="this.remove()"></div><span class="fig-class"><b>${esc(f.name)}</b> ${f.power} · ${f.class}</span></div>`;
 }
 
@@ -325,7 +328,7 @@ socket.on('state', st => {
   render();
 });
 
-fetch('/api/data').then(r => r.json()).then(d => { D = d; render(); });
+fetch('/api/data').then(r => r.json()).then(d => { D = d; ImageLayout.setSaved(d.layout); render(); });
 
 // ---------- screens ----------
 function render() {

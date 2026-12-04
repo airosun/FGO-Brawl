@@ -93,7 +93,8 @@
     "lore": "The key to the treasury that holds the original of every treasure",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "key-of-the-kings-star"
   },
   {
     "id": "knights-oath",
@@ -105,7 +106,8 @@
     "lore": "The crimson rose of exorcism nullifies magical energy",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Knights-Oath"
   },
   {
     "id": "gordian-knot",
@@ -117,7 +119,8 @@
     "lore": "The King of Conquerors calls his army of heroes",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Gordian-Knot"
   },
   {
     "id": "letter-from-a-friend",
@@ -129,11 +132,12 @@
     "lore": "Endless horrors rise from the fallen",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Letter-From-a-Friend"
   },
   {
     "id": "library-of-the-hundred-personas",
-    "name": "Library of the Hundred Personas",
+    "name": "Library of Hundred Men",
     "servant": "hassan-of-the-hundred-personas",
     "timing": "battle",
     "effect": "hundred",
@@ -141,7 +145,8 @@
     "lore": "One body falls, another of the hundred takes its place",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Library-of-Hundred-Men"
   },
   {
     "id": "shaytans-arm",
@@ -153,11 +158,12 @@
     "lore": "The cursed arm grasps a copy of the heart and crushes it",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Shaytans-Arm"
   },
   {
     "id": "black-knights-helmet",
-    "name": "Black Knight's Helmet",
+    "name": "Helmet of the Black Knight",
     "servant": "lancelot",
     "timing": "battle",
     "effect": "knightOfOwner",
@@ -165,7 +171,8 @@
     "lore": "Anything Lancelot grips becomes his own Noble Phantasm",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Helmet-of-the-Black-Knight"
   },
   {
     "id": "who-am-i",
@@ -177,7 +184,8 @@
     "lore": "The Knight of Rebellion turns her blade on the King",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Who-Am-I"
   },
   {
     "id": "das-rheingold",
@@ -189,11 +197,12 @@
     "lore": "Bathed in dragon blood, his skin turns aside any blow",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Das-Rheingold"
   },
   {
     "id": "triumph-of-the-impaler",
-    "name": "Triumph of the Impaler",
+    "name": "Triumph of the Impaling Lord",
     "servant": "vlad-iii",
     "timing": "battle",
     "effect": "kazikli",
@@ -201,11 +210,12 @@
     "lore": "A forest of stakes rises from the Lord Impaler's land",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Triumph-of-the-Impaling-Lord"
   },
   {
     "id": "light-of-the-deprived",
-    "name": "Light of the Deprived",
+    "name": "Lamp of the Unfortunate",
     "servant": "karna",
     "timing": "battle",
     "effect": "kavacha",
@@ -213,11 +223,12 @@
     "lore": "The golden armor of the sun god",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Lamp-of-the-Unfortunate"
   },
   {
     "id": "golden-apple",
-    "name": "Golden Apple",
+    "name": "The Golden Apple",
     "servant": "atalanta",
     "timing": "battle",
     "effect": "phoebus",
@@ -225,11 +236,12 @@
     "lore": "A rain of arrows from the heavens",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "The-Golden-Apple"
   },
   {
     "id": "teaching-learning",
-    "name": "Teaching, Learning",
+    "name": "The Purpose of Learning and Teaching",
     "servant": "chiron",
     "timing": "battle",
     "effect": "sage",
@@ -237,7 +249,8 @@
     "lore": "The teacher of heroes knows every weakness",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "The-Purpose-of-Learning-and-Teaching"
   },
   {
     "id": "what-encapsulates-the-world",
@@ -249,7 +262,8 @@
     "lore": "Only a hero of equal standing can wound him",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "What-Encapsulates-the-World"
   },
   {
     "id": "otherworldly-mystical-horse",
@@ -261,7 +275,8 @@
     "lore": "The book that breaks any magecraft",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Otherworldly-Mystical-Horse"
   },
   {
     "id": "really-convenient",
@@ -273,7 +288,8 @@
     "lore": "He writes his enemy into his own story",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Really-Convenient"
   },
   {
     "id": "a-certain-truth-and-death",
@@ -285,11 +301,12 @@
     "lore": "A golem built from everything he has on hand",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Certain-Truth-and-Death"
   },
   {
     "id": "a-misty-night-in-london",
-    "name": "A Misty Night in London",
+    "name": "The Misty Night of London",
     "servant": "jack-the-ripper",
     "timing": "battle",
     "effect": "ripper",
@@ -297,11 +314,12 @@
     "lore": "In the fog of her home, nobody escapes",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "The-Misty-Night-of-London"
   },
   {
     "id": "uncertain-glass",
-    "name": "Uncertain Glass",
+    "name": "Ambiguous Chalice",
     "servant": "semiramis",
     "timing": "battle",
     "effect": "gardens",
@@ -309,7 +327,8 @@
     "lore": "Her floating fortress, and the poison she rules",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Ambiguous-Chalice"
   },
   {
     "id": "insurrection",
@@ -321,11 +340,12 @@
     "lore": "Every blow he takes makes him stronger",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Insurrection"
   },
   {
     "id": "path-to-humanity",
-    "name": "Path to Humanity",
+    "name": "Procedure to Humanity",
     "servant": "frankenstein",
     "timing": "battle",
     "effect": "blastedTree",
@@ -333,7 +353,8 @@
     "lore": "She burns everything, herself included",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Procedure-to-Humanity"
   },
   {
     "id": "revelation-from-heaven",
@@ -345,7 +366,8 @@
     "lore": "The banner that shields everyone around her",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Revelation-from-Heaven"
   },
   {
     "id": "amakusa-shirous-rally-flag",
@@ -357,11 +379,12 @@
     "lore": "He will take the Grail for all of humanity",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Amakusa-Shiros-Rally-Flag"
   },
   {
     "id": "final-fragment",
-    "name": "Final Fragment",
+    "name": "Last Splinter",
     "servant": "angra-mainyu",
     "timing": "battle",
     "effect": "vergAvesta",
@@ -369,6 +392,7 @@
     "lore": "Every wound he takes is returned to the one who dealt it",
     "rarity": 4,
     "cost": 9,
-    "bond": true
+    "bond": true,
+    "image": "Last-Splinter"
   }
 ]

@@ -34,6 +34,10 @@ Open two browser tabs, create a room in one and join with the code in the other.
 | `public/images/ces` | Craft Essence art, including Bond CEs |
 | `public/images/singularities` | Art for every Singularity, Pseudo-Singularity and Lostbelt (also the battle background) |
 
+## Image Studio
+
+Open `/studio.html` (the **Image Studio** link at the top of the game) to line up each servant's battle sprite on its disk and set the crop of their card art. The full images are shown, so nothing is pre-cropped. Changes show up in your own games right away (they're kept in that browser). To make them permanent for everyone, press **Download image-layout.json** and upload it to the `data` folder, replacing `data/image-layout.json`.
+
 ## Rules in short
 
 - Loadout: 3 different servants with 1500 Power or less in total, 1 Lostbelt (gold), 1 Singularity (silver) and 1 Pseudo-Singularity (bronze), and up to 5 Craft Essences with a total cost of 35 or less.

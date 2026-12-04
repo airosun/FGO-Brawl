@@ -151,7 +151,7 @@
     "hp": 9506,
     "num": "32",
     "card": "gilles",
-    "sprite": "gilles"
+    "sprite": "gilles-de-rais"
   },
   {
     "id": "hassan-of-the-hundred-personas",
@@ -164,8 +164,8 @@
     "atk": 6686,
     "hp": 9310,
     "num": "110",
-    "card": "hassan-hundred",
-    "sprite": "hassan-hundred"
+    "card": "hundred_faces",
+    "sprite": "hundred-faces"
   },
   {
     "id": "hassan-of-the-cursed-arm",
@@ -178,8 +178,8 @@
     "atk": 6280,
     "hp": 7594,
     "num": "40",
-    "card": "hassan-cursed",
-    "sprite": "hassan-cursed"
+    "card": "cursed-arm",
+    "sprite": "cursed-arm"
   },
   {
     "id": "lancelot",
@@ -235,7 +235,7 @@
     "hp": 13770,
     "num": "52",
     "card": "vlad",
-    "sprite": "vlad"
+    "sprite": "vlad-iii"
   },
   {
     "id": "karna",
