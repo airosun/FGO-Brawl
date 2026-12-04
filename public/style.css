@@ -709,3 +709,8 @@ img.grail{object-fit:contain;display:block}
 .fcard .sig-line{white-space:normal!important}
 .fcard .chip{font-size:11px;padding:1px 6px}
 .fcard .thumb{width:48px;height:48px}
+
+/* Singularity cards: each class name sits in a bubble of its class color */
+.scard .stats span.cb{display:inline-block;flex:none;border-radius:99px;padding:0 .5em;font-weight:800;font-size:.9em;line-height:1.35;box-shadow:0 0 0 1px rgba(255,255,255,.25);opacity:1}
+.scard .stats.has-hl span:not(.hl) span.cb{opacity:1}
+.scard .stats span.hl{outline-offset:1px}

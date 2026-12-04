@@ -145,7 +145,7 @@ function stageCard(st, opts = {}) {
   const front = st ? `<div class="face front ${st.frame}">
       <div class="title"><span class="nm">${esc(st.name)}</span><span class="fr">${FRAME_NAME[st.frame]}</span></div>
       <div class="art">${cardArt(st)}<img src="/images/singularities/${imgFile(imageName('singularities', st.id))}" alt="" loading="lazy" onerror="this.remove()"></div>
-      <div class="stats ${opts.hl && opts.hl.length ? 'has-hl' : ''}">${CLASS_ORDER().filter(c => st.bonus[c]).map(c => { const v = st.bonus[c]; return `<span class="${opts.hl && opts.hl.includes(c) ? 'hl' : ''}"><span><i style="background:${cvar(c)}"></i>${c}</span><b class="${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${v}</b></span>`; }).join('')}</div>
+      <div class="stats ${opts.hl && opts.hl.length ? 'has-hl' : ''}">${CLASS_ORDER().filter(c => st.bonus[c]).map(c => { const v = st.bonus[c]; return `<span class="${opts.hl && opts.hl.includes(c) ? 'hl' : ''}"><span class="cb" style="background:${cvar(c)};color:${cink(c)}">${c}</span><b class="${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${v}</b></span>`; }).join('')}</div>
       ${st.text ? `<div class="rule">${esc(st.text)}</div>` : ''}
     </div>` : '<div class="face front Silver"></div>';
   const tagName = opts.tag ? `<span class="tag">${opts.tag}</span>` : '';
