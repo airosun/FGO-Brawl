@@ -162,7 +162,7 @@ const imgTag = (folder, id, cls = '') => folder === 'servant-cards'
 function token(id, opts = {}) {
   const f = SV(id);
   const el = opts.attrs ? 'button' : 'div';
-  return `<${el} class="token ${opts.side || ''} ${opts.sel ? 'sel' : ''} ${opts.out ? 'out' : ''}" data-hasimg style="--c:${cvar(f.class)}" ${opts.attrs || ''}>${imgTag('servant-cards', id, 'portrait')}<span class="nm">${esc(f.name)}</span>${chip(f.class)}<span class="pw">${f.power}</span>${opts.label ? `<span class="tlabel">${opts.label}</span>` : ''}</${el}>`;
+  return `<${el} class="token ${opts.side || ''} ${opts.sel ? 'sel' : ''} ${opts.out ? 'out' : ''}" data-hasimg style="--c:${cvar(f.class)}" ${opts.attrs || ''}>${imgTag('servant-cards', id, 'portrait')}<span class="nm ${f.name.length > 22 ? 'xlong' : f.name.length > 14 ? 'long' : ''}">${esc(f.name)}</span>${chip(f.class)}<span class="pw">${f.power}</span>${opts.label ? `<span class="tlabel">${opts.label}</span>` : ''}</${el}>`;
 }
 // A servant standing on a Singularity (the only place battle sprites are used): their sprite on a round base, like a figure on a stand.
 function figure(id, side, faceRight = false) {
@@ -567,7 +567,7 @@ function statusText() {
   if (g.phase === 'turn') return myTurn ? (ui.pickServant && ui.pickSlot ? 'Press Space (or Summon) to start the meter.' : !ui.pickServant ? 'Your turn: pick a servant from your hand.' : 'Now pick a Singularity on the field.') : `${esc(them.name)}'s turn…`;
   if (g.phase === 'summon') return g.summon.player === you ? 'Press Space, click or tap to stop in the gold zone!' : `${esc(them.name)} is summoning…`;
   if (g.phase === 'reaction') return g.reaction.player === you ? `${esc(SV(g.reaction.servantId).name)} is about to attack your servant. Evade?` : 'Your opponent is deciding whether to evade…';
-  if (g.phase === 'battle') return g.battle.toAct === you ? 'Battle! Play a CE or pass.' : 'Battle! Waiting for your opponent…';
+  if (g.phase === 'battle') return g.battle.toAct === you ? (g.battle.playable.length ? 'Battle! Play a CE or pass.' : 'Battle! Check the totals, then press Next.') : 'Battle! Waiting for your opponent…';
   if (g.phase === 'over') return g.winner === 'draw' ? 'Draw!' : g.winner === you ? 'You win the Holy Grail War!' : `${esc(them.name)} wins the Holy Grail War.`;
   return '';
 }
@@ -806,7 +806,8 @@ function battleHtml() {
   return `<div style="margin-top:12px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Battle on ${esc(st.name)}</h2><button class="ghost" id="wheelBtn2">Class affinity</button></div>
     <p class="small muted">${st.text ? `${esc(st.text)} · ` : ''}${b.forced ? 'Forced manifestation: −30 for the servant summoned in · ' : ''}${b.maxCEs ? `up to ${b.maxCEs} Battle CE${b.maxCEs === 1 ? '' : 's'} each, plus any ⚡ Instant CEs whose condition is met` : 'no CEs here'} · ties go to the defender</p>
     <div class="versus">${side(you)}<div class="vs">VS</div>${side(1 - you)}</div>
-    ${mine ? `<h3>Your move</h3><div class="row">${b.playable.map(id => {
+    ${mine && !b.playable.length ? `<div class="row" style="justify-content:center;margin-top:10px"><span class="small muted">You have no CEs you can play here.</span><button id="pass">Next →</button></div>` : ''}
+    ${mine && b.playable.length ? `<h3>Your move</h3><div class="row">${b.playable.map(id => {
       const ce = C(id);
       return `<button class="${ce.bond ? 'sigbtn' : ce.timing === 'instant' ? 'instbtn' : ''}" data-ce="${id}" title="${esc(ce.text)}">${ce.timing === 'instant' ? '⚡ ' : ce.bond ? '♥ ' : ''}Play ${esc(ce.name)}</button>`; }).join('')}<button class="ghost" id="pass">Pass</button></div>` : ''}</div>`;
 }

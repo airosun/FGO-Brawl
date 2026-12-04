@@ -173,7 +173,11 @@ test('Anastasia: no CEs at all, instants included', () => {
   const slot = g.field.find(f => f.stageId === 'anastasia');
   summon(g, 'emiya', slot.uid, 'hit');
   summon(g, 'artoria-pendragon', slot.uid, 'perfect');
-  assert.notEqual(g.phase, 'battle', 'nobody can act, so the battle resolves at once');
+  assert.equal(g.phase, 'battle', 'the battle still opens so both Masters can see it');
+  assert.deepEqual(g.viewFor(0).battle.playable, [], 'no CEs on Anastasia, instants included');
+  g.act(0, { type: 'battlePass' });
+  g.act(1, { type: 'battlePass' });
+  assert.notEqual(g.phase, 'battle');
 });
 
 test('Parted Sea: the defender evades and the attacker goes back to its hand', () => {
@@ -204,7 +208,7 @@ test("Cú Chulainn's Gáe Bolg turns a close loss into a win", () => {
   const B = { ...LOAD_B, ces: ['star-of-prophecy'] };
   const g = setUp({}, A, B); g.current = 1;
   const { slot } = battle(g, 'cu-chulainn', 'medusa'); // Medusa 450 vs Cú 460: close
-  assert.equal(g.battle.toAct, 1);
+  g.act(0, { type: 'battlePass' }); // Medusa's Master has nothing to play: Next
   g.act(1, { type: 'battleCE', ceId: 'star-of-prophecy' });
   while (g.phase === 'battle') g.act(g.battle.toAct, { type: 'battlePass' });
   assert.deepEqual(g.players[1].stages.won, [slot.stageId]);
@@ -260,7 +264,8 @@ test("Lancelot's Knight of Owner takes the opponent's Battle CE", () => {
   const B = { ...LOAD_B, ces: ['jack-o-lantern'] };
   const g = setUp({}, A, B); g.current = 1;
   battle(g, 'emiya', 'lancelot');
-  assert.equal(g.battle.toAct, 1); // Lancelot can't play the helmet before EMIYA plays something
+  assert.deepEqual(g.viewFor(0).battle.playable, []); // Lancelot can't play the helmet before EMIYA plays something
+  g.act(0, { type: 'battlePass' });
   g.act(1, { type: 'battleCE', ceId: 'jack-o-lantern' });
   g.act(0, { type: 'battleCE', ceId: 'black-knights-helmet' });
   const s = g.battle ? g.scoreBattle() : g.lastBattle.score;
@@ -325,4 +330,17 @@ test("BB's C.C.C. swaps printed Power", () => {
   g.act(0, { type: 'battleCE', ceId: 'a-dream-by-the-wayside' });
   const s = g.battle ? g.scoreBattle() : g.lastBattle.score;
   assert.ok(s[0].lines.some(([l, v]) => /swapped by C.C.C./.test(l) && v === 450));
+});
+
+test('a battle with no CEs to play still opens, and each side presses Next', () => {
+  const A = { ...LOAD_A, ces: [] };
+  const B = { ...LOAD_B, ces: [] };
+  const g = setUp({}, A, B); g.current = 0;
+  battle(g, 'artoria-pendragon', 'medea');
+  assert.equal(g.phase, 'battle');
+  assert.ok(g.viewFor(0).battle.score);
+  g.act(g.battle.toAct, { type: 'battlePass' });
+  assert.equal(g.phase, 'battle');
+  g.act(g.battle.toAct, { type: 'battlePass' });
+  assert.notEqual(g.phase, 'battle');
 });

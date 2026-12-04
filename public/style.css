@@ -673,3 +673,21 @@ img.grail{object-fit:contain;display:block}
 /* name plate hangs just below the disk and grows downward, so a two-line name never
    pushes or covers the disk and both disks in a battle stay level */
 .figure .fig-class,.standing.duo .figure .fig-class{top:calc(100% - var(--w)*.035);bottom:auto;transform:translateX(-50%)}
+
+/* long names fit inside the round hand tokens */
+.token{padding:10px}
+.token .nm{max-width:100%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;hyphens:auto}
+.token .nm.long{font-size:11.5px}
+.token .nm.xlong{font-size:10.5px;line-height:1.05;max-width:86%}
+.token .chip{max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.standing .token .nm.long{font-size:calc(var(--w)*.05)}.standing .token .nm.xlong{font-size:calc(var(--w)*.044)}
+.token .chip{font-size:10px;padding:0 5px;text-overflow:clip}
+.token .chip .cicon{width:11px;height:11px}
+/* token text scales with the token, so long names fit at every size */
+.token:not(.hidden){padding:calc(var(--size)*.09)}
+.token .nm{font-size:calc(var(--size)*.11)}
+.token .nm.long{font-size:calc(var(--size)*.095)}
+.token .nm.xlong{font-size:calc(var(--size)*.085);max-width:84%}
+.token .chip{font-size:calc(var(--size)*.085);padding:0 calc(var(--size)*.04);max-width:92%}
+.token .chip .cicon{width:calc(var(--size)*.09);height:calc(var(--size)*.09)}
+.token .pw{font-size:calc(var(--size)*.1)}

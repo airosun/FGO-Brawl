@@ -587,14 +587,10 @@ class Game {
     return this.players[p].ces.hand.some(id => this.canPlayCE(p, id));
   }
 
-  autoPass() {
-    const b = this.battle;
-    while (this.phase === 'battle' && !this.canAct(b.toAct)) {
-      b.passes++;
-      if (b.passes >= 2) return this.resolveBattle();
-      b.toAct = this.other(b.toAct);
-    }
-  }
+  // Every battle waits for each Master to act, even when neither can play a CE: the
+  // Singularity and the totals are shown, and a Master with nothing to play just presses Next.
+  autoPass() {}
+
 
   playBattleCE(p, { ceId }) {
     const b = this.battle;
