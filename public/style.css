@@ -714,3 +714,11 @@ img.grail{object-fit:contain;display:block}
 .scard .stats span.cb{display:inline-block;flex:none;border-radius:99px;padding:0 .5em;font-weight:800;font-size:.9em;line-height:1.35;box-shadow:0 0 0 1px rgba(255,255,255,.25);opacity:1}
 .scard .stats.has-hl span:not(.hl) span.cb{opacity:1}
 .scard .stats span.hl{outline-offset:1px}
+
+/* class shown as its icon in a bubble of the class color (fits at any card size) */
+.scard .stats span.cb.ic{display:inline-grid;place-items:center;width:1.55em;height:1.2em;padding:0;line-height:1}
+.scard .stats span.cb.ic .cicon{width:1em;height:1em;margin:0;display:block}
+.scard .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 6px}
+.scard .stats span.cb.ic{width:calc(var(--w)*.115);height:calc(var(--w)*.085)}
+.scard .stats span.cb.ic .cicon{width:calc(var(--w)*.07);height:calc(var(--w)*.07);min-width:0;min-height:0}
+.scard .stats{font-size:calc(var(--w)*.055);padding:4px 5px}
