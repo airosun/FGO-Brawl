@@ -78,8 +78,9 @@
   const $ = id => document.getElementById(id);
   let D, sel, tab = 'sprite';
   const SV = id => D.servants.find(s => s.id === id);
-  const cardSrc = s => `/images/servant-cards/${s.card || s.id}.png`;
-  const spriteSrc = s => `/images/servant-sprites/${s.sprite || s.id}.png`;
+  const imgFile = name => encodeURIComponent(/\.\w+$/.test(name) ? name : `${name}.png`);
+  const cardSrc = s => `/images/servant-cards/${imgFile(s.card || s.id)}`;
+  const spriteSrc = s => `/images/servant-sprites/${imgFile(s.sprite || s.id)}`;
   const toast = m => { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 2500); };
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const round = (v, d = 1) => Math.round(v * 10 ** d) / 10 ** d;
@@ -112,7 +113,7 @@
   function render() {
     const s = SV(sel);
     $('title').textContent = s.name;
-    $('files').textContent = tab === 'sprite' ? `servant-sprites/${s.sprite || s.id}.png` : `servant-cards/${s.card || s.id}.png`;
+    $('files').textContent = tab === 'sprite' ? `servant-sprites/${decodeURIComponent(imgFile(s.sprite || s.id))}` : `servant-cards/${decodeURIComponent(imgFile(s.card || s.id))}`;
     $('tabSprite').classList.toggle('on', tab === 'sprite');
     $('tabCard').classList.toggle('on', tab === 'card');
     renderList();

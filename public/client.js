@@ -93,7 +93,7 @@ function updateBackground() {
   if (el.dataset.stage !== bgStage) {
     el.dataset.stage = bgStage;
     const art = `url("data:image/svg+xml,${encodeURIComponent(cardArt(st))}")`;
-    el.style.backgroundImage = `url("/images/singularities/${imageName('singularities', st.id)}.png"), ${art}`;
+    el.style.backgroundImage = `url("/images/singularities/${imgFile(imageName('singularities', st.id))}"), ${art}`;
   }
   el.classList.add('on');
   document.body.classList.add('in-battle');
@@ -142,8 +142,8 @@ function stageCard(st, opts = {}) {
   const cls = ['scard', opts.size || '', opts.down ? 'down' : '', opts.flip ? 'flip' : '', opts.deal ? `deal-${opts.deal}` : '', opts.sel ? 'sel' : '', opts.target ? 'target' : '', opts.attrs ? 'clickable' : ''].join(' ');
   const front = st ? `<div class="face front ${st.frame}">
       <div class="title"><span class="nm">${esc(st.name)}</span><span class="fr">${FRAME_NAME[st.frame]}</span></div>
-      <div class="art">${cardArt(st)}<img src="/images/singularities/${imageName('singularities', st.id)}.png" alt="" loading="lazy" onerror="this.remove()"></div>
-      <div class="stats ${opts.hl && opts.hl.length ? 'has-hl' : ''}">${CLASS_ORDER().map(c => { const v = st.bonus[c]; return `<span class="${opts.hl && opts.hl.includes(c) ? 'hl' : ''}"><span><i style="background:${cvar(c)}"></i>${c}</span><b class="${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${v}</b></span>`; }).join('')}</div>
+      <div class="art">${cardArt(st)}<img src="/images/singularities/${imgFile(imageName('singularities', st.id))}" alt="" loading="lazy" onerror="this.remove()"></div>
+      <div class="stats ${opts.hl && opts.hl.length ? 'has-hl' : ''}">${CLASS_ORDER().filter(c => st.bonus[c]).map(c => { const v = st.bonus[c]; return `<span class="${opts.hl && opts.hl.includes(c) ? 'hl' : ''}"><span><i style="background:${cvar(c)}"></i>${c}</span><b class="${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${v}</b></span>`; }).join('')}</div>
       ${st.text ? `<div class="rule">${esc(st.text)}</div>` : ''}
     </div>` : '<div class="face front Silver"></div>';
   const tagName = opts.tag ? `<span class="tag">${opts.tag}</span>` : '';
@@ -153,10 +153,12 @@ function stageCard(st, opts = {}) {
 // Images live in /images/servant-cards, /images/servant-sprites, /images/ces and /images/singularities,
 // named by id (e.g. emiya.png). A missing image simply falls back to the text design.
 const imageName = (folder, id) => folder === 'servant-cards' ? (SV(id) || {}).card || id : folder === 'servant-sprites' ? (SV(id) || {}).sprite || id : folder === 'singularities' ? (S(id) || {}).image || id : folder === 'ces' ? (C(id) || {}).image || id : id;
+// An image file name: data may give its own extension (e.g. bb.webp); otherwise .png. Spaces are encoded.
+const imgFile = name => encodeURIComponent(/\.\w+$/.test(name) ? name : `${name}.png`);
 // Servant card art sits in a .crop box so the Image Studio's focus point and zoom apply everywhere.
 const imgTag = (folder, id, cls = '') => folder === 'servant-cards'
-  ? `<span class="crop ${cls}"><img src="/images/${folder}/${imageName(folder, id)}.png" style="${ImageLayout.cardStyle(id)}" alt="" loading="lazy" onerror="this.closest('[data-hasimg]')?.classList.add('noimg');this.remove()"></span>`
-  : `<img class="${cls}" src="/images/${folder}/${imageName(folder, id)}.png" alt="" loading="lazy" onerror="this.closest('[data-hasimg]')?.classList.add('noimg');this.remove()">`;
+  ? `<span class="crop ${cls}"><img src="/images/${folder}/${imgFile(imageName(folder, id))}" style="${ImageLayout.cardStyle(id)}" alt="" loading="lazy" onerror="this.closest('[data-hasimg]')?.classList.add('noimg');this.remove()"></span>`
+  : `<img class="${cls}" src="/images/${folder}/${imgFile(imageName(folder, id))}" alt="" loading="lazy" onerror="this.closest('[data-hasimg]')?.classList.add('noimg');this.remove()">`;
 function token(id, opts = {}) {
   const f = SV(id);
   const el = opts.attrs ? 'button' : 'div';

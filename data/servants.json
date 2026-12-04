@@ -444,8 +444,8 @@
     "atk": 9449,
     "hp": 11753,
     "num": "5",
-    "card": "nero",
-    "sprite": "nero"
+    "card": "nero.webp",
+    "sprite": "nero.webp"
   },
   {
     "id": "tamamo-no-mae",
@@ -458,8 +458,8 @@
     "atk": 10546,
     "hp": 14259,
     "num": "62",
-    "card": "tamamo",
-    "sprite": "tamamo"
+    "card": "tamamo.webp",
+    "sprite": "tamamo.webp"
   },
   {
     "id": "lu-bu-fengxian",
@@ -472,8 +472,8 @@
     "atk": 8119,
     "hp": 8302,
     "num": "49",
-    "card": "lu-bu",
-    "sprite": "lu-bu"
+    "card": "lu-bu.webp",
+    "sprite": "lu-bu.webp"
   },
   {
     "id": "francis-drake",
@@ -486,8 +486,8 @@
     "atk": 11326,
     "hp": 12830,
     "num": "65",
-    "card": "drake",
-    "sprite": "drake"
+    "card": "drake.webp",
+    "sprite": "drake.webp"
   },
   {
     "id": "gawain",
@@ -500,8 +500,8 @@
     "atk": 10173,
     "hp": 11419,
     "num": "123",
-    "card": "gawain",
-    "sprite": "gawain"
+    "card": "gawain.webp",
+    "sprite": "gawain.webp"
   },
   {
     "id": "robin-hood",
@@ -514,8 +514,8 @@
     "atk": 6715,
     "hp": 10187,
     "num": "13",
-    "card": "robin",
-    "sprite": "robin"
+    "card": "robin.webp",
+    "sprite": "robin.webp"
   },
   {
     "id": "nursery-rhyme",
@@ -528,8 +528,8 @@
     "atk": 8629,
     "hp": 11882,
     "num": "74",
-    "card": "nursery",
-    "sprite": "nursery"
+    "card": "nursery-rhyme.webp",
+    "sprite": "nursery-rhyme.webp"
   },
   {
     "id": "li-shuwen",
@@ -542,8 +542,8 @@
     "atk": 9653,
     "hp": 11360,
     "num": "102",
-    "card": "li-shuwen",
-    "sprite": "li-shuwen"
+    "card": "li.webp",
+    "sprite": "li.webp"
   },
   {
     "id": "vlad-iii-extra",
@@ -556,8 +556,8 @@
     "atk": 8775,
     "hp": 13005,
     "num": "140",
-    "card": "vlad-extra",
-    "sprite": "vlad-extra"
+    "card": "vlad-extra.webp",
+    "sprite": "vlad-extra.webp"
   },
   {
     "id": "meltryllis",
@@ -570,8 +570,8 @@
     "atk": 11692,
     "hp": 13402,
     "num": "163",
-    "card": "meltryllis",
-    "sprite": "meltryllis"
+    "card": "melt.webp",
+    "sprite": "melt.webp"
   },
   {
     "id": "passionlip",
@@ -584,8 +584,8 @@
     "atk": 10299,
     "hp": 10901,
     "num": "164",
-    "card": "passionlip",
-    "sprite": "passionlip"
+    "card": "lip.webp",
+    "sprite": "lip.webp"
   },
   {
     "id": "bb",
@@ -598,7 +598,7 @@
     "atk": 8197,
     "hp": 13643,
     "num": "166",
-    "card": "bb",
-    "sprite": "bb"
+    "card": "bb.webp",
+    "sprite": "bb.webp"
   }
 ]

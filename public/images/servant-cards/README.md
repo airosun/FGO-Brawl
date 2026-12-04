@@ -37,17 +37,17 @@ Recommended: portrait card art (like FGO's servant cards), about 300 x 400 px. T
 | jeanne.png | Jeanne d'Arc |
 | amakusa.png | Amakusa Shirō |
 | angra.png | Angra Mainyu |
-| nero.png | Nero Claudius |
-| tamamo.png | Tamamo-no-Mae |
-| lu-bu.png | Lu Bu Fengxian |
-| drake.png | Francis Drake |
-| gawain.png | Gawain |
-| robin.png | Robin Hood |
-| nursery.png | Nursery Rhyme |
-| li-shuwen.png | Li Shuwen |
-| vlad-extra.png | Vlad III (EXTRA) |
-| meltryllis.png | Meltryllis |
-| passionlip.png | Passionlip |
-| bb.png | BB |
+| nero.webp | Nero Claudius |
+| tamamo.webp | Tamamo-no-Mae |
+| lu-bu.webp | Lu Bu Fengxian |
+| drake.webp | Francis Drake |
+| gawain.webp | Gawain |
+| robin.webp | Robin Hood |
+| nursery-rhyme.webp | Nursery Rhyme |
+| li.webp | Li Shuwen |
+| vlad-extra.webp | Vlad III (EXTRA) |
+| melt.webp | Meltryllis |
+| lip.webp | Passionlip |
+| bb.webp | BB |
 
 Use lowercase `.png` file names exactly as listed: the server is case-sensitive, so `EMIYA.PNG` won't be found. Anything without an image falls back to the text design.

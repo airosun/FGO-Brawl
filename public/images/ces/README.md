@@ -31,11 +31,11 @@ Recommended: the CE art, square or close to it, about 200 x 200 px.
 | battle-of-camlann.png | Battle of Camlann |
 | meditation.png | Meditation |
 | preemption.png | Preemption |
-| holy-shroud-of-magdalene.png | Holy Shroud of Magdalene |
-| heroic-new-year.png | Heroic New Year |
-| origin-bullet.png | Origin Bullet |
-| mystic-eyes-of-distortion.png | Mystic Eyes of Distortion |
-| ideal-holy-king.png | Ideal Holy King |
+| Holy Shroud of Magdalene.webp | Holy Shroud of Magdalene |
+| Heroic New Year.webp | Heroic New Year |
+| Origin Bullet.webp | Origin Bullet |
+| Mystic Eyes of Distortion.webp | Mystic Eyes of Distortion |
+| Ideal Holy King.webp | Ideal Holy King |
 | crown-of-the-star.png | Crown of the Star (Bond CE: Artoria Pendragon) |
 | hunter-of-the-red-plains.png | Hunter of the Red Plains (Bond CE: EMIYA) |
 | star-of-prophecy.png | Star of Prophecy (Bond CE: Cú Chulainn) |

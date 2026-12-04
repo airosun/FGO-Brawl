@@ -267,7 +267,8 @@
     "timing": "battle",
     "effect": "weakShield",
     "text": "+50. Your servant's class weaknesses don't count in this battle: no minus from class affinity, and the opponent gets nothing from your weakness (like the +100 for attacking a Berserker).",
-    "lore": "A shroud that wards off what would hurt you most"
+    "lore": "A shroud that wards off what would hurt you most",
+    "image": "Holy Shroud of Magdalene.webp"
   },
   {
     "id": "heroic-new-year",
@@ -277,7 +278,8 @@
     "timing": "instant",
     "effect": "weakShield",
     "text": "Play when your servant has a class weakness in this battle: that weakness doesn't count (no minus for you, and no bonus for your opponent from it).",
-    "lore": "Immune to debuffs once, defense up"
+    "lore": "Immune to debuffs once, defense up",
+    "image": "Heroic New Year.webp"
   },
   {
     "id": "origin-bullet",
@@ -287,7 +289,8 @@
     "timing": "battle",
     "effect": "originBullet",
     "text": "+100, or +200 against a Caster. Cancels your opponent's defensive CEs in this battle (Holy Shroud of Magdalene, Heroic New Year, Volumen Hydrargyrum and Vessel of the Saint).",
-    "lore": "Pierces invincibility; special attack against Casters"
+    "lore": "Pierces invincibility; special attack against Casters",
+    "image": "Origin Bullet.webp"
   },
   {
     "id": "mystic-eyes-of-distortion",
@@ -297,7 +300,8 @@
     "timing": "instant",
     "effect": "distortion",
     "text": "Play when your servant is behind on class affinity in this battle: class affinity runs backwards for both servants.",
-    "lore": "Twists everything it looks at"
+    "lore": "Twists everything it looks at",
+    "image": "Mystic Eyes of Distortion.webp"
   },
   {
     "id": "ideal-holy-king",
@@ -307,6 +311,7 @@
     "timing": "battle",
     "effect": "idealKing",
     "text": "+100 for each of your other servants standing on the field.",
-    "lore": "Raises the whole party's strength"
+    "lore": "Raises the whole party's strength",
+    "image": "Ideal Holy King.webp"
   }
 ]
